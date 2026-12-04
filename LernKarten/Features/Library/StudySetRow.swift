@@ -11,7 +11,7 @@ struct StudySetRow: View {
             HStack(spacing: Spacing.xSmall) {
                 HStack(spacing: Spacing.xxSmall) {
                     Image(systemName: "rectangle.stack")
-                    Text("\(studySet.cards.count) thẻ")
+                    Text("\(studySet.cardList.count) thẻ")
                 }
                 Text("·")
                 Text("Thuộc \(Int(studySet.masteryProgress * 100))%")

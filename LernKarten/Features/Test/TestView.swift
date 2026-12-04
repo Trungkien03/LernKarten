@@ -15,8 +15,8 @@ struct TestView: View {
                 testSheet(for: session)
             } else {
                 TestSetupView(
-                    availableCardCount: studySet.cards.count,
-                    starredCardCount: studySet.cards.filter(\.isStarred).count,
+                    availableCardCount: studySet.cardList.count,
+                    starredCardCount: studySet.cardList.filter(\.isStarred).count,
                     configuration: $configuration,
                     onStart: startNewTest
                 )

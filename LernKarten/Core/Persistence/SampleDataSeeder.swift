@@ -3,6 +3,9 @@ import SwiftData
 
 /// Inserts the bundled German–Vietnamese vocabulary as a sample study set.
 enum SampleDataSeeder {
+    /// Same on every device, so sample sets created separately can be merged after iCloud sync.
+    static let sampleSourceIdentifier = "sample.german-vietnamese.lektion-01-62"
+
     private static let resourceName = "SampleVocabulary"
     private static let sampleSetTitle = "Từ vựng tiếng Đức · Lektion 01–62"
     private static let sampleSetSummary = "Bộ từ vựng mẫu Đức – Việt (Lektion 1 đến 62)."
@@ -28,11 +31,24 @@ enum SampleDataSeeder {
         else { return nil }
 
         let parsedCards = CardTextParser.parse(rawText, separators: .quizletDefault)
-        return StudySetImporter.createStudySet(
+        let sampleSet = StudySetImporter.createStudySet(
             title: sampleSetTitle,
             summary: sampleSetSummary,
             parsedCards: parsedCards,
             in: context
         )
+        sampleSet.sourceIdentifier = sampleSourceIdentifier
+        return sampleSet
+    }
+
+    /// Sample sets created before `sourceIdentifier` existed are recognised by their title.
+    @MainActor
+    static func tagLegacySampleSets(in context: ModelContext) {
+        let untaggedSets = (try? context.fetch(FetchDescriptor<StudySet>(
+            predicate: #Predicate { $0.sourceIdentifier == nil }
+        ))) ?? []
+        for studySet in untaggedSets where studySet.title == sampleSetTitle {
+            studySet.sourceIdentifier = sampleSourceIdentifier
+        }
     }
 }

@@ -18,6 +18,7 @@ struct SettingsView: View {
     @State private var isShowingResetProgressConfirmation = false
     @State private var dataActionMessage: String?
     @State private var hapticPreviewTrigger = HapticTrigger()
+    @State private var iCloudStatus: ICloudSyncStatus = .checking
 
     /// `true` when shown in a sheet (iOS) and needs its own Done button.
     var showsDoneButton = true
@@ -26,6 +27,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 appearanceSection
+                syncSection
                 studySection
                 speechSection
                 feedbackSection
@@ -57,6 +59,7 @@ struct SettingsView: View {
                 Text(dataActionMessage ?? "")
             }
             .hapticFeedback(hapticPreviewTrigger)
+            .task { iCloudStatus = await ICloudSyncStatus.current() }
         }
         .macSheetFrame(minWidth: 480, minHeight: 560)
     }
@@ -70,6 +73,22 @@ struct SettingsView: View {
                     Text(mode.title).tag(mode)
                 }
             }
+        }
+    }
+
+    private var syncSection: some View {
+        Section {
+            LabeledContent("Đồng bộ iCloud") {
+                Label(iCloudStatus.title, systemImage: iCloudStatus.systemImage)
+                    .foregroundStyle(iCloudStatus.tintColor)
+                    .lineLimit(1)
+            }
+        } header: {
+            Text("Đồng bộ")
+        } footer: {
+            Text(iCloudStatus == .signedOut
+                 ? "Đăng nhập cùng một Apple ID và bật iCloud trên iPhone, iPad và Mac để đồng bộ học phần và tiến độ học."
+                 : "Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ tự đồng bộ giữa các thiết bị dùng chung Apple ID. Cài đặt trong màn hình này được lưu riêng trên từng thiết bị.")
         }
     }
 
@@ -132,7 +151,7 @@ struct SettingsView: View {
         Section("Dữ liệu") {
             Button("Thêm lại bộ từ vựng mẫu", systemImage: "tray.and.arrow.down") {
                 let sampleSet = SampleDataSeeder.insertSampleSet(into: modelContext)
-                dataActionMessage = sampleSet.map { "Đã thêm \"\($0.title)\" với \($0.cards.count) thẻ." }
+                dataActionMessage = sampleSet.map { "Đã thêm \"\($0.title)\" với \($0.cardList.count) thẻ." }
                     ?? "Không tìm thấy dữ liệu mẫu."
             }
             Button("Đặt lại tiến độ tất cả học phần", systemImage: "arrow.counterclockwise", role: .destructive) {

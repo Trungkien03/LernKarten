@@ -36,7 +36,7 @@ enum StudySetImporter {
 
         case .merge:
             var existingCardsByTerm: [String: Flashcard] = [:]
-            for card in studySet.cards {
+            for card in studySet.cardList {
                 existingCardsByTerm[normalizedKey(card.term)] = card
             }
             var newCards: [ParsedCard] = []
@@ -53,11 +53,11 @@ enum StudySetImporter {
             summary.addedCount = appendCards(newCards, to: studySet)
 
         case .replaceAll:
-            summary.removedCount = studySet.cards.count
-            for card in studySet.cards {
+            summary.removedCount = studySet.cardList.count
+            for card in studySet.cardList {
                 context.delete(card)
             }
-            studySet.cards.removeAll()
+            studySet.cards?.removeAll()
             summary.addedCount = appendCards(parsedCards, to: studySet)
         }
 

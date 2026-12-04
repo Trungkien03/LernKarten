@@ -73,7 +73,7 @@ struct StudySetDetailView: View {
             .padding(.bottom, Spacing.xxSmall)
             HStack(spacing: Spacing.xLarge) {
                 ForEach(LearnStage.allCases, id: \.self) { stage in
-                    let stageCount = studySet.cards.filter { $0.learnStage == stage }.count
+                    let stageCount = studySet.cardList.filter { $0.learnStage == stage }.count
                     VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
                         Text("\(stageCount)")
                             .font(.title3.bold().monospacedDigit())
@@ -89,9 +89,9 @@ struct StudySetDetailView: View {
             StudyProgressBar(
                 segments: [
                     .init(value: studySet.masteredCardCount, color: .green),
-                    .init(value: studySet.cards.filter { $0.learnStage == .learning }.count, color: .orange),
+                    .init(value: studySet.cardList.filter { $0.learnStage == .learning }.count, color: .orange),
                 ],
-                total: studySet.cards.count
+                total: studySet.cardList.count
             )
         }
         .padding(.vertical, Spacing.xxSmall)

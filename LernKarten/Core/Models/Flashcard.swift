@@ -2,16 +2,17 @@ import Foundation
 import SwiftData
 
 /// A single term / definition pair that belongs to a `StudySet`.
+/// Every stored property has a default value so the model can sync through CloudKit.
 @Model
 final class Flashcard {
-    var term: String
-    var definition: String
+    var term: String = ""
+    var definition: String = ""
     /// Sort order inside the owning study set.
-    var position: Int
-    var isStarred: Bool
-    var learnStageRawValue: Int
-    var correctAnswerCount: Int
-    var incorrectAnswerCount: Int
+    var position: Int = 0
+    var isStarred: Bool = false
+    var learnStageRawValue: Int = LearnStage.notStudied.rawValue
+    var correctAnswerCount: Int = 0
+    var incorrectAnswerCount: Int = 0
     var lastStudiedAt: Date?
     var studySet: StudySet?
 

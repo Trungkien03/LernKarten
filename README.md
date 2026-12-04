@@ -17,6 +17,16 @@ Lần chạy đầu tiên app tự nạp dữ liệu mẫu: **1.192 thẻ Đức
 | Phát âm | Tự nhận diện phần tiếng Đức (bỏ qua ghi chú tiếng Việt), chạm từng từ để nghe, tô sáng từ đang đọc, đọc câu ví dụ, tự động phát âm |
 | Nhập / Xuất | Giống Quizlet: dán văn bản hoặc chọn tệp .txt/.csv, chọn ký tự phân tách (Tab / phẩy / tùy chỉnh — dòng mới / chấm phẩy / tùy chỉnh), xem trước; cập nhật học phần đã có bằng *Thêm vào cuối*, *Cập nhật & thêm mới* hoặc *Thay thế toàn bộ*; xuất ra clipboard, Share Sheet hoặc tệp |
 
+## Đồng bộ iCloud
+
+Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ đồng bộ giữa iPhone, iPad và Mac qua **SwiftData + CloudKit** (private database `iCloud.com.trungkien.LernKarten`). Các thiết bị chỉ cần đăng nhập cùng Apple ID và bật iCloud; trạng thái hiển thị ở **Cài đặt → Đồng bộ**.
+
+- Model tuân theo yêu cầu CloudKit: mọi thuộc tính có giá trị mặc định, quan hệ là optional, không dùng `unique`.
+- Nếu iCloud không khả dụng, app tự chuyển sang lưu cục bộ.
+- Bộ từ vựng mẫu được tạo riêng trên mỗi máy mang cùng `sourceIdentifier`; khi đồng bộ, `StudySetDeduplicator` gộp chúng lại và giữ tiến độ cao nhất của từng thẻ.
+- Cài đặt (UserDefaults) được lưu riêng trên từng thiết bị.
+- **Trước khi phát hành TestFlight/App Store:** mở CloudKit Console → container `iCloud.com.trungkien.LernKarten` → **Deploy Schema Changes** lên Production (bản Debug tự tạo schema ở môi trường Development).
+
 ## Design system
 
 - **Spacing** theo lưới 4/8 pt của Human Interface Guidelines (`Core/DesignSystem/Spacing.swift`): `xxSmall 4 · xSmall 8 · small 12 · medium 16 · large 20 · xLarge 24 · xxLarge 32`. Lề màn hình dùng `scenePadding()` để khớp lề hệ thống trên từng thiết bị.
@@ -50,7 +60,7 @@ LernKarten/
 ├── App/                    # Entry point, root NavigationSplitView
 ├── Core/
 │   ├── Models/             # SwiftData models (StudySet, Flashcard) + value types
-│   ├── Persistence/        # ModelContainer factory, sample-data seeder
+│   ├── Persistence/        # ModelContainer (CloudKit), sample-data seeder, duplicate merging
 │   ├── ImportExport/       # Parser, exporter, importer (strategies), file reading
 │   ├── Study/              # AnswerEvaluator, question models & factory
 │   ├── Speech/             # Language detection, speakable text, TTS service
@@ -64,6 +74,7 @@ LernKarten/
 ├── Shared/Components/      # Reusable UI (option buttons, feedback, flow layout…)
 └── Resources/              # Assets, sample vocabulary
 LernKartenTests/            # Swift Testing unit tests
+Config/                     # Entitlements (iCloud, sandbox) and extra iOS Info.plist keys
 ```
 
 Kiến trúc: **MVVM** — View SwiftUI mỏng, logic nằm trong các lớp `@Observable` (`LearnSession`, `TestSession`, `MatchGame`, `FlashcardDeck`, `ImportViewModel`…) và các service thuần (`CardTextParser`, `AnswerEvaluator`, `QuestionFactory`) có unit test.

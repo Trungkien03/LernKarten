@@ -1,10 +1,30 @@
+import OSLog
 import SwiftData
 
 enum ModelContainerFactory {
     static let schema = Schema([StudySet.self, Flashcard.self])
+    /// iCloud container shared by the iOS, iPadOS and macOS apps (same Apple ID ⇒ same data).
+    static let cloudKitContainerIdentifier = "iCloud.com.trungkien.LernKarten"
 
+    private static let logger = Logger(subsystem: "com.trungkien.LernKarten", category: "Persistence")
+
+    /// Syncs through the user's private iCloud database. Falls back to a local-only store
+    /// when CloudKit cannot be used (e.g. an unsigned build), so the app always launches.
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {
-        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)
+        if inMemory {
+            return makeContainer(configuration: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        }
+
+        let cloudConfiguration = ModelConfiguration(schema: schema, cloudKitDatabase: .private(cloudKitContainerIdentifier))
+        do {
+            return try ModelContainer(for: schema, configurations: [cloudConfiguration])
+        } catch {
+            logger.error("iCloud sync unavailable, using local store: \(error.localizedDescription)")
+            return makeContainer(configuration: ModelConfiguration(schema: schema, cloudKitDatabase: .none))
+        }
+    }
+
+    private static func makeContainer(configuration: ModelConfiguration) -> ModelContainer {
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {

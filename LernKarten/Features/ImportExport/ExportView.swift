@@ -29,7 +29,7 @@ struct ExportView: View {
                     }
                     .frame(minHeight: 200, maxHeight: 320)
                 } header: {
-                    Text("\(studySet.cards.count) thẻ")
+                    Text("\(studySet.cardList.count) thẻ")
                 }
 
                 Section {

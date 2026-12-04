@@ -77,7 +77,7 @@ struct LibraryView: View {
                 delete(studySet)
             }
         } message: { studySet in
-            Text("\(studySet.cards.count) thẻ và toàn bộ tiến độ học sẽ bị xóa vĩnh viễn.")
+            Text("\(studySet.cardList.count) thẻ và toàn bộ tiến độ học sẽ bị xóa vĩnh viễn.")
         }
     }
 
