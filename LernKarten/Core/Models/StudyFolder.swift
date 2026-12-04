@@ -10,6 +10,8 @@ final class StudyFolder {
     var updatedAt: Date = Date.now
     /// `nil` for folders at the top of the library.
     var parent: StudyFolder?
+    /// Identifies a bundled folder (e.g. Deutschtrainer) so copies made on different devices can be merged.
+    var sourceIdentifier: String?
 
     @Relationship(deleteRule: .nullify, inverse: \StudyFolder.parent)
     var subfolders: [StudyFolder]? = []
@@ -31,8 +33,9 @@ extension StudyFolder {
         subfolderList.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
+    /// Natural title order, so "2 - …" comes before "10 - …".
     var sortedStudySets: [StudySet] {
-        studySetList.sorted { $0.updatedAt > $1.updatedAt }
+        studySetList.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
     }
 
     /// Study sets in this folder and every folder below it.

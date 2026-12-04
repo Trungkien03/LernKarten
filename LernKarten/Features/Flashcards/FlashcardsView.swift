@@ -400,7 +400,10 @@ struct FlashcardsView: View {
         } else if let exampleSentence = currentCard.exampleSentence {
             SpeechService.shared.speak(SpeakableText(exampleSentence, language: .german))
         } else {
-            SpeechService.shared.speak(SpeakableText(currentCard.meaning, language: .vietnamese))
+            SpeechService.shared.speak(SpeakableText(
+                currentCard.meaning,
+                language: LanguageDetector.definitionSpeechLanguage(of: currentCard.meaning)
+            ))
         }
     }
 

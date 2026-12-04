@@ -25,8 +25,19 @@ enum LanguageDetector {
         return vietnameseProbability < 0.5
     }
 
-    /// Picks the voice for a whole text: Vietnamese if it contains Vietnamese, otherwise German.
-    static func dominantSpeechLanguage(of text: String) -> SpeechLanguage {
-        isGerman(text) ? .german : .vietnamese
+    /// Picks the voice for a definition: Vietnamese if it has Vietnamese letters,
+    /// otherwise English or German by language recognition.
+    static func definitionSpeechLanguage(of text: String) -> SpeechLanguage {
+        if text.unicodeScalars.contains(where: vietnameseOnlyCharacters.contains) {
+            return .vietnamese
+        }
+        let recognizer = NLLanguageRecognizer()
+        recognizer.languageConstraints = [.english, .german, .vietnamese]
+        recognizer.processString(text)
+        switch recognizer.dominantLanguage {
+        case .german: return .german
+        case .vietnamese: return .vietnamese
+        default: return .english
+        }
     }
 }

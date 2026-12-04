@@ -9,6 +9,7 @@ enum StudySetDeduplicator {
     @discardableResult
     static func mergeDuplicates(in context: ModelContext) -> Int {
         SampleDataSeeder.tagLegacySampleSets(in: context)
+        let removedFolderCount = mergeDuplicateFolders(in: context)
 
         let identifiedSets = (try? context.fetch(FetchDescriptor<StudySet>(
             predicate: #Predicate { $0.sourceIdentifier != nil }
@@ -30,15 +31,40 @@ enum StudySetDeduplicator {
                 removedSetCount += 1
             }
         }
-        if removedSetCount > 0 {
+        if removedSetCount + removedFolderCount > 0 {
             try? context.save()
         }
-        return removedSetCount
+        return removedSetCount + removedFolderCount
+    }
+
+    /// Bundled folders created on several devices become one; their content moves into the oldest.
+    private static func mergeDuplicateFolders(in context: ModelContext) -> Int {
+        let identifiedFolders = (try? context.fetch(FetchDescriptor<StudyFolder>(
+            predicate: #Predicate { $0.sourceIdentifier != nil }
+        ))) ?? []
+        var removedFolderCount = 0
+        for duplicateFolders in Dictionary(grouping: identifiedFolders, by: { $0.sourceIdentifier ?? "" }).values
+        where duplicateFolders.count > 1 {
+            let sortedFolders = duplicateFolders.sorted {
+                $0.createdAt != $1.createdAt ? $0.createdAt < $1.createdAt : $0.name < $1.name
+            }
+            guard let survivingFolder = sortedFolders.first else { continue }
+            for duplicateFolder in sortedFolders.dropFirst() {
+                duplicateFolder.studySetList.forEach { $0.folder = survivingFolder }
+                duplicateFolder.subfolderList.forEach { $0.parent = survivingFolder }
+                context.delete(duplicateFolder)
+                removedFolderCount += 1
+            }
+        }
+        return removedFolderCount
     }
 
     private static func isFullyDownloaded(_ studySet: StudySet) -> Bool {
-        guard studySet.sourceIdentifier == SampleDataSeeder.sampleSourceIdentifier else { return true }
-        return studySet.cardList.count >= SampleDataSeeder.sampleCardCount
+        guard
+            let sourceIdentifier = studySet.sourceIdentifier,
+            let expectedCardCount = BundledContent.expectedCardCount(forSource: sourceIdentifier)
+        else { return true }
+        return studySet.cardList.count >= expectedCardCount
     }
 
     /// Oldest set wins; ties are broken by values that are identical on every device.

@@ -91,3 +91,50 @@ struct FlashcardMemoryTests {
         #expect(FlashcardResumePoint(studySet: studySet) == nil)
     }
 }
+
+@MainActor
+struct BundledContentTests {
+    @Test func deutschtrainerPackInstallsIntoItsFolderOnce() throws {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let pack = try #require(BundledContent.packs.first { $0.folderName == "Deutschtrainer" })
+        #expect(pack.studySets.count == 15)
+
+        let folder = BundledContent.install(pack, into: context)
+        BundledContent.install(pack, into: context)
+
+        #expect(try context.fetch(FetchDescriptor<StudyFolder>()).count == 1)
+        #expect(folder.studySetList.count == 15)
+        #expect(folder.sortedStudySets.first?.title == "1 - Introducing yourself")
+        #expect(folder.sortedStudySets.last?.title == "15 - Months of the year")
+        let firstSet = try #require(folder.sortedStudySets.first)
+        #expect(firstSet.cardList.count == 15)
+        #expect(firstSet.orderedCards.first?.exampleSentence == "Wie schreibt man Ihren Namen?")
+    }
+
+    @Test func foldersCreatedOnTwoDevicesAreMerged() throws {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let pack = try #require(BundledContent.packs.first)
+
+        let firstDeviceFolder = BundledContent.install(pack, into: context)
+        firstDeviceFolder.createdAt = .distantPast
+        // A second device's copy arriving through iCloud.
+        let secondDeviceFolder = LibraryOrganizer.createFolder(named: pack.folderName, in: nil, context: context)
+        secondDeviceFolder.sourceIdentifier = pack.folderIdentifier
+        let extraSet = StudySet(title: "Của máy kia")
+        context.insert(extraSet)
+        extraSet.folder = secondDeviceFolder
+
+        StudySetDeduplicator.mergeDuplicates(in: context)
+
+        let folders = try context.fetch(FetchDescriptor<StudyFolder>())
+        #expect(folders.count == 1)
+        #expect(extraSet.folder === firstDeviceFolder)
+    }
+
+    @Test func definitionVoiceFollowsTheDefinitionLanguage() {
+        #expect(LanguageDetector.definitionSpeechLanguage(of: "Xin chào! (thân mật)") == .vietnamese)
+        #expect(LanguageDetector.definitionSpeechLanguage(of: "Could you please repeat that?") == .english)
+    }
+}

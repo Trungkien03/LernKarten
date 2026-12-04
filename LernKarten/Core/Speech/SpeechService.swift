@@ -1,5 +1,6 @@
 import AVFoundation
 import Observation
+import OSLog
 
 /// Reads text aloud and publishes which part is currently being spoken,
 /// so views can highlight it word by word.
@@ -12,6 +13,8 @@ final class SpeechService: NSObject {
     private(set) var activeHighlightKey: String?
     /// UTF-16 range of the word currently being spoken inside the utterance.
     private(set) var spokenCharacterRange: NSRange?
+
+    private static let logger = Logger(subsystem: "com.trungkien.LernKarten", category: "Speech")
 
     private let synthesizer = AVSpeechSynthesizer()
     private var activeUtterance: AVSpeechUtterance?
@@ -30,8 +33,10 @@ final class SpeechService: NSObject {
         let trimmedText = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedText.isEmpty else { return }
         stop()
+        activateAudioSession()
 
         let utterance = AVSpeechUtterance(string: trimmedText)
+        // Falls back to the system voice when the language's voice isn't installed, so it is never silent.
         utterance.voice = AVSpeechSynthesisVoice(language: language.voiceLanguageCode)
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * Float(AppSettings.speechRate)
         activeUtterance = utterance
@@ -53,6 +58,30 @@ final class SpeechService: NSObject {
         spokenCharacterRange = nil
     }
 
+    // MARK: - Audio session (iOS / iPadOS)
+
+    /// Without an explicit session iOS uses `.soloAmbient`, which is muted by the Ring/Silent switch —
+    /// pronunciation would be silent on many iPhones even at full volume. `.playback` + `.spokenAudio`
+    /// is what reading and language apps use: audible in silent mode, and other audio is lowered meanwhile.
+    private func activateAudioSession() {
+        #if os(iOS)
+        let audioSession = AVAudioSession.sharedInstance()
+        do {
+            try audioSession.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+            try audioSession.setActive(true)
+        } catch {
+            Self.logger.error("Could not activate audio session: \(error.localizedDescription)")
+        }
+        #endif
+    }
+
+    /// Gives the volume back to music or podcasts that were lowered while speaking.
+    private func deactivateAudioSession() {
+        #if os(iOS)
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
+    }
+
     private func handleWillSpeak(range characterRange: NSRange, of utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }
         spokenCharacterRange = characterRange
@@ -61,6 +90,7 @@ final class SpeechService: NSObject {
     private func handleDidEnd(_ utterance: AVSpeechUtterance) {
         guard utterance === activeUtterance else { return }
         clearState()
+        if !synthesizer.isSpeaking { deactivateAudioSession() }
     }
 }
 

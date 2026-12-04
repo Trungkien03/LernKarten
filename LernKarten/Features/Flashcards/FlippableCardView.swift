@@ -82,7 +82,7 @@ struct FlippableCardView: View {
                         .font(.system(size: baseMeaningFontSize * contentScale, weight: .medium))
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                    SpeakButton(text: card.meaning, language: .vietnamese)
+                    SpeakButton(text: card.meaning, language: LanguageDetector.definitionSpeechLanguage(of: card.meaning))
                 }
                 if let exampleSentence = card.exampleSentence {
                     VStack(spacing: Spacing.xSmall) {

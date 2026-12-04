@@ -13,6 +13,7 @@ struct LernKartenApp: App {
                 .preferredColorScheme(appearance.colorScheme)
                 .onAppear {
                     SampleDataSeeder.seedIfNeeded(into: modelContainer.mainContext)
+                    BundledContent.installPacksIfNeeded(into: modelContainer.mainContext)
                 }
         }
         .modelContainer(modelContainer)
