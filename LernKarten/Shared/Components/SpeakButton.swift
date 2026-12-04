@@ -19,6 +19,7 @@ struct SpeakButton: View {
         }
         .buttonStyle(.borderless)
         .disabled(speakableText.speechText.isEmpty)
+        .help("Nghe phát âm")
     }
 
     private var isSpeakingThisText: Bool {

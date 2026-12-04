@@ -46,6 +46,7 @@ struct LearnView: View {
             )
         }
         .hapticFeedback(hapticTrigger)
+        .speakCommand(speakableTerm.map { term in { SpeechService.shared.speak(SpeakableText(term, language: .german)) } })
         .onChange(of: session.feedback) { _, newFeedback in
             if let newFeedback { hapticTrigger.fire(newFeedback.hapticEvent) }
         }
@@ -60,6 +61,13 @@ struct LearnView: View {
             guard !Task.isCancelled else { return }
             withMotionAwareAnimation { session.continueAfterFeedback() }
         }
+    }
+
+    /// The German term may be read aloud only when it is the prompt or the answer has been revealed.
+    private var speakableTerm: String? {
+        guard let question = session.currentQuestion else { return nil }
+        let isAnswerVisible = session.phase == .showingFeedback
+        return session.options.direction.isPromptTerm || isAnswerVisible ? question.card.term : nil
     }
 
     // MARK: - Subviews

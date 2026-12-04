@@ -30,6 +30,7 @@ struct WriteView: View {
         }
         .toolbar { optionsMenu }
         .hapticFeedback(hapticTrigger)
+        .speakCommand(speakableTerm.map { term in { SpeechService.shared.speak(SpeakableText(term, language: .german)) } })
         .onChange(of: session.feedback) { _, newFeedback in
             if let newFeedback { hapticTrigger.fire(newFeedback.hapticEvent) }
         }
@@ -44,6 +45,13 @@ struct WriteView: View {
             guard !Task.isCancelled else { return }
             withMotionAwareAnimation { session.continueToNextCard() }
         }
+    }
+
+    /// The German term may be read aloud only when it is the prompt or the answer has been revealed.
+    private var speakableTerm: String? {
+        guard let currentCard = session.currentCard else { return nil }
+        let isAnswerVisible = session.phase == .showingFeedback
+        return session.direction.isPromptTerm || isAnswerVisible ? currentCard.term : nil
     }
 
     private var progressHeader: some View {

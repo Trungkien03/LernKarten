@@ -4,7 +4,16 @@ import SwiftUI
 /// Adapts to portrait, landscape and short screens (e.g. a foldable's cover display).
 struct FlashcardsView: View {
     private static let swipeThreshold: CGFloat = 110
-    private static let flyOutDistance: CGFloat = 900
+    private static let flyOutDistance: CGFloat = 1600
+
+    // Layout metrics used to size the card from the space that is left.
+    private static let maximumCardWidth: CGFloat = 1200
+    private static let progressHeaderHeight: CGFloat = 44
+    private static let bottomControlsHeight: CGFloat = 56
+    private static let sideControlsWidth: CGFloat = 160
+    /// Card size that renders text at scale 1 (a phone-sized card).
+    private static let referenceCardSize = CGSize(width: 440, height: 360)
+    private static let maximumContentScale: CGFloat = 2.2
 
     @State private var deck: FlashcardDeck
     @State private var dragOffset: CGSize = .zero
@@ -40,6 +49,10 @@ struct FlashcardsView: View {
                 advance(markingAsKnown: true)
                 return .handled
             }
+            .onKeyPress(characters: CharacterSet(charactersIn: "lL")) { _ in
+                speakVisibleSide()
+                return .handled
+            }
             .onKeyPress(.leftArrow) {
                 if deck.isTrackingProgress {
                     advance(markingAsKnown: false)
@@ -50,6 +63,7 @@ struct FlashcardsView: View {
             }
             .toolbar { optionsMenu }
             .hapticFeedback(hapticTrigger)
+            .speakCommand(deck.currentCard == nil || deck.isFinished ? nil : { speakVisibleSide() })
             .onChange(of: deck.currentIndex) { speakTermIfNeeded() }
             .onChange(of: deck.isShowingBack) { speakTermIfNeeded() }
             .onChange(of: deck.isAutoSpeaking) { speakTermIfNeeded() }
@@ -71,32 +85,41 @@ struct FlashcardsView: View {
             finishedView
                 .transition(.opacity)
         } else if let currentCard = deck.currentCard {
-            let mainLayout = isCompactHeight
-                ? AnyLayout(HStackLayout(spacing: Spacing.large))
-                : AnyLayout(VStackLayout(spacing: Spacing.large))
+            GeometryReader { geometry in
+                let cardSize = Self.cardSize(in: geometry.size, isCompactHeight: isCompactHeight)
+                let mainLayout = isCompactHeight
+                    ? AnyLayout(HStackLayout(spacing: Spacing.large))
+                    : AnyLayout(VStackLayout(spacing: Spacing.large))
 
-            VStack(spacing: Spacing.medium) {
-                progressHeader
-                mainLayout {
-                    cardStack(for: currentCard)
-                    controls
+                VStack(spacing: Spacing.medium) {
+                    progressHeader
+                        .frame(width: isCompactHeight ? nil : cardSize.width)
+                    mainLayout {
+                        cardStack(for: currentCard, contentScale: Self.contentScale(for: cardSize))
+                            .frame(width: cardSize.width, height: cardSize.height)
+                        controls
+                    }
                 }
+                .frame(width: geometry.size.width, height: geometry.size.height)
             }
-            .frame(maxWidth: ContentWidth.flashcard + (isCompactHeight ? 200 : 0))
         }
     }
 
     // MARK: - Subviews
 
-    private func cardStack(for currentCard: Flashcard) -> some View {
-        FlippableCardView(card: currentCard, frontSide: deck.frontSide, isShowingBack: deck.isShowingBack)
+    private func cardStack(for currentCard: Flashcard, contentScale: CGFloat) -> some View {
+        FlippableCardView(
+            card: currentCard,
+            frontSide: deck.frontSide,
+            isShowingBack: deck.isShowingBack,
+            contentScale: contentScale
+        )
             .id(currentCard.persistentModelID)
             .transition(
                 isReduceMotionEnabled
                     ? .opacity
                     : .asymmetric(insertion: .scale(scale: 0.92).combined(with: .opacity), removal: .opacity)
             )
-            .frame(maxHeight: 520)
             .offset(x: dragOffset.width)
             .rotationEffect(.degrees(Double(dragOffset.width / 25)))
             .overlay { swipeHintOverlay }
@@ -237,6 +260,32 @@ struct FlashcardsView: View {
         }
     }
 
+    // MARK: - Sizing
+
+    /// Fills the space left after the header and controls with a pleasant card shape:
+    /// taller than wide on portrait screens, landscape on wide windows, never wider than `maximumCardWidth`.
+    static func cardSize(in containerSize: CGSize, isCompactHeight: Bool) -> CGSize {
+        let availableWidth = isCompactHeight
+            ? containerSize.width - sideControlsWidth - Spacing.large
+            : containerSize.width
+        let availableHeight = isCompactHeight
+            ? containerSize.height - progressHeaderHeight - Spacing.medium
+            : containerSize.height - progressHeaderHeight - bottomControlsHeight - Spacing.medium - Spacing.large
+
+        let cardWidth = min(availableWidth, maximumCardWidth)
+        let isPortraitContainer = containerSize.height > containerSize.width
+        let maximumHeightRatio: CGFloat = isPortraitContainer ? 1.3 : 0.85
+        let cardHeight = min(availableHeight, cardWidth * maximumHeightRatio)
+        return CGSize(width: max(cardWidth, 0), height: max(cardHeight, 0))
+    }
+
+    /// Text grows with whichever card dimension is tighter, so long words never overflow.
+    static func contentScale(for cardSize: CGSize) -> CGFloat {
+        let widthScale = cardSize.width / referenceCardSize.width
+        let heightScale = cardSize.height / referenceCardSize.height
+        return min(max(min(widthScale, heightScale), 1), maximumContentScale)
+    }
+
     // MARK: - Interaction
 
     private var swipeGesture: some Gesture {
@@ -296,6 +345,18 @@ struct FlashcardsView: View {
             }
         }
         hapticTrigger.fire(deck.isTrackingProgress && isKnown ? .success : .selection)
+    }
+
+    /// ⌘L / L: reads the term on the front, the German example (or the meaning) on the back.
+    private func speakVisibleSide() {
+        guard let currentCard = deck.currentCard else { return }
+        if deck.isTermSideVisible {
+            SpeechService.shared.speak(SpeakableText(currentCard.term, language: .german))
+        } else if let exampleSentence = currentCard.exampleSentence {
+            SpeechService.shared.speak(SpeakableText(exampleSentence, language: .german))
+        } else {
+            SpeechService.shared.speak(SpeakableText(currentCard.meaning, language: .vietnamese))
+        }
     }
 
     private func speakTermIfNeeded() {

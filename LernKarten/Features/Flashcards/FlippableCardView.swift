@@ -5,6 +5,13 @@ struct FlippableCardView: View {
     @Bindable var card: Flashcard
     let frontSide: FlashcardFrontSide
     let isShowingBack: Bool
+    /// Grows text and padding with the card, 1 = phone-sized card.
+    var contentScale: CGFloat = 1
+
+    /// Base sizes follow Dynamic Type; `contentScale` enlarges them on big cards.
+    @ScaledMetric(relativeTo: .largeTitle) private var baseTermFontSize: CGFloat = 34
+    @ScaledMetric(relativeTo: .title) private var baseMeaningFontSize: CGFloat = 28
+    @ScaledMetric(relativeTo: .callout) private var baseExampleFontSize: CGFloat = 16
 
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
     @State private var starToggleCount = 0
@@ -50,11 +57,12 @@ struct FlippableCardView: View {
                 }
             }
 
-            Text("Chạm vào thẻ để lật · chạm vào từ để nghe")
-                .font(.caption2)
+            Text(Self.interactionHint)
+                .font(.caption)
                 .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
         }
-        .padding(Spacing.large)
+        .padding(contentScale > 1.3 ? Spacing.xxLarge : Spacing.large)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.xLarge)
@@ -66,12 +74,12 @@ struct FlippableCardView: View {
     @ViewBuilder
     private func faceContent(showsTerm: Bool) -> some View {
         if showsTerm {
-            SpeakableWordsView(text: card.term, font: .largeTitle.weight(.semibold))
+            SpeakableWordsView(text: card.term, font: .system(size: baseTermFontSize * contentScale, weight: .semibold))
         } else {
-            VStack(spacing: Spacing.medium) {
+            VStack(spacing: Spacing.medium * contentScale) {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
                     Text(card.meaning)
-                        .font(.title.weight(.medium))
+                        .font(.system(size: baseMeaningFontSize * contentScale, weight: .medium))
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     SpeakButton(text: card.meaning, language: .vietnamese)
@@ -84,11 +92,22 @@ struct FlippableCardView: View {
                                 .foregroundStyle(.secondary)
                             SpeakButton(text: exampleSentence)
                         }
-                        SpeakableWordsView(text: exampleSentence, font: .callout.italic())
+                        SpeakableWordsView(
+                            text: exampleSentence,
+                            font: .system(size: baseExampleFontSize * max(1, contentScale * 0.85)).italic()
+                        )
                     }
                 }
             }
         }
+    }
+
+    private static var interactionHint: String {
+        #if os(macOS)
+        "Space: lật thẻ · ← →: chuyển thẻ · L hoặc ⌘L: nghe · bấm vào từ để nghe riêng"
+        #else
+        "Chạm vào thẻ để lật · chạm vào từ để nghe"
+        #endif
     }
 
     private var starButton: some View {
