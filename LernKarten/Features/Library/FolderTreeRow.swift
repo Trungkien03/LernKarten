@@ -48,7 +48,7 @@ struct FolderTreeRow: View {
             withMotionAwareAnimation { isExpanded.toggle() }
         }
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(isExpanded ? "Thu gọn thư mục" : "Mở thư mục")
+        .accessibilityHint(isExpanded ? String(localized: "Thu gọn thư mục") : String(localized: "Mở thư mục"))
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.small)
                 .fill(Color.accentColor.opacity(isDropTargeted ? 0.15 : 0))

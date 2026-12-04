@@ -8,8 +8,8 @@ enum TextFileReader {
 
         var errorDescription: String? {
             switch self {
-            case .accessDenied: "Không có quyền đọc tệp này."
-            case .unsupportedEncoding: "Không đọc được nội dung tệp (bảng mã không được hỗ trợ)."
+            case .accessDenied: String(localized: "Không có quyền đọc tệp này.")
+            case .unsupportedEncoding: String(localized: "Không đọc được nội dung tệp (bảng mã không được hỗ trợ).")
             }
         }
     }

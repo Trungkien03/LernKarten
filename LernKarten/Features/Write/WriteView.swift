@@ -90,7 +90,7 @@ struct WriteView: View {
             if session.phase == .answering {
                 WrittenAnswerInput(
                     answerText: $session.answerText,
-                    placeholder: session.direction.isPromptTerm ? "Gõ định nghĩa" : "Gõ thuật ngữ tiếng Đức",
+                    placeholder: session.direction.isPromptTerm ? String(localized: "Gõ định nghĩa") : String(localized: "Gõ thuật ngữ tiếng Đức"),
                     onSubmit: { withMotionAwareAnimation { session.submitAnswer() } },
                     onSkip: { withMotionAwareAnimation { session.skipCurrentCard() } }
                 )
@@ -109,10 +109,10 @@ struct WriteView: View {
     private var summaryView: some View {
         StudyCompletionView(
             systemImage: session.incorrectCards.isEmpty ? "checkmark.seal.fill" : "pencil.and.list.clipboard",
-            title: session.roundCards.isEmpty ? "Không có thẻ" : "Kết quả: \(session.scorePercent)%",
+            title: session.roundCards.isEmpty ? String(localized: "Không có thẻ") : String(localized: "Kết quả: \(session.scorePercent)%"),
             message: session.roundCards.isEmpty
-                ? "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao."
-                : "Đúng \(session.correctCards.count) · Sai \(session.incorrectCards.count) trên \(session.roundCards.count) thẻ"
+                ? String(localized: "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao.")
+                : String(localized: "Đúng \(session.correctCards.count) · Sai \(session.incorrectCards.count) trên \(session.roundCards.count) thẻ")
         ) {
             if !session.incorrectCards.isEmpty {
                 Button("Viết lại \(session.incorrectCards.count) thẻ sai") {

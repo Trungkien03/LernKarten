@@ -40,10 +40,10 @@ struct MatchView: View {
     private var readyView: some View {
         StudyCompletionView(
             systemImage: "square.grid.3x2.fill",
-            title: "Sẵn sàng chơi?",
+            title: String(localized: "Sẵn sàng chơi?"),
             message: game.hasEnoughCards
-                ? "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể. Mỗi lần ghép sai bị cộng 1 giây."
-                : "Cần ít nhất 2 thẻ để chơi Ghép thẻ."
+                ? String(localized: "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể. Mỗi lần ghép sai bị cộng 1 giây.")
+                : String(localized: "Cần ít nhất 2 thẻ để chơi Ghép thẻ.")
         ) {
             if let bestMatchDuration = studySet.bestMatchDuration {
                 Text("Kỷ lục: \(bestMatchDuration.stopwatchText)")
@@ -88,15 +88,19 @@ struct MatchView: View {
     private var finishedView: some View {
         StudyCompletionView(
             systemImage: isNewBestTime ? "crown.fill" : "timer",
-            title: game.finalDuration.map { "Hoàn thành trong \($0.stopwatchText)" } ?? "Hoàn thành!",
+            title: game.finalDuration.map { String(localized: "Hoàn thành trong \($0.stopwatchText)") } ?? String(localized: "Hoàn thành!"),
             message: isNewBestTime
-                ? "Kỷ lục mới! 🎉"
-                : "Kỷ lục của bạn: \(studySet.bestMatchDuration?.stopwatchText ?? "—")"
+                ? String(localized: "Kỷ lục mới! 🎉")
+                : String(localized: "Kỷ lục của bạn: \(bestTimeText)")
         ) {
             Button("Chơi lại") { withMotionAwareAnimation { game.start() } }
                 .buttonStyle(.borderedProminent)
                 .keyboardShortcut(.defaultAction)
         }
+    }
+
+    private var bestTimeText: String {
+        studySet.bestMatchDuration?.stopwatchText ?? "—"
     }
 
     private func displayState(for tile: MatchTile) -> MatchTileView.DisplayState {

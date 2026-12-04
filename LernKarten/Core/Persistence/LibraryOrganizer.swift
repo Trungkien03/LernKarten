@@ -8,7 +8,7 @@ enum LibraryOrganizer {
 
         var errorDescription: String? {
             switch self {
-            case .folderIntoItself: "Không thể chuyển thư mục vào chính nó hoặc thư mục con của nó."
+            case .folderIntoItself: String(localized: "Không thể chuyển thư mục vào chính nó hoặc thư mục con của nó.")
             }
         }
     }
@@ -17,7 +17,7 @@ enum LibraryOrganizer {
     @discardableResult
     static func createFolder(named name: String, in parentFolder: StudyFolder?, context: ModelContext) -> StudyFolder {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let folder = StudyFolder(name: trimmedName.isEmpty ? "Thư mục mới" : trimmedName)
+        let folder = StudyFolder(name: trimmedName.isEmpty ? String(localized: "Thư mục mới") : trimmedName)
         context.insert(folder)
         folder.parent = parentFolder
         parentFolder?.markAsUpdated()

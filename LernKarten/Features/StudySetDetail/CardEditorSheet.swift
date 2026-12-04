@@ -26,7 +26,7 @@ struct CardEditorSheet: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(card == nil ? "Thêm thẻ" : "Sửa thẻ")
+            .navigationTitle(card == nil ? String(localized: "Thêm thẻ") : String(localized: "Sửa thẻ"))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

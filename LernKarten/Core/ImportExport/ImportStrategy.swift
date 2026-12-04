@@ -13,17 +13,17 @@ enum ImportStrategy: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .append: "Thêm vào cuối"
-        case .merge: "Cập nhật & thêm mới"
-        case .replaceAll: "Thay thế toàn bộ"
+        case .append: String(localized: "Thêm vào cuối")
+        case .merge: String(localized: "Cập nhật & thêm mới")
+        case .replaceAll: String(localized: "Thay thế toàn bộ")
         }
     }
 
     var explanation: String {
         switch self {
-        case .append: "Tất cả thẻ được thêm vào cuối học phần."
-        case .merge: "Thẻ trùng thuật ngữ sẽ được cập nhật định nghĩa (giữ tiến độ học), thẻ mới được thêm vào."
-        case .replaceAll: "Xóa toàn bộ thẻ hiện có rồi thay bằng dữ liệu mới."
+        case .append: String(localized: "Tất cả thẻ được thêm vào cuối học phần.")
+        case .merge: String(localized: "Thẻ trùng thuật ngữ sẽ được cập nhật định nghĩa (giữ tiến độ học), thẻ mới được thêm vào.")
+        case .replaceAll: String(localized: "Xóa toàn bộ thẻ hiện có rồi thay bằng dữ liệu mới.")
         }
     }
 }
@@ -34,9 +34,9 @@ struct ImportSummary: Equatable {
     var removedCount = 0
 
     var description: String {
-        var parts = ["Thêm \(addedCount) thẻ"]
-        if updatedCount > 0 { parts.append("cập nhật \(updatedCount) thẻ") }
-        if removedCount > 0 { parts.append("xóa \(removedCount) thẻ") }
+        var parts = [String(localized: "Thêm \(addedCount) thẻ")]
+        if updatedCount > 0 { parts.append(String(localized: "cập nhật \(updatedCount) thẻ")) }
+        if removedCount > 0 { parts.append(String(localized: "xóa \(removedCount) thẻ")) }
         return parts.joined(separator: ", ")
     }
 }

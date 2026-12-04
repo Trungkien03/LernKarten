@@ -48,7 +48,7 @@ struct LibraryView: View {
             sheetContent(for: sheet)
         }
         .confirmationDialog(
-            "Xóa học phần này?",
+            String(localized: "Xóa học phần này?"),
             isPresented: isPresenting($studySetPendingDeletion),
             titleVisibility: .visible,
             presenting: studySetPendingDeletion
@@ -58,7 +58,7 @@ struct LibraryView: View {
             Text("\(studySet.cardList.count) thẻ và toàn bộ tiến độ học sẽ bị xóa vĩnh viễn.")
         }
         .confirmationDialog(
-            "Xóa thư mục này?",
+            String(localized: "Xóa thư mục này?"),
             isPresented: isPresenting($folderPendingDeletion),
             titleVisibility: .visible,
             presenting: folderPendingDeletion

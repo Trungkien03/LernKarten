@@ -16,8 +16,8 @@ struct ExportView: View {
             Form {
                 SeparatorPickerSection(
                     separators: $separators,
-                    termTitle: "Giữa thuật ngữ và định nghĩa",
-                    cardTitle: "Giữa các thẻ"
+                    termTitle: String(localized: "Giữa thuật ngữ và định nghĩa"),
+                    cardTitle: String(localized: "Giữa các thẻ")
                 )
 
                 Section {
@@ -33,7 +33,7 @@ struct ExportView: View {
                 }
 
                 Section {
-                    Button(didCopy ? "Đã sao chép!" : "Sao chép văn bản", systemImage: didCopy ? "checkmark" : "doc.on.doc") {
+                    Button(didCopy ? String(localized: "Đã sao chép!") : String(localized: "Sao chép văn bản"), systemImage: didCopy ? "checkmark" : "doc.on.doc") {
                         Clipboard.copy(exportedText)
                         withMotionAwareAnimation { didCopy = true }
                     }

@@ -42,7 +42,7 @@ struct StudySetDetailView: View {
         }
         .navigationTitle(studySet.title)
         .inlineNavigationTitleDisplay()
-        .searchable(text: $searchText, prompt: "Tìm thuật ngữ hoặc định nghĩa")
+        .searchable(text: $searchText, prompt: String(localized: "Tìm thuật ngữ hoặc định nghĩa"))
         .navigationDestination(item: $selectedStudyMode) { mode in
             StudyModeDestination(mode: mode, studySet: studySet)
         }
@@ -178,7 +178,7 @@ struct StudySetDetailView: View {
 
     private var studyModeSubtitles: [StudyMode: String] {
         guard let resumePoint = FlashcardResumePoint(studySet: studySet) else { return [:] }
-        return [.flashcards: "Tiếp tục ở thẻ \(resumePoint.cardNumber.formatted())/\(resumePoint.totalCardCount.formatted()) · đã xem \(studySet.flashcardViewedCount.formatted())"]
+        return [.flashcards: String(localized: "Tiếp tục ở thẻ \(resumePoint.cardNumber.formatted())/\(resumePoint.totalCardCount.formatted()) · đã xem \(studySet.flashcardViewedCount.formatted())")]
     }
 
     // MARK: - Filtering

@@ -45,7 +45,7 @@ struct TestTrueFalseCard: View {
             HStack(spacing: Spacing.small) {
                 ForEach([true, false], id: \.self) { answer in
                     ChoiceOptionButton(
-                        text: answer ? "Đúng" : "Sai",
+                        text: answer ? String(localized: "Đúng") : "Sai",
                         shortcutNumber: nil,
                         displayState: displayState(for: answer)
                     ) {

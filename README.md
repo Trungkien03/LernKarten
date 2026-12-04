@@ -18,6 +18,12 @@ Lần chạy đầu tiên app tự nạp dữ liệu mẫu: **1.192 thẻ Đức
 | Phát âm | Tự nhận diện phần tiếng Đức (bỏ qua ghi chú tiếng Việt), chạm từng từ để nghe, tô sáng từ đang đọc, đọc câu ví dụ, tự động phát âm |
 | Nhập / Xuất | Giống Quizlet: dán văn bản hoặc chọn tệp .txt/.csv, chọn ký tự phân tách (Tab / phẩy / tùy chỉnh — dòng mới / chấm phẩy / tùy chỉnh), xem trước; cập nhật học phần đã có bằng *Thêm vào cuối*, *Cập nhật & thêm mới* hoặc *Thay thế toàn bộ*; xuất ra clipboard, Share Sheet hoặc tệp |
 
+## Ngôn ngữ
+
+Giao diện có **Tiếng Việt** (ngôn ngữ gốc) và **English**, quản lý bằng String Catalog `Resources/Localizable.xcstrings` (có số ít / số nhiều cho tiếng Anh). Đổi trong **Cài đặt → Ngôn ngữ** (Theo hệ thống / Tiếng Việt / English) hoặc trong mục ngôn ngữ riêng cho từng app của iOS/macOS; ngôn ngữ mới áp dụng khi mở lại app (Mac có nút *Khởi động lại ngay*). Nội dung thẻ không bị dịch.
+
+Thêm chuỗi mới: viết chuỗi tiếng Việt trong `Text("…")`, `Button("…")`… hoặc `String(localized: "…")`, build trong Xcode để chuỗi xuất hiện trong catalog, rồi điền bản tiếng Anh.
+
 ## Đồng bộ iCloud
 
 Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ đồng bộ giữa iPhone, iPad và Mac qua **SwiftData + CloudKit** (private database `iCloud.com.trungkien.LernKarten`). Các thiết bị chỉ cần đăng nhập cùng Apple ID và bật iCloud; trạng thái hiển thị ở **Cài đặt → Đồng bộ**.

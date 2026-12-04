@@ -4,6 +4,7 @@ import SwiftUI
 enum AppSettings {
     enum Keys {
         static let appearance = "settings.appearance"
+        static let appLanguage = "settings.appLanguage"
         static let isHapticsEnabled = "settings.isHapticsEnabled"
         static let defaultStudyDirection = "settings.defaultStudyDirection"
         static let learnRoundSize = "settings.learnRoundSize"
@@ -66,9 +67,9 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: "Theo hệ thống"
-        case .light: "Sáng"
-        case .dark: "Tối"
+        case .system: String(localized: "Theo hệ thống")
+        case .light: String(localized: "Sáng")
+        case .dark: String(localized: "Tối")
         }
     }
 

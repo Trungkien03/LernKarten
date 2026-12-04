@@ -70,10 +70,10 @@ struct TestResultHeader: View {
 
     private var headline: String {
         switch result.percent {
-        case 90...: "Xuất sắc! 🎉"
-        case 70..<90: "Làm tốt lắm!"
-        case 50..<70: "Khá ổn, ôn thêm nhé."
-        default: "Cần luyện tập thêm."
+        case 90...: String(localized: "Xuất sắc! 🎉")
+        case 70..<90: String(localized: "Làm tốt lắm!")
+        case 50..<70: String(localized: "Khá ổn, ôn thêm nhé.")
+        default: String(localized: "Cần luyện tập thêm.")
         }
     }
 }

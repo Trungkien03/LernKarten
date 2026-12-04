@@ -22,7 +22,7 @@ struct StudySetInfoEditor: View {
                     .lineLimit(2...5)
             }
             .formStyle(.grouped)
-            .navigationTitle(studySet == nil ? "Học phần mới" : "Sửa học phần")
+            .navigationTitle(studySet == nil ? String(localized: "Học phần mới") : String(localized: "Sửa học phần"))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

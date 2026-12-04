@@ -14,9 +14,9 @@ enum LearnStage: Int, CaseIterable, Comparable {
 
     var title: String {
         switch self {
-        case .notStudied: "Chưa học"
-        case .learning: "Đang học"
-        case .mastered: "Đã thuộc"
+        case .notStudied: String(localized: "Chưa học")
+        case .learning: String(localized: "Đang học")
+        case .mastered: String(localized: "Đã thuộc")
         }
     }
 

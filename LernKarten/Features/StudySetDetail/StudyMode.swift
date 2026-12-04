@@ -11,21 +11,21 @@ enum StudyMode: String, CaseIterable, Identifiable, Hashable {
 
     var title: String {
         switch self {
-        case .flashcards: "Thẻ ghi nhớ"
-        case .learn: "Học"
-        case .write: "Viết chính tả"
-        case .match: "Ghép thẻ"
-        case .test: "Kiểm tra"
+        case .flashcards: String(localized: "Thẻ ghi nhớ")
+        case .learn: String(localized: "Học")
+        case .write: String(localized: "Viết chính tả")
+        case .match: String(localized: "Ghép thẻ")
+        case .test: String(localized: "Kiểm tra")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .flashcards: "Lật thẻ, ôn nhanh"
-        case .learn: "Trắc nghiệm → tự gõ, theo tiến độ"
-        case .write: "Gõ lại đáp án đúng chính tả"
-        case .match: "Ghép cặp nhanh nhất có thể"
-        case .test: "Đề kiểm tra tổng hợp"
+        case .flashcards: String(localized: "Lật thẻ, ôn nhanh")
+        case .learn: String(localized: "Trắc nghiệm → tự gõ, theo tiến độ")
+        case .write: String(localized: "Gõ lại đáp án đúng chính tả")
+        case .match: String(localized: "Ghép cặp nhanh nhất có thể")
+        case .test: String(localized: "Đề kiểm tra tổng hợp")
         }
     }
 

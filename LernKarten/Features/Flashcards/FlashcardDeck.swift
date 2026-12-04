@@ -9,8 +9,8 @@ enum FlashcardFrontSide: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .term: "Thuật ngữ"
-        case .definition: "Định nghĩa"
+        case .term: String(localized: "Thuật ngữ")
+        case .definition: String(localized: "Định nghĩa")
         }
     }
 }

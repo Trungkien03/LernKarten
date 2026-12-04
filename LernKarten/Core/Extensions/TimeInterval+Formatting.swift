@@ -10,6 +10,6 @@ extension TimeInterval {
         if minutes > 0 {
             return String(format: "%d:%02d.%d", minutes, seconds, tenths)
         }
-        return String(format: "%d.%d giây", seconds, tenths)
+        return String(format: String(localized: "%d.%d giây"), seconds, tenths)
     }
 }

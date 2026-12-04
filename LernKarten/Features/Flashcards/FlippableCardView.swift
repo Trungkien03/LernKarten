@@ -38,7 +38,7 @@ struct FlippableCardView: View {
     private func cardFace(showsTerm: Bool) -> some View {
         VStack(spacing: Spacing.medium) {
             HStack(spacing: Spacing.small) {
-                Text(showsTerm ? "Thuật ngữ" : "Định nghĩa")
+                Text(showsTerm ? String(localized: "Thuật ngữ") : String(localized: "Định nghĩa"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: Spacing.xSmall)
@@ -104,9 +104,9 @@ struct FlippableCardView: View {
 
     private static var interactionHint: String {
         #if os(macOS)
-        "Space: lật thẻ · ← →: chuyển thẻ · L hoặc ⌘L: nghe · bấm vào từ để nghe riêng"
+        String(localized: "Space: lật thẻ · ← →: chuyển thẻ · L hoặc ⌘L: nghe · bấm vào từ để nghe riêng")
         #else
-        "Chạm vào thẻ để lật · chạm vào từ để nghe"
+        String(localized: "Chạm vào thẻ để lật · chạm vào từ để nghe")
         #endif
     }
 
@@ -120,7 +120,7 @@ struct FlippableCardView: View {
                 .symbolEffect(.bounce, value: starToggleCount)
                 .frame(minWidth: HitTarget.minimum / 1.5, minHeight: HitTarget.minimum / 1.5)
                 .contentShape(Rectangle())
-                .accessibilityLabel(card.isStarred ? "Bỏ gắn sao" : "Gắn sao")
+                .accessibilityLabel(card.isStarred ? String(localized: "Bỏ gắn sao") : String(localized: "Gắn sao"))
         }
         .buttonStyle(.borderless)
         .hapticFeedback(.selection, trigger: starToggleCount)

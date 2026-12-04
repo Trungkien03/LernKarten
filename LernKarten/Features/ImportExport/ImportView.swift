@@ -46,8 +46,8 @@ struct ImportView: View {
 
                 SeparatorPickerSection(
                     separators: $viewModel.separators,
-                    termTitle: "Giữa thuật ngữ và định nghĩa",
-                    cardTitle: "Giữa các thẻ"
+                    termTitle: String(localized: "Giữa thuật ngữ và định nghĩa"),
+                    cardTitle: String(localized: "Giữa các thẻ")
                 )
 
                 if viewModel.isUpdatingExistingSet {
@@ -65,7 +65,7 @@ struct ImportView: View {
                 previewSection
             }
             .formStyle(.grouped)
-            .navigationTitle(viewModel.isUpdatingExistingSet ? "Cập nhật bằng nhập" : "Nhập dữ liệu")
+            .navigationTitle(viewModel.isUpdatingExistingSet ? String(localized: "Cập nhật bằng nhập") : String(localized: "Nhập dữ liệu"))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

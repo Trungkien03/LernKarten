@@ -10,10 +10,10 @@ enum TestQuestionType: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .trueFalse: "Đúng / Sai"
-        case .multipleChoice: "Trắc nghiệm"
-        case .matching: "Ghép thẻ"
-        case .written: "Tự luận (gõ chính tả)"
+        case .trueFalse: String(localized: "Đúng / Sai")
+        case .multipleChoice: String(localized: "Trắc nghiệm")
+        case .matching: String(localized: "Ghép thẻ")
+        case .written: String(localized: "Tự luận (gõ chính tả)")
         }
     }
 
