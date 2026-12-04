@@ -22,15 +22,22 @@ enum SampleDataSeeder {
         insertSampleSet(into: context)
     }
 
-    @MainActor
-    @discardableResult
-    static func insertSampleSet(into context: ModelContext) -> StudySet? {
+    /// Number of cards in the bundled sample; a synced copy with fewer cards is still downloading.
+    static let sampleCardCount: Int = loadSampleCards().count
+
+    private static func loadSampleCards() -> [ParsedCard] {
         guard
             let fileURL = Bundle.main.url(forResource: resourceName, withExtension: "txt"),
             let rawText = try? String(contentsOf: fileURL, encoding: .utf8)
-        else { return nil }
+        else { return [] }
+        return CardTextParser.parse(rawText, separators: .quizletDefault)
+    }
 
-        let parsedCards = CardTextParser.parse(rawText, separators: .quizletDefault)
+    @MainActor
+    @discardableResult
+    static func insertSampleSet(into context: ModelContext) -> StudySet? {
+        let parsedCards = loadSampleCards()
+        guard !parsedCards.isEmpty else { return nil }
         let sampleSet = StudySetImporter.createStudySet(
             title: sampleSetTitle,
             summary: sampleSetSummary,

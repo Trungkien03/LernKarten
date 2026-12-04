@@ -16,6 +16,15 @@ final class StudySet {
     /// Identifies bundled content (e.g. the sample vocabulary) so copies created
     /// on different devices before they synced can be merged into one.
     var sourceIdentifier: String?
+    /// The folder this set lives in; `nil` means the top of the library.
+    var folder: StudyFolder?
+
+    // Flashcards memory — where the user stopped, synced across devices.
+    /// `Flashcard.position` of the card on screen when Flashcards was last left; `nil` = start over.
+    var flashcardLastPosition: Int?
+    /// Seed of the shuffled order, so a shuffled deck resumes in the same order. `nil` = not shuffled.
+    var flashcardShuffleSeed: Int?
+    var flashcardLastStudiedAt: Date?
 
     @Relationship(deleteRule: .cascade, inverse: \Flashcard.studySet)
     var cards: [Flashcard]? = []
@@ -58,8 +67,21 @@ extension StudySet {
         updatedAt = .now
     }
 
+    /// Cards seen at least once in Flashcards.
+    var flashcardViewedCount: Int {
+        cardList.filter { $0.flashcardViewedAt != nil }.count
+    }
+
+    func resetFlashcardMemory() {
+        flashcardLastPosition = nil
+        flashcardShuffleSeed = nil
+        flashcardLastStudiedAt = nil
+        cardList.forEach { $0.flashcardViewedAt = nil }
+    }
+
     func resetLearningProgress() {
         cardList.forEach { $0.resetProgress() }
+        resetFlashcardMemory()
         markAsUpdated()
     }
 }

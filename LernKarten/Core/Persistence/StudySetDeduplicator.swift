@@ -17,8 +17,12 @@ enum StudySetDeduplicator {
 
         var removedSetCount = 0
         for duplicateSets in setsBySource.values where duplicateSets.count > 1 {
+            // iCloud delivers a set before all of its cards. Merging a half-downloaded copy would drop
+            // the progress of cards still on the way, so wait until every copy is complete.
+            let completeSets = duplicateSets.filter(isFullyDownloaded)
+            guard completeSets.count > 1 else { continue }
             // Every device must pick the same survivor, otherwise each would delete the other's copy.
-            let sortedSets = duplicateSets.sorted(by: isPreferredSurvivor)
+            let sortedSets = completeSets.sorted(by: isPreferredSurvivor)
             guard let survivingSet = sortedSets.first else { continue }
             for duplicateSet in sortedSets.dropFirst() {
                 merge(duplicateSet, into: survivingSet)
@@ -30,6 +34,11 @@ enum StudySetDeduplicator {
             try? context.save()
         }
         return removedSetCount
+    }
+
+    private static func isFullyDownloaded(_ studySet: StudySet) -> Bool {
+        guard studySet.sourceIdentifier == SampleDataSeeder.sampleSourceIdentifier else { return true }
+        return studySet.cardList.count >= SampleDataSeeder.sampleCardCount
     }
 
     /// Oldest set wins; ties are broken by values that are identical on every device.
@@ -59,6 +68,13 @@ enum StudySetDeduplicator {
             survivingSet.bestMatchDuration = min(survivingSet.bestMatchDuration ?? duplicateBest, duplicateBest)
         }
         survivingSet.updatedAt = max(survivingSet.updatedAt, duplicateSet.updatedAt)
+        survivingSet.folder = survivingSet.folder ?? duplicateSet.folder
+        // Resume Flashcards wherever the user studied most recently.
+        if (duplicateSet.flashcardLastStudiedAt ?? .distantPast) > (survivingSet.flashcardLastStudiedAt ?? .distantPast) {
+            survivingSet.flashcardLastPosition = duplicateSet.flashcardLastPosition
+            survivingSet.flashcardShuffleSeed = duplicateSet.flashcardShuffleSeed
+            survivingSet.flashcardLastStudiedAt = duplicateSet.flashcardLastStudiedAt
+        }
     }
 
     /// Keeps the furthest progress: highest stage, most answers, starred if starred anywhere.
@@ -69,6 +85,9 @@ enum StudySetDeduplicator {
         targetCard.isStarred = targetCard.isStarred || sourceCard.isStarred
         if let sourceDate = sourceCard.lastStudiedAt {
             targetCard.lastStudiedAt = max(targetCard.lastStudiedAt ?? sourceDate, sourceDate)
+        }
+        if let sourceViewedDate = sourceCard.flashcardViewedAt {
+            targetCard.flashcardViewedAt = max(targetCard.flashcardViewedAt ?? sourceViewedDate, sourceViewedDate)
         }
     }
 

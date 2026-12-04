@@ -21,7 +21,7 @@ struct StudySetDetailView: View {
             }
 
             Section {
-                StudyModeGrid { mode in selectedStudyMode = mode }
+                StudyModeGrid(subtitleOverrides: studyModeSubtitles) { mode in selectedStudyMode = mode }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             } header: {
@@ -62,6 +62,15 @@ struct StudySetDetailView: View {
     private var headerView: some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             VStack(alignment: .leading, spacing: Spacing.xxSmall) {
+                if let folder = studySet.folder {
+                    HStack(spacing: Spacing.xxSmall) {
+                        Image(systemName: "folder.fill")
+                        Text(folder.path)
+                    }
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                }
                 Text(studySet.title)
                     .font(.title2.bold())
                     .fixedSize(horizontal: false, vertical: true)
@@ -138,6 +147,7 @@ struct StudySetDetailView: View {
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 Button("Sửa thông tin học phần", systemImage: "pencil") { activeSheet = .editInfo }
+                Button("Di chuyển tới thư mục…", systemImage: "folder") { activeSheet = .moveToFolder }
                 Divider()
                 Button("Cập nhật bằng cách nhập", systemImage: "square.and.arrow.down") { activeSheet = .updateImport }
                 Button("Xuất", systemImage: "square.and.arrow.up") { activeSheet = .export }
@@ -159,7 +169,16 @@ struct StudySetDetailView: View {
         case .editInfo: StudySetInfoEditor(studySet: studySet)
         case .updateImport: ImportView(target: .existingStudySet(studySet))
         case .export: ExportView(studySet: studySet)
+        case .moveToFolder:
+            MoveDestinationSheet(itemName: studySet.title, currentFolder: studySet.folder, movingFolder: nil) { destination in
+                LibraryOrganizer.move(studySet, to: destination)
+            }
         }
+    }
+
+    private var studyModeSubtitles: [StudyMode: String] {
+        guard let resumePoint = FlashcardResumePoint(studySet: studySet) else { return [:] }
+        return [.flashcards: "Tiếp tục ở thẻ \(resumePoint.cardNumber.formatted())/\(resumePoint.totalCardCount.formatted()) · đã xem \(studySet.flashcardViewedCount.formatted())"]
     }
 
     // MARK: - Filtering
@@ -181,6 +200,7 @@ private enum DetailSheet: Identifiable {
     case editInfo
     case updateImport
     case export
+    case moveToFolder
 
     var id: String {
         switch self {
@@ -189,6 +209,7 @@ private enum DetailSheet: Identifiable {
         case .editInfo: "editInfo"
         case .updateImport: "updateImport"
         case .export: "export"
+        case .moveToFolder: "moveToFolder"
         }
     }
 }

@@ -48,10 +48,30 @@ struct StudySetDeduplicatorTests {
     }
 
     private func makeSet(title: String, createdAt: Date, in context: ModelContext) -> StudySet {
-        let studySet = StudySet(title: title, createdAt: createdAt, sourceIdentifier: SampleDataSeeder.sampleSourceIdentifier)
+        // A non-sample source: completeness only matters for the bundled sample set.
+        let studySet = StudySet(title: title, createdAt: createdAt, sourceIdentifier: "test.bundled-set")
         context.insert(studySet)
         let card = Flashcard(term: "der Mann", definition: "người đàn ông", position: 0)
         card.studySet = studySet
         return studySet
+    }
+}
+
+@MainActor
+struct StudySetDeduplicatorDownloadTests {
+    @Test func waitsUntilEverySampleCopyHasAllItsCards() throws {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let completeSet = try #require(SampleDataSeeder.insertSampleSet(into: context))
+        completeSet.createdAt = .distantPast
+
+        // A copy from another device whose cards are still downloading.
+        let partialSet = StudySet(title: completeSet.title, sourceIdentifier: SampleDataSeeder.sampleSourceIdentifier)
+        context.insert(partialSet)
+        let downloadedCard = Flashcard(term: "der Mann, die Männer", definition: "Người đàn ông", position: 0)
+        downloadedCard.studySet = partialSet
+
+        #expect(StudySetDeduplicator.mergeDuplicates(in: context) == 0)
+        #expect(try context.fetch(FetchDescriptor<StudySet>()).count == 2)
     }
 }

@@ -23,7 +23,7 @@ struct FlashcardsView: View {
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
 
     init(studySet: StudySet) {
-        _deck = State(initialValue: FlashcardDeck(cards: studySet.orderedCards))
+        _deck = State(initialValue: FlashcardDeck(studySet: studySet))
     }
 
     /// Short screens (iPhone landscape, small cover displays) put the controls beside the card.
@@ -97,6 +97,10 @@ struct FlashcardsView: View {
                     mainLayout {
                         cardStack(for: currentCard, contentScale: Self.contentScale(for: cardSize))
                             .frame(width: cardSize.width, height: cardSize.height)
+                            // Sits over the card's hint line so it never hides the position counter.
+                            .overlay(alignment: .bottom) {
+                                resumeBanner.padding(Spacing.medium)
+                            }
                         controls
                     }
                 }
@@ -152,8 +156,46 @@ struct FlashcardsView: View {
             .font(.subheadline.weight(.semibold))
             .contentTransition(.numericText())
             ProgressView(value: Double(deck.currentIndex), total: Double(max(deck.cards.count, 1)))
+            FlashcardStatsRow(
+                viewedCardCount: deck.viewedCardCount,
+                totalCardCount: deck.totalCardCount,
+                remainingCardCount: deck.remainingCardCount,
+                previousSessionDate: deck.previousSessionDate
+            )
         }
         .motionAwareAnimation(AppAnimation.standard, value: deck.currentIndex)
+    }
+
+    @ViewBuilder
+    private var resumeBanner: some View {
+        if let resumedCardNumber = deck.resumedCardNumber {
+            HStack(spacing: Spacing.small) {
+                Label("Tiếp tục từ thẻ \(resumedCardNumber)", systemImage: "bookmark.fill")
+                    .font(.subheadline.weight(.semibold))
+                Spacer(minLength: Spacing.xSmall)
+                Button("Học từ đầu") {
+                    withMotionAwareAnimation { deck.restart() }
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                Button {
+                    withMotionAwareAnimation { deck.dismissResumeNotice() }
+                } label: {
+                    Image(systemName: "xmark")
+                        .accessibilityLabel("Đóng")
+                }
+                .buttonStyle(.borderless)
+            }
+            .padding(.horizontal, Spacing.medium)
+            .padding(.vertical, Spacing.small)
+            .background(.regularMaterial, in: Capsule())
+            .shadow(color: .black.opacity(0.1), radius: 8, y: 4)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .task {
+                try? await Task.sleep(for: .seconds(5))
+                withMotionAwareAnimation { deck.dismissResumeNotice() }
+            }
+        }
     }
 
     private var controls: some View {
@@ -251,8 +293,11 @@ struct FlashcardsView: View {
                     }
                 }
                 Divider()
-                Button("Bắt đầu lại", systemImage: "arrow.counterclockwise") {
+                Button("Học lại từ thẻ đầu", systemImage: "arrow.counterclockwise") {
                     withMotionAwareAnimation { deck.restart() }
+                }
+                Button("Xóa lịch sử xem", systemImage: "eye.slash", role: .destructive) {
+                    withMotionAwareAnimation { deck.clearHistory() }
                 }
             } label: {
                 Label("Tùy chọn", systemImage: "slider.horizontal.3")

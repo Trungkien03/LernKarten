@@ -1,3 +1,4 @@
+import CoreData
 import SwiftData
 import SwiftUI
 
@@ -44,6 +45,10 @@ struct AppRootView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active { mergeSyncedDuplicates() }
+        }
+        // Fires whenever iCloud imports changes (including cards that arrive after their set).
+        .onReceive(NotificationCenter.default.publisher(for: .NSPersistentStoreRemoteChange).receive(on: RunLoop.main)) { _ in
+            mergeSyncedDuplicates()
         }
         #if os(macOS)
         .frame(minWidth: 760, minHeight: 540)

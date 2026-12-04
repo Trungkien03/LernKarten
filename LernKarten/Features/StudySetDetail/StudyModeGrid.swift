@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct StudyModeGrid: View {
+    /// Overrides a tile's subtitle, e.g. "Tiếp tục ở thẻ 245/1.192" for Flashcards.
+    var subtitleOverrides: [StudyMode: String] = [:]
     let onSelect: (StudyMode) -> Void
 
     /// Tiles grow with Dynamic Type so labels never truncate.
@@ -15,7 +17,7 @@ struct StudyModeGrid: View {
                 Button {
                     onSelect(mode)
                 } label: {
-                    StudyModeTile(mode: mode)
+                    StudyModeTile(mode: mode, subtitle: subtitleOverrides[mode] ?? mode.subtitle)
                 }
                 .buttonStyle(.pressable)
                 .iPadPointerLiftEffect()
@@ -26,6 +28,7 @@ struct StudyModeGrid: View {
 
 private struct StudyModeTile: View {
     let mode: StudyMode
+    let subtitle: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
@@ -39,7 +42,7 @@ private struct StudyModeTile: View {
             Text(mode.title)
                 .font(.headline)
                 .foregroundStyle(.primary)
-            Text(mode.subtitle)
+            Text(subtitle)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(2, reservesSpace: true)

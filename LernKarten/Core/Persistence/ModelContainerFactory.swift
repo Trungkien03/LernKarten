@@ -2,7 +2,7 @@ import OSLog
 import SwiftData
 
 enum ModelContainerFactory {
-    static let schema = Schema([StudySet.self, Flashcard.self])
+    static let schema = Schema([StudyFolder.self, StudySet.self, Flashcard.self])
     /// iCloud container shared by the iOS, iPadOS and macOS apps (same Apple ID ⇒ same data).
     static let cloudKitContainerIdentifier = "iCloud.com.trungkien.LernKarten"
 

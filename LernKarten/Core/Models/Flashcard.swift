@@ -14,6 +14,8 @@ final class Flashcard {
     var correctAnswerCount: Int = 0
     var incorrectAnswerCount: Int = 0
     var lastStudiedAt: Date?
+    /// First / latest time the card was shown in Flashcards.
+    var flashcardViewedAt: Date?
     var studySet: StudySet?
 
     init(term: String, definition: String, position: Int, isStarred: Bool = false) {

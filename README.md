@@ -8,8 +8,9 @@ Lần chạy đầu tiên app tự nạp dữ liệu mẫu: **1.192 thẻ Đức
 
 | Chế độ | Mô tả |
 | --- | --- |
+| Thư mục | Gom học phần vào thư mục, thư mục lồng nhau không giới hạn; tạo / đổi tên / di chuyển / xóa (nội dung được chuyển ra thư mục cha), kéo-thả trên Mac và iPad |
 | Duyệt (Browse) | Danh sách thẻ, tìm kiếm, lọc theo sao / tiến độ, thêm / sửa / xóa thẻ |
-| Thẻ ghi nhớ | Lật 3D, vuốt, trộn thẻ, chỉ thẻ gắn sao, theo dõi "Đã biết / Đang học", phím tắt (Space, ← →) |
+| Thẻ ghi nhớ | Lật 3D, vuốt, trộn thẻ, chỉ thẻ gắn sao, theo dõi "Đã biết / Đang học", phím tắt (Space, ← →, L / ⌘L); **nhớ vị trí** từng học phần (kể cả khi trộn), thống kê đã xem / còn lại / lần trước, đồng bộ qua iCloud |
 | Học | Thuật toán thích ứng: trắc nghiệm → tự luận, theo vòng, lưu tiến độ trên từng thẻ |
 | Viết chính tả | Gõ đáp án cho từng thẻ, chấm lỗi gõ (ä = ae, ß = ss), "Tôi đã trả lời đúng", viết lại thẻ sai |
 | Ghép thẻ | 6 cặp, bấm giờ, phạt +1 giây khi sai, lưu kỷ lục |

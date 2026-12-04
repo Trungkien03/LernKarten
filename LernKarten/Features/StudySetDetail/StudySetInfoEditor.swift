@@ -5,6 +5,8 @@ import SwiftUI
 struct StudySetInfoEditor: View {
     /// `nil` creates a new study set.
     let studySet: StudySet?
+    /// Folder a newly created set goes into.
+    var folder: StudyFolder? = nil
     var onSave: (StudySet) -> Void = { _ in }
 
     @Environment(\.dismiss) private var dismiss
@@ -51,6 +53,7 @@ struct StudySetInfoEditor: View {
         } else {
             savedSet = StudySet(title: trimmedTitle, summary: trimmedSummary)
             modelContext.insert(savedSet)
+            LibraryOrganizer.move(savedSet, to: folder)
         }
         onSave(savedSet)
         dismiss()
