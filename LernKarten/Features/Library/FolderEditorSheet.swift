@@ -26,14 +26,14 @@ struct FolderEditorSheet: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(folder == nil ? String(localized: "Thư mục mới") : String(localized: "Đổi tên thư mục"))
+            .navigationTitle(folder == nil ? String(localized: "Thư mục mới", bundle: .appLanguage) : String(localized: "Đổi tên thư mục", bundle: .appLanguage))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Hủy") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(folder == nil ? String(localized: "Tạo") : String(localized: "Lưu"), action: save)
+                    Button(folder == nil ? String(localized: "Tạo", bundle: .appLanguage) : String(localized: "Lưu", bundle: .appLanguage), action: save)
                         .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }

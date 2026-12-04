@@ -42,7 +42,7 @@ struct CardRow: View {
                         .symbolEffect(.bounce, value: starToggleCount)
                         .frame(width: HitTarget.minimum, height: HitTarget.minimum)
                         .contentShape(Rectangle())
-                        .accessibilityLabel(card.isStarred ? String(localized: "Bỏ gắn sao") : String(localized: "Gắn sao"))
+                        .accessibilityLabel(card.isStarred ? String(localized: "Bỏ gắn sao", bundle: .appLanguage) : String(localized: "Gắn sao", bundle: .appLanguage))
                 }
                 .buttonStyle(.borderless)
                 .hapticFeedback(.selection, trigger: starToggleCount)

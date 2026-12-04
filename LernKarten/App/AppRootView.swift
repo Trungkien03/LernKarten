@@ -29,7 +29,7 @@ struct AppRootView: View {
                 .id(selectedStudySet.persistentModelID)
             } else {
                 ContentUnavailableView(
-                    String(localized: "Chọn một học phần"),
+                    String(localized: "Chọn một học phần", bundle: .appLanguage),
                     systemImage: "rectangle.on.rectangle.angled",
                     description: Text("Chọn học phần ở thanh bên hoặc nhập dữ liệu mới.")
                 )

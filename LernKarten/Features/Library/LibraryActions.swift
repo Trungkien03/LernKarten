@@ -10,6 +10,7 @@ struct LibraryActions {
     let moveFolder: (StudyFolder) -> Void
     let deleteFolder: (StudyFolder) -> Void
     let moveStudySet: (StudySet) -> Void
+    let duplicateStudySet: (StudySet) -> Void
     let deleteStudySet: (StudySet) -> Void
     /// Returns whether anything was moved.
     let dropItems: ([LibraryItemTransfer], StudyFolder?) -> Bool

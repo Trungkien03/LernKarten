@@ -48,7 +48,7 @@ struct FolderTreeRow: View {
             withMotionAwareAnimation { isExpanded.toggle() }
         }
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(isExpanded ? String(localized: "Thu gọn thư mục") : String(localized: "Mở thư mục"))
+        .accessibilityHint(isExpanded ? String(localized: "Thu gọn thư mục", bundle: .appLanguage) : String(localized: "Mở thư mục", bundle: .appLanguage))
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.small)
                 .fill(Color.accentColor.opacity(isDropTargeted ? 0.15 : 0))
@@ -65,6 +65,18 @@ struct FolderTreeRow: View {
             return didMove
         } isTargeted: { isTargeted in
             isDropTargeted = isTargeted
+        }
+        // Swipe left: delete / rename / move. Swipe right: new subfolder.
+        .swipeActions(edge: .trailing) {
+            Button("Xóa", systemImage: "trash", role: .destructive) { actions.deleteFolder(folder) }
+            Button("Đổi tên", systemImage: "pencil") { actions.renameFolder(folder) }
+                .tint(.orange)
+            Button("Di chuyển", systemImage: "folder") { actions.moveFolder(folder) }
+                .tint(.indigo)
+        }
+        .swipeActions(edge: .leading) {
+            Button("Thư mục con mới", systemImage: "folder.badge.plus") { actions.createFolder(folder) }
+                .tint(.teal)
         }
         .contextMenu {
             Button("Học phần mới ở đây", systemImage: "square.and.pencil") { actions.createStudySet(folder) }

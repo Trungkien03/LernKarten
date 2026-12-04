@@ -16,7 +16,7 @@ struct MoveDestinationSheet: View {
         NavigationStack {
             List {
                 Section {
-                    destinationRow(title: String(localized: "Thư viện (ngoài cùng)"), systemImage: "tray.full", depth: 0, destination: nil)
+                    destinationRow(title: String(localized: "Thư viện (ngoài cùng)", bundle: .appLanguage), systemImage: "tray.full", depth: 0, destination: nil)
                     ForEach(LibraryOrganizer.moveDestinations(excluding: movingFolder, context: modelContext), id: \.folder.persistentModelID) { entry in
                         destinationRow(title: entry.folder.name, systemImage: "folder.fill", depth: entry.depth, destination: entry.folder)
                     }

@@ -8,7 +8,7 @@ enum LibraryOrganizer {
 
         var errorDescription: String? {
             switch self {
-            case .folderIntoItself: String(localized: "Không thể chuyển thư mục vào chính nó hoặc thư mục con của nó.")
+            case .folderIntoItself: String(localized: "Không thể chuyển thư mục vào chính nó hoặc thư mục con của nó.", bundle: .appLanguage)
             }
         }
     }
@@ -17,7 +17,7 @@ enum LibraryOrganizer {
     @discardableResult
     static func createFolder(named name: String, in parentFolder: StudyFolder?, context: ModelContext) -> StudyFolder {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let folder = StudyFolder(name: trimmedName.isEmpty ? String(localized: "Thư mục mới") : trimmedName)
+        let folder = StudyFolder(name: trimmedName.isEmpty ? String(localized: "Thư mục mới", bundle: .appLanguage) : trimmedName)
         context.insert(folder)
         folder.parent = parentFolder
         parentFolder?.markAsUpdated()
@@ -57,6 +57,63 @@ enum LibraryOrganizer {
         parentFolder?.markAsUpdated()
         context.delete(folder)
     }
+
+    // MARK: - Cards
+
+    /// Moves cards to another study set, keeping their learning progress. Returns how many moved.
+    @discardableResult
+    static func move(_ cards: [Flashcard], to destination: StudySet) -> Int {
+        var movedCount = 0
+        for card in cards where card.studySet !== destination {
+            card.studySet?.markAsUpdated()
+            card.position = destination.nextCardPosition
+            card.studySet = destination
+            movedCount += 1
+        }
+        destination.markAsUpdated()
+        return movedCount
+    }
+
+    /// Copies cards (term, definition, star) into another study set with fresh progress.
+    @MainActor
+    @discardableResult
+    static func copy(_ cards: [Flashcard], to destination: StudySet, context: ModelContext) -> Int {
+        var nextPosition = destination.nextCardPosition
+        for card in cards {
+            let copiedCard = Flashcard(term: card.term, definition: card.definition, position: nextPosition, isStarred: card.isStarred)
+            context.insert(copiedCard)
+            copiedCard.studySet = destination
+            nextPosition += 1
+        }
+        destination.markAsUpdated()
+        return cards.count
+    }
+
+    /// A new, empty study set in `folder`, e.g. to split cards out of a big set.
+    @MainActor
+    static func createStudySet(named title: String, in folder: StudyFolder?, context: ModelContext) -> StudySet {
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let studySet = StudySet(title: trimmedTitle.isEmpty ? String(localized: "Học phần mới", bundle: .appLanguage) : trimmedTitle)
+        context.insert(studySet)
+        studySet.folder = folder
+        return studySet
+    }
+
+    /// A copy of the set's cards in the same folder, with fresh progress.
+    @MainActor
+    @discardableResult
+    static func duplicate(_ studySet: StudySet, context: ModelContext) -> StudySet {
+        let copiedSet = StudySet(
+            title: String(localized: "\(studySet.title) (bản sao)", bundle: .appLanguage),
+            summary: studySet.summary
+        )
+        context.insert(copiedSet)
+        copiedSet.folder = studySet.folder
+        copy(studySet.orderedCards, to: copiedSet, context: context)
+        return copiedSet
+    }
+
+    // MARK: - Destinations
 
     /// Folders a study set or folder can be moved into, depth-first with their nesting level.
     /// When moving a folder, that folder and everything inside it are left out.

@@ -138,3 +138,48 @@ struct BundledContentTests {
         #expect(LanguageDetector.definitionSpeechLanguage(of: "Could you please repeat that?") == .english)
     }
 }
+
+@MainActor
+struct CardTransferTests {
+    @Test func movingCardsKeepsProgressAndCopyingStartsFresh() throws {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let source = StudySet(title: "Nguồn")
+        let destination = StudySet(title: "Đích")
+        context.insert(source)
+        context.insert(destination)
+        let learnedCard = Flashcard(term: "der Hund", definition: "con chó", position: 0, isStarred: true)
+        learnedCard.studySet = source
+        learnedCard.learnStage = .mastered
+        let otherCard = Flashcard(term: "die Katze", definition: "con mèo", position: 1)
+        otherCard.studySet = source
+
+        LibraryOrganizer.copy([learnedCard], to: destination, context: context)
+        #expect(destination.cardList.count == 1)
+        #expect(destination.cardList.first?.learnStage == .notStudied)
+        #expect(destination.cardList.first?.isStarred == true)
+        #expect(source.cardList.count == 2)
+
+        let movedCount = LibraryOrganizer.move([learnedCard, otherCard], to: destination)
+        #expect(movedCount == 2)
+        #expect(source.cardList.isEmpty)
+        #expect(learnedCard.learnStage == .mastered)
+        #expect(Set(destination.orderedCards.map(\.position)).count == 3)
+    }
+
+    @Test func duplicatingASetCopiesCardsIntoTheSameFolder() {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let folder = LibraryOrganizer.createFolder(named: "A1", in: nil, context: context)
+        let original = LibraryOrganizer.createStudySet(named: "Lektion 1", in: folder, context: context)
+        let card = Flashcard(term: "eins", definition: "một", position: 0)
+        card.studySet = original
+
+        let copy = LibraryOrganizer.duplicate(original, context: context)
+
+        #expect(copy.folder === folder)
+        #expect(copy.cardList.count == 1)
+        #expect(copy !== original)
+        #expect(original.cardList.count == 1)
+    }
+}

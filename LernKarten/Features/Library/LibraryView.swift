@@ -48,7 +48,7 @@ struct LibraryView: View {
             sheetContent(for: sheet)
         }
         .confirmationDialog(
-            String(localized: "Xóa học phần này?"),
+            String(localized: "Xóa học phần này?", bundle: .appLanguage),
             isPresented: isPresenting($studySetPendingDeletion),
             titleVisibility: .visible,
             presenting: studySetPendingDeletion
@@ -58,7 +58,7 @@ struct LibraryView: View {
             Text("\(studySet.cardList.count) thẻ và toàn bộ tiến độ học sẽ bị xóa vĩnh viễn.")
         }
         .confirmationDialog(
-            String(localized: "Xóa thư mục này?"),
+            String(localized: "Xóa thư mục này?", bundle: .appLanguage),
             isPresented: isPresenting($folderPendingDeletion),
             titleVisibility: .visible,
             presenting: folderPendingDeletion
@@ -155,6 +155,11 @@ struct LibraryView: View {
             moveFolder: { folder in activeSheet = .moveFolder(folder) },
             deleteFolder: { folder in folderPendingDeletion = folder },
             moveStudySet: { studySet in activeSheet = .moveStudySet(studySet) },
+            duplicateStudySet: { studySet in
+                let copiedSet = withMotionAwareAnimation { LibraryOrganizer.duplicate(studySet, context: modelContext) }
+                selectedStudySet = copiedSet
+                hapticTrigger.fire(.success)
+            },
             deleteStudySet: { studySet in studySetPendingDeletion = studySet },
             dropItems: { droppedItems, destination in handleDrop(droppedItems, into: destination) }
         )

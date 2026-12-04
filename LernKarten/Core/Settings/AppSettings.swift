@@ -67,9 +67,9 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: String(localized: "Theo hệ thống")
-        case .light: String(localized: "Sáng")
-        case .dark: String(localized: "Tối")
+        case .system: String(localized: "Theo hệ thống", bundle: .appLanguage)
+        case .light: String(localized: "Sáng", bundle: .appLanguage)
+        case .dark: String(localized: "Tối", bundle: .appLanguage)
         }
     }
 

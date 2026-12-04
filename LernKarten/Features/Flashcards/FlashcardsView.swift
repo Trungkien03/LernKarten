@@ -77,9 +77,9 @@ struct FlashcardsView: View {
     private var content: some View {
         if deck.cards.isEmpty {
             ContentUnavailableView(
-                String(localized: "Không có thẻ"),
+                String(localized: "Không có thẻ", bundle: .appLanguage),
                 systemImage: "rectangle.on.rectangle.slash",
-                description: Text(deck.isStarredOnly ? String(localized: "Chưa có thẻ nào được gắn sao.") : String(localized: "Hãy thêm thẻ vào học phần."))
+                description: Text(deck.isStarredOnly ? String(localized: "Chưa có thẻ nào được gắn sao.", bundle: .appLanguage) : String(localized: "Hãy thêm thẻ vào học phần.", bundle: .appLanguage))
             )
         } else if deck.isFinished {
             finishedView
@@ -131,8 +131,8 @@ struct FlashcardsView: View {
             .gesture(swipeGesture)
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Chạm hai lần để lật thẻ")
-            .accessibilityAction(named: String(localized: "Thẻ tiếp theo")) { advance(markingAsKnown: true) }
-            .accessibilityAction(named: String(localized: "Thẻ trước")) { goBack() }
+            .accessibilityAction(named: String(localized: "Thẻ tiếp theo", bundle: .appLanguage)) { advance(markingAsKnown: true) }
+            .accessibilityAction(named: String(localized: "Thẻ trước", bundle: .appLanguage)) { goBack() }
     }
 
     private var progressHeader: some View {
@@ -249,7 +249,7 @@ struct FlashcardsView: View {
             RoundedRectangle(cornerRadius: CornerRadius.xLarge)
                 .strokeBorder(hintColor, lineWidth: 4)
                 .overlay {
-                    Text(isKnownSwipe ? String(localized: "Đã biết") : String(localized: "Đang học"))
+                    Text(isKnownSwipe ? String(localized: "Đã biết", bundle: .appLanguage) : String(localized: "Đang học", bundle: .appLanguage))
                         .font(.title.bold())
                         .foregroundStyle(hintColor)
                 }
@@ -263,10 +263,10 @@ struct FlashcardsView: View {
     private var finishedView: some View {
         StudyCompletionView(
             systemImage: "party.popper",
-            title: String(localized: "Bạn đã ôn hết thẻ!"),
+            title: String(localized: "Bạn đã ôn hết thẻ!", bundle: .appLanguage),
             message: deck.isTrackingProgress
-                ? String(localized: "Đã biết \(deck.knownCardCount) thẻ · Đang học \(deck.stillLearningCards.count) thẻ")
-                : String(localized: "Bạn đã xem qua \(deck.cards.count) thẻ.")
+                ? String(localized: "Đã biết \(deck.knownCardCount) thẻ · Đang học \(deck.stillLearningCards.count) thẻ", bundle: .appLanguage)
+                : String(localized: "Bạn đã xem qua \(deck.cards.count) thẻ.", bundle: .appLanguage)
         ) {
             if !deck.stillLearningCards.isEmpty {
                 Button("Ôn lại \(deck.stillLearningCards.count) thẻ đang học") {

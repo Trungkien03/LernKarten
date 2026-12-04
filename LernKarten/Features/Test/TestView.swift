@@ -112,7 +112,7 @@ struct TestView: View {
             TestQuestionFrame(
                 questionNumber: questionNumber,
                 totalQuestionCount: totalQuestionCount,
-                typeTitle: String(localized: "\(TestQuestionType.matching.title) · câu \(questionNumber)–\(questionNumber + question.pairs.count - 1)"),
+                typeTitle: String(localized: "\(TestQuestionType.matching.title) · câu \(questionNumber)–\(questionNumber + question.pairs.count - 1)", bundle: .appLanguage),
                 isCorrect: session.isSubmitted ? question.pairs.allSatisfy(session.isCorrect) : nil
             ) {
                 TestMatchingCard(

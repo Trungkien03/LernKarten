@@ -8,7 +8,8 @@ Lần chạy đầu tiên app tự nạp dữ liệu mẫu: **1.192 thẻ Đức
 
 | Chế độ | Mô tả |
 | --- | --- |
-| Thư mục | Gom học phần vào thư mục, thư mục lồng nhau không giới hạn; tạo / đổi tên / di chuyển / xóa (nội dung được chuyển ra thư mục cha), kéo-thả trên Mac và iPad |
+| Thư mục | Gom học phần vào thư mục, thư mục lồng nhau không giới hạn; tạo / đổi tên / di chuyển / xóa (nội dung được chuyển ra thư mục cha), kéo-thả trên Mac và iPad, vuốt để thao tác nhanh trên iPhone/iPad |
+| Sắp xếp thẻ | Chọn nhiều thẻ → di chuyển / sao chép sang học phần khác (hoặc tạo học phần mới để tách bộ), gắn sao, xóa; nhân bản học phần |
 | Duyệt (Browse) | Danh sách thẻ, tìm kiếm, lọc theo sao / tiến độ, thêm / sửa / xóa thẻ |
 | Thẻ ghi nhớ | Lật 3D, vuốt, trộn thẻ, chỉ thẻ gắn sao, theo dõi "Đã biết / Đang học", phím tắt (Space, ← →, L / ⌘L); **nhớ vị trí** từng học phần (kể cả khi trộn), thống kê đã xem / còn lại / lần trước, đồng bộ qua iCloud |
 | Học | Thuật toán thích ứng: trắc nghiệm → tự luận, theo vòng, lưu tiến độ trên từng thẻ |
@@ -20,9 +21,9 @@ Lần chạy đầu tiên app tự nạp dữ liệu mẫu: **1.192 thẻ Đức
 
 ## Ngôn ngữ
 
-Giao diện có **Tiếng Việt** (ngôn ngữ gốc) và **English**, quản lý bằng String Catalog `Resources/Localizable.xcstrings` (có số ít / số nhiều cho tiếng Anh). Đổi trong **Cài đặt → Ngôn ngữ** (Theo hệ thống / Tiếng Việt / English) hoặc trong mục ngôn ngữ riêng cho từng app của iOS/macOS; ngôn ngữ mới áp dụng khi mở lại app (Mac có nút *Khởi động lại ngay*). Nội dung thẻ không bị dịch.
+Giao diện có **Tiếng Việt** (ngôn ngữ gốc) và **English**, quản lý bằng String Catalog `Resources/Localizable.xcstrings` (có số ít / số nhiều cho tiếng Anh). Đổi trong **Cài đặt → Ngôn ngữ** (Theo hệ thống / Tiếng Việt / English): áp dụng ngay, giao diện tải lại tại chỗ, không cần mở lại app. SwiftUI dùng `locale` của môi trường; chuỗi tạo trong code dùng `String(localized: …, bundle: .appLanguage)`. Nội dung thẻ không bị dịch.
 
-Thêm chuỗi mới: viết chuỗi tiếng Việt trong `Text("…")`, `Button("…")`… hoặc `String(localized: "…")`, build trong Xcode để chuỗi xuất hiện trong catalog, rồi điền bản tiếng Anh.
+Thêm chuỗi mới: viết chuỗi tiếng Việt trong `Text("…")`, `Button("…")`… hoặc `String(localized: "…", bundle: .appLanguage)`, build trong Xcode để chuỗi xuất hiện trong catalog, rồi điền bản tiếng Anh.
 
 ## Đồng bộ iCloud
 

@@ -19,9 +19,6 @@ struct SettingsView: View {
     @State private var dataActionMessage: String?
     @State private var hapticPreviewTrigger = HapticTrigger()
     @State private var iCloudStatus: ICloudSyncStatus = .checking
-    @State private var selectedLanguage = AppLanguage.selected
-    /// The interface keeps its current language until the app relaunches.
-    @State private var needsRelaunchForLanguage = false
 
     /// `true` when shown in a sheet (iOS) and needs its own Done button.
     var showsDoneButton = true
@@ -49,7 +46,7 @@ struct SettingsView: View {
                 }
             }
             .confirmationDialog(
-                String(localized: "Đặt lại tiến độ của tất cả học phần?"),
+                String(localized: "Đặt lại tiến độ của tất cả học phần?", bundle: .appLanguage),
                 isPresented: $isShowingResetProgressConfirmation,
                 titleVisibility: .visible
             ) {
@@ -72,36 +69,26 @@ struct SettingsView: View {
 
     private var languageSection: some View {
         Section {
-            Picker("Ngôn ngữ ứng dụng", selection: $selectedLanguage) {
+            Picker("Ngôn ngữ ứng dụng", selection: languageSelection) {
                 ForEach(AppLanguage.allCases) { language in
                     Text(verbatim: language.displayName).tag(language)
                 }
             }
-            .onChange(of: selectedLanguage) { _, newLanguage in
-                AppLanguage.select(newLanguage)
-                withMotionAwareAnimation { needsRelaunchForLanguage = true }
-                hapticPreviewTrigger.fire(.selection)
-            }
-            #if os(macOS)
-            if needsRelaunchForLanguage {
-                Button("Khởi động lại ngay", systemImage: "arrow.clockwise") {
-                    AppLanguage.relaunchApp()
-                }
-            }
-            #endif
         } header: {
             Text("Ngôn ngữ")
         } footer: {
-            if needsRelaunchForLanguage {
-                #if os(macOS)
-                Text("Ngôn ngữ mới sẽ được áp dụng sau khi khởi động lại ứng dụng.")
-                #else
-                Text("Đóng hẳn ứng dụng (vuốt lên trong trình chuyển ứng dụng) rồi mở lại để áp dụng ngôn ngữ mới.")
-                #endif
-            } else {
-                Text("Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi.")
-            }
+            Text("Áp dụng ngay. Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi.")
         }
+    }
+
+    private var languageSelection: Binding<AppLanguage> {
+        Binding(
+            get: { LanguageController.shared.selectedLanguage },
+            set: { newLanguage in
+                hapticPreviewTrigger.fire(.selection)
+                withMotionAwareAnimation { LanguageController.shared.select(newLanguage) }
+            }
+        )
     }
 
     private var appearanceSection: some View {
@@ -125,8 +112,8 @@ struct SettingsView: View {
             Text("Đồng bộ")
         } footer: {
             Text(iCloudStatus == .signedOut
-                 ? String(localized: "Đăng nhập cùng một Apple ID và bật iCloud trên iPhone, iPad và Mac để đồng bộ học phần và tiến độ học.")
-                 : String(localized: "Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ tự đồng bộ giữa các thiết bị dùng chung Apple ID. Cài đặt trong màn hình này được lưu riêng trên từng thiết bị."))
+                 ? String(localized: "Đăng nhập cùng một Apple ID và bật iCloud trên iPhone, iPad và Mac để đồng bộ học phần và tiến độ học.", bundle: .appLanguage)
+                 : String(localized: "Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ tự đồng bộ giữa các thiết bị dùng chung Apple ID. Cài đặt trong màn hình này được lưu riêng trên từng thiết bị.", bundle: .appLanguage))
         }
     }
 
@@ -189,8 +176,8 @@ struct SettingsView: View {
         Section("Dữ liệu") {
             Button("Thêm lại bộ từ vựng mẫu", systemImage: "tray.and.arrow.down") {
                 let sampleSet = SampleDataSeeder.insertSampleSet(into: modelContext)
-                dataActionMessage = sampleSet.map { String(localized: "Đã thêm \"\($0.title)\" với \($0.cardList.count) thẻ.") }
-                    ?? String(localized: "Không tìm thấy dữ liệu mẫu.")
+                dataActionMessage = sampleSet.map { String(localized: "Đã thêm \"\($0.title)\" với \($0.cardList.count) thẻ.", bundle: .appLanguage) }
+                    ?? String(localized: "Không tìm thấy dữ liệu mẫu.", bundle: .appLanguage)
             }
             Button("Đặt lại tiến độ tất cả học phần", systemImage: "arrow.counterclockwise", role: .destructive) {
                 isShowingResetProgressConfirmation = true
@@ -201,7 +188,7 @@ struct SettingsView: View {
     private var aboutSection: some View {
         Section("Thông tin") {
             LabeledContent("Phiên bản", value: Self.appVersion)
-            LabeledContent("Định dạng nhập/xuất", value: String(localized: "Tương thích Quizlet"))
+            LabeledContent("Định dạng nhập/xuất", value: String(localized: "Tương thích Quizlet", bundle: .appLanguage))
         }
     }
 
@@ -222,7 +209,7 @@ struct SettingsView: View {
             studySet.resetLearningProgress()
             studySet.bestMatchDuration = nil
         }
-        dataActionMessage = String(localized: "Đã đặt lại tiến độ của \(allStudySets.count) học phần.")
+        dataActionMessage = String(localized: "Đã đặt lại tiến độ của \(allStudySets.count) học phần.", bundle: .appLanguage)
     }
 
     private static var appVersion: String {

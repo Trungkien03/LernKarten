@@ -11,23 +11,23 @@ enum StudyDirection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .termToDefinition: String(localized: "Trả lời bằng định nghĩa")
-        case .definitionToTerm: String(localized: "Trả lời bằng thuật ngữ")
+        case .termToDefinition: String(localized: "Trả lời bằng định nghĩa", bundle: .appLanguage)
+        case .definitionToTerm: String(localized: "Trả lời bằng thuật ngữ", bundle: .appLanguage)
         }
     }
 
     /// Short label for compact pickers ("Trả lời bằng: Thuật ngữ").
     var answerSideTitle: String {
         switch self {
-        case .termToDefinition: String(localized: "Định nghĩa")
-        case .definitionToTerm: String(localized: "Thuật ngữ")
+        case .termToDefinition: String(localized: "Định nghĩa", bundle: .appLanguage)
+        case .definitionToTerm: String(localized: "Thuật ngữ", bundle: .appLanguage)
         }
     }
 
     var promptLabel: String {
         switch self {
-        case .termToDefinition: String(localized: "Thuật ngữ")
-        case .definitionToTerm: String(localized: "Định nghĩa")
+        case .termToDefinition: String(localized: "Thuật ngữ", bundle: .appLanguage)
+        case .definitionToTerm: String(localized: "Định nghĩa", bundle: .appLanguage)
         }
     }
 

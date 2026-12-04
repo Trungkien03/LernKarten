@@ -111,7 +111,7 @@ struct LearnView: View {
                 if session.phase == .answering {
                     WrittenAnswerInput(
                         answerText: $session.writtenAnswer,
-                        placeholder: direction.isPromptTerm ? String(localized: "Gõ định nghĩa") : String(localized: "Gõ thuật ngữ tiếng Đức"),
+                        placeholder: direction.isPromptTerm ? String(localized: "Gõ định nghĩa", bundle: .appLanguage) : String(localized: "Gõ thuật ngữ tiếng Đức", bundle: .appLanguage),
                         onSubmit: { withMotionAwareAnimation { session.submitWrittenAnswer() } },
                         onSkip: { withMotionAwareAnimation { session.skipWrittenQuestion() } }
                     )
@@ -198,10 +198,10 @@ struct LearnView: View {
     private var completedView: some View {
         StudyCompletionView(
             systemImage: "trophy.fill",
-            title: session.totalCount == 0 ? String(localized: "Không có thẻ để học") : String(localized: "Bạn đã thuộc tất cả!"),
+            title: session.totalCount == 0 ? String(localized: "Không có thẻ để học", bundle: .appLanguage) : String(localized: "Bạn đã thuộc tất cả!", bundle: .appLanguage),
             message: session.totalCount == 0
-                ? String(localized: "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao.")
-                : String(localized: "Đã thuộc \(session.totalCount) thẻ. Tuyệt vời!")
+                ? String(localized: "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao.", bundle: .appLanguage)
+                : String(localized: "Đã thuộc \(session.totalCount) thẻ. Tuyệt vời!", bundle: .appLanguage)
         ) {
             if session.totalCount > 0 {
                 Button("Học lại từ đầu") { withMotionAwareAnimation { session.resetProgressAndRestart() } }

@@ -29,9 +29,9 @@ struct AnswerFeedbackView: View {
 
             if !feedback.isCorrect {
                 if let userAnswer = feedback.userAnswer, !userAnswer.isEmpty {
-                    answerRow(title: String(localized: "Bạn trả lời"), text: userAnswer, color: .red)
+                    answerRow(title: String(localized: "Bạn trả lời", bundle: .appLanguage), text: userAnswer, color: .red)
                 }
-                answerRow(title: String(localized: "Đáp án đúng"), text: feedback.correctAnswer, color: .green)
+                answerRow(title: String(localized: "Đáp án đúng", bundle: .appLanguage), text: feedback.correctAnswer, color: .green)
             }
 
             if let exampleSentence = feedback.exampleSentence {
@@ -80,8 +80,8 @@ struct AnswerFeedbackView: View {
     }
 
     private var headline: String {
-        if feedback.isCorrect { return String(localized: "Chính xác!") }
-        return feedback.canOverride ? String(localized: "Gần đúng rồi — kiểm tra chính tả nhé") : String(localized: "Chưa đúng, cố lên!")
+        if feedback.isCorrect { return String(localized: "Chính xác!", bundle: .appLanguage) }
+        return feedback.canOverride ? String(localized: "Gần đúng rồi — kiểm tra chính tả nhé", bundle: .appLanguage) : String(localized: "Chưa đúng, cố lên!", bundle: .appLanguage)
     }
 
     private func answerRow(title: String, text: String, color: Color) -> some View {

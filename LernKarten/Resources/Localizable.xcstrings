@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "vi",
   "strings": {
+    "%@ (bản sao)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (copy)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (bản sao)"
+          }
+        }
+      }
+    },
     "%@ · câu %lld–%lld": {
       "localizations": {
         "en": {
@@ -337,6 +353,22 @@
         }
       }
     },
+    "Bỏ chọn tất cả": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect All"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ chọn tất cả"
+          }
+        }
+      }
+    },
     "Bỏ gắn sao": {
       "localizations": {
         "en": {
@@ -349,6 +381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bỏ gắn sao"
+          }
+        }
+      }
+    },
+    "Bỏ sao": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unstar"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ sao"
           }
         }
       }
@@ -429,6 +477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chơi lại"
+          }
+        }
+      }
+    },
+    "Chưa chọn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not selected"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa chọn"
           }
         }
       }
@@ -541,6 +605,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chạm hai lần để lật thẻ"
+          }
+        }
+      }
+    },
+    "Chạm vào thẻ để chọn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap cards to select them"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm vào thẻ để chọn"
           }
         }
       }
@@ -701,6 +781,22 @@
         }
       }
     },
+    "Chọn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn"
+          }
+        }
+      }
+    },
     "Chọn học phần ở thanh bên hoặc nhập dữ liệu mới.": {
       "localizations": {
         "en": {
@@ -729,6 +825,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chọn một học phần"
+          }
+        }
+      }
+    },
+    "Chọn nhiều thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select Multiple Cards"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn nhiều thẻ"
+          }
+        }
+      }
+    },
+    "Chọn nhiều thẻ để di chuyển, sao chép hoặc xóa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select cards to move, copy or delete"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn nhiều thẻ để di chuyển, sao chép hoặc xóa"
+          }
+        }
+      }
+    },
+    "Chọn tất cả": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select All"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn tất cả"
           }
         }
       }
@@ -985,6 +1129,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Di chuyển"
+          }
+        }
+      }
+    },
+    "Di chuyển %lld thẻ": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld Card"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld Cards"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di chuyển %lld thẻ"
+          }
+        }
+      }
+    },
+    "Di chuyển tới học phần…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Study Set…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di chuyển tới học phần…"
           }
         }
       }
@@ -1485,6 +1673,22 @@
         }
       }
     },
+    "Học phần có sẵn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existing Study Sets"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học phần có sẵn"
+          }
+        }
+      }
+    },
     "Học phần mới": {
       "localizations": {
         "en": {
@@ -1497,6 +1701,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Học phần mới"
+          }
+        }
+      }
+    },
+    "Học phần mới được tạo trong %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new study set is created in %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học phần mới được tạo trong %@."
           }
         }
       }
@@ -1753,22 +1973,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không đọc được nội dung tệp (bảng mã không được hỗ trợ)."
-          }
-        }
-      }
-    },
-    "Khởi động lại ngay": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Relaunch Now"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Khởi động lại ngay"
           }
         }
       }
@@ -2157,22 +2361,6 @@
         }
       }
     },
-    "Ngôn ngữ mới sẽ được áp dụng sau khi khởi động lại ứng dụng.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The new language applies after the app relaunches."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ngôn ngữ mới sẽ được áp dụng sau khi khởi động lại ứng dụng."
-          }
-        }
-      }
-    },
     "Ngôn ngữ ứng dụng": {
       "localizations": {
         "en": {
@@ -2185,6 +2373,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ngôn ngữ ứng dụng"
+          }
+        }
+      }
+    },
+    "Nhân bản": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhân bản"
+          }
+        }
+      }
+    },
+    "Nhân bản học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate Study Set"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhân bản học phần"
           }
         }
       }
@@ -2282,6 +2502,7 @@
       }
     },
     "Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2421,6 +2642,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rung phản hồi (Haptics)"
+          }
+        }
+      }
+    },
+    "Sao chép": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép"
+          }
+        }
+      }
+    },
+    "Sao chép %lld thẻ": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Copy %lld Card"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Copy %lld Cards"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép %lld thẻ"
+          }
+        }
+      }
+    },
+    "Sao chép tới học phần…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy to Study Set…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép tới học phần…"
           }
         }
       }
@@ -3013,6 +3294,22 @@
         }
       }
     },
+    "Thẻ và tiến độ học của chúng sẽ bị xóa vĩnh viễn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cards and their learning progress will be permanently deleted."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ và tiến độ học của chúng sẽ bị xóa vĩnh viễn."
+          }
+        }
+      }
+    },
     "Tiêu đề": {
       "localizations": {
         "en": {
@@ -3269,6 +3566,22 @@
         }
       }
     },
+    "Tên học phần mới": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New study set name"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên học phần mới"
+          }
+        }
+      }
+    },
     "Tên thư mục": {
       "localizations": {
         "en": {
@@ -3281,6 +3594,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tên thư mục"
+          }
+        }
+      }
+    },
+    "Tìm học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search study sets"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm học phần"
           }
         }
       }
@@ -3821,6 +4150,34 @@
         }
       }
     },
+    "Xóa %lld thẻ đã chọn?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld Selected Card?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld Selected Cards?"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa %lld thẻ đã chọn?"
+          }
+        }
+      }
+    },
     "Xóa học phần": {
       "localizations": {
         "en": {
@@ -4033,6 +4390,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Áp dụng khi bắt đầu một phiên học mới."
+          }
+        }
+      }
+    },
+    "Áp dụng ngay. Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies right away. Only the interface changes — your cards are not translated."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp dụng ngay. Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi."
           }
         }
       }
@@ -4257,6 +4630,50 @@
         }
       }
     },
+    "Đã chọn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chọn"
+          }
+        }
+      }
+    },
+    "Đã chọn %lld thẻ": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld card selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cards selected"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chọn %lld thẻ"
+          }
+        }
+      }
+    },
     "Đã nhập xong": {
       "localizations": {
         "en": {
@@ -4421,22 +4838,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đóng"
-          }
-        }
-      }
-    },
-    "Đóng hẳn ứng dụng (vuốt lên trong trình chuyển ứng dụng) rồi mở lại để áp dụng ngôn ngữ mới.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quit the app (swipe it up in the App Switcher) and open it again to use the new language."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đóng hẳn ứng dụng (vuốt lên trong trình chuyển ứng dụng) rồi mở lại để áp dụng ngôn ngữ mới."
           }
         }
       }
