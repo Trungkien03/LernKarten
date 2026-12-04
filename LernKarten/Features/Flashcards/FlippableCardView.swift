@@ -1,0 +1,109 @@
+import SwiftUI
+
+/// A card that flips in 3D between its front and back faces.
+struct FlippableCardView: View {
+    @Bindable var card: Flashcard
+    let frontSide: FlashcardFrontSide
+    let isShowingBack: Bool
+
+    @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
+    @State private var starToggleCount = 0
+
+    var body: some View {
+        ZStack {
+            cardFace(showsTerm: frontSide == .term)
+                .opacity(isShowingBack ? 0 : 1)
+                .accessibilityHidden(isShowingBack)
+            cardFace(showsTerm: frontSide != .term)
+                .rotation3DEffect(.degrees(isReduceMotionEnabled ? 0 : 180), axis: (x: 0, y: 1, z: 0))
+                .opacity(isShowingBack ? 1 : 0)
+                .accessibilityHidden(!isShowingBack)
+        }
+        // Under Reduce Motion the faces cross-fade instead of rotating.
+        .rotation3DEffect(
+            .degrees(isShowingBack && !isReduceMotionEnabled ? 180 : 0),
+            axis: (x: 0, y: 1, z: 0),
+            perspective: 0.4
+        )
+        .animation(isReduceMotionEnabled ? .easeInOut(duration: 0.2) : AppAnimation.flip, value: isShowingBack)
+    }
+
+    private func cardFace(showsTerm: Bool) -> some View {
+        VStack(spacing: Spacing.medium) {
+            HStack(spacing: Spacing.small) {
+                Text(showsTerm ? "Thuật ngữ" : "Định nghĩa")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: Spacing.xSmall)
+                if showsTerm {
+                    SpeakButton(text: card.term)
+                }
+                starButton
+            }
+
+            ViewThatFits(in: .vertical) {
+                faceContent(showsTerm: showsTerm)
+                    .frame(maxHeight: .infinity)
+                ScrollView {
+                    faceContent(showsTerm: showsTerm)
+                        .padding(.vertical, Spacing.xSmall)
+                }
+            }
+
+            Text("Chạm vào thẻ để lật · chạm vào từ để nghe")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(Spacing.large)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: CornerRadius.xLarge)
+                .fill(Color.cardBackground)
+                .shadow(color: .black.opacity(0.08), radius: 16, y: 8)
+        )
+    }
+
+    @ViewBuilder
+    private func faceContent(showsTerm: Bool) -> some View {
+        if showsTerm {
+            SpeakableWordsView(text: card.term, font: .largeTitle.weight(.semibold))
+        } else {
+            VStack(spacing: Spacing.medium) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
+                    Text(card.meaning)
+                        .font(.title.weight(.medium))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    SpeakButton(text: card.meaning, language: .vietnamese)
+                }
+                if let exampleSentence = card.exampleSentence {
+                    VStack(spacing: Spacing.xSmall) {
+                        HStack(spacing: Spacing.xxSmall) {
+                            Text("Ví dụ")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            SpeakButton(text: exampleSentence)
+                        }
+                        SpeakableWordsView(text: exampleSentence, font: .callout.italic())
+                    }
+                }
+            }
+        }
+    }
+
+    private var starButton: some View {
+        Button {
+            card.isStarred.toggle()
+            starToggleCount += 1
+        } label: {
+            Image(systemName: card.isStarred ? "star.fill" : "star")
+                .foregroundStyle(card.isStarred ? .yellow : .secondary)
+                .symbolEffect(.bounce, value: starToggleCount)
+                .frame(minWidth: HitTarget.minimum / 1.5, minHeight: HitTarget.minimum / 1.5)
+                .contentShape(Rectangle())
+                .accessibilityLabel(card.isStarred ? "Bỏ gắn sao" : "Gắn sao")
+        }
+        .buttonStyle(.borderless)
+        .hapticFeedback(.selection, trigger: starToggleCount)
+    }
+}
