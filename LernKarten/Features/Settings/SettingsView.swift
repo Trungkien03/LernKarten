@@ -12,6 +12,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Keys.learnRoundSize) private var learnRoundSize = AppSettings.Defaults.learnRoundSize
     @AppStorage(AppSettings.Keys.flashcardFrontSide) private var flashcardFrontSide = AppSettings.Defaults.flashcardFrontSide
     @AppStorage(AppSettings.Keys.isFlashcardAutoSpeakEnabled) private var isFlashcardAutoSpeakEnabled = AppSettings.Defaults.isFlashcardAutoSpeakEnabled
+    @AppStorage(AppSettings.Keys.isCorrectAnswerSpeechEnabled) private var isCorrectAnswerSpeechEnabled = AppSettings.Defaults.isCorrectAnswerSpeechEnabled
     @AppStorage(AppSettings.Keys.isShuffleByDefaultEnabled) private var isShuffleByDefaultEnabled = AppSettings.Defaults.isShuffleByDefaultEnabled
     @AppStorage(AppSettings.Keys.speechRate) private var speechRate = AppSettings.Defaults.speechRate
 
@@ -61,6 +62,11 @@ struct SettingsView: View {
             }
             .hapticFeedback(hapticPreviewTrigger)
             .task { iCloudStatus = await ICloudSyncStatus.current() }
+            #if DEBUG
+            .navigationDestination(isPresented: .constant(ScreenshotDemoData.isShowing(.storage))) {
+                StorageManagementView()
+            }
+            #endif
         }
         .macSheetFrame(minWidth: 480, minHeight: 560)
     }
@@ -141,8 +147,9 @@ struct SettingsView: View {
     }
 
     private var speechSection: some View {
-        Section("Phát âm") {
+        Section {
             Toggle("Tự động đọc thuật ngữ khi lật thẻ", isOn: $isFlashcardAutoSpeakEnabled)
+            Toggle("Đọc từ vựng khi trả lời đúng", isOn: $isCorrectAnswerSpeechEnabled)
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
                 LabeledContent("Tốc độ đọc", value: speechRate.formatted(.percent.precision(.fractionLength(0))))
                 Slider(value: $speechRate, in: AppSettings.Defaults.speechRateRange) {
@@ -156,6 +163,10 @@ struct SettingsView: View {
             Button("Nghe thử", systemImage: "speaker.wave.2") {
                 SpeechService.shared.speak("Guten Morgen! Wie geht es dir?")
             }
+        } header: {
+            Text("Phát âm")
+        } footer: {
+            Text("Khi trả lời đúng trong Học, Viết chính tả và Ghép thẻ, app đọc to thuật ngữ tiếng Đức. Kiểm tra không đọc để không lộ đáp án.")
         }
     }
 
@@ -174,6 +185,11 @@ struct SettingsView: View {
 
     private var dataSection: some View {
         Section("Dữ liệu") {
+            NavigationLink {
+                StorageManagementView()
+            } label: {
+                Label("Dung lượng & dữ liệu", systemImage: "internaldrive")
+            }
             Button("Thêm lại bộ từ vựng mẫu", systemImage: "tray.and.arrow.down") {
                 let sampleSet = SampleDataSeeder.insertSampleSet(into: modelContext)
                 dataActionMessage = sampleSet.map { String(localized: "Đã thêm \"\($0.title)\" với \($0.cardList.count) thẻ.", bundle: .appLanguage) }

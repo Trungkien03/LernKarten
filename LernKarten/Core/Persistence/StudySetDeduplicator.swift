@@ -109,6 +109,16 @@ enum StudySetDeduplicator {
         targetCard.correctAnswerCount = max(targetCard.correctAnswerCount, sourceCard.correctAnswerCount)
         targetCard.incorrectAnswerCount = max(targetCard.incorrectAnswerCount, sourceCard.incorrectAnswerCount)
         targetCard.isStarred = targetCard.isStarred || sourceCard.isStarred
+        targetCard.correctStreak = max(targetCard.correctStreak, sourceCard.correctStreak)
+        targetCard.flashcardViewCount = max(targetCard.flashcardViewCount, sourceCard.flashcardViewCount)
+        targetCard.flashcardAnswerCount = max(targetCard.flashcardAnswerCount, sourceCard.flashcardAnswerCount)
+        targetCard.learnAnswerCount = max(targetCard.learnAnswerCount, sourceCard.learnAnswerCount)
+        targetCard.writeAnswerCount = max(targetCard.writeAnswerCount, sourceCard.writeAnswerCount)
+        targetCard.matchAnswerCount = max(targetCard.matchAnswerCount, sourceCard.matchAnswerCount)
+        targetCard.testAnswerCount = max(targetCard.testAnswerCount, sourceCard.testAnswerCount)
+        if let sourceFirstDate = sourceCard.firstStudiedAt {
+            targetCard.firstStudiedAt = min(targetCard.firstStudiedAt ?? sourceFirstDate, sourceFirstDate)
+        }
         if let sourceDate = sourceCard.lastStudiedAt {
             targetCard.lastStudiedAt = max(targetCard.lastStudiedAt ?? sourceDate, sourceDate)
         }

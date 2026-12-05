@@ -32,8 +32,13 @@ struct WriteView: View {
         .hapticFeedback(hapticTrigger)
         .speakCommand(speakableTerm.map { term in { SpeechService.shared.speak(SpeakableText(term, language: .german)) } })
         .onChange(of: session.feedback) { _, newFeedback in
-            if let newFeedback { hapticTrigger.fire(newFeedback.hapticEvent) }
+            guard let newFeedback else { return }
+            hapticTrigger.fire(newFeedback.hapticEvent)
+            if newFeedback.isCorrect, let term = session.currentCard?.term {
+                SpeechService.shared.speakCorrectAnswer(term: term)
+            }
         }
+        .onDisappear { SpeechService.shared.stop() }
         .onChange(of: session.phase) { _, newPhase in
             if newPhase == .roundSummary, !session.roundCards.isEmpty {
                 hapticTrigger.fire(.celebration)

@@ -24,6 +24,7 @@ final class MatchGame {
     static let mismatchPenalty: TimeInterval = 1
 
     private let allCards: [Flashcard]
+    private var cardsByPairID: [ObjectIdentifier: Flashcard] = [:]
 
     private(set) var tiles: [MatchTile] = []
     private(set) var matchedTileIDs: Set<UUID> = []
@@ -35,6 +36,8 @@ final class MatchGame {
     private(set) var penaltyDuration: TimeInterval = 0
     /// Increments on every correct pair — drives success haptics.
     private(set) var matchCount = 0
+    /// Term of the pair matched most recently — read aloud after each correct pair.
+    private(set) var lastMatchedTerm: String?
     /// Increments on every wrong pair — drives error haptics and the shake animation.
     private(set) var mismatchCount = 0
 
@@ -46,6 +49,7 @@ final class MatchGame {
 
     func start() {
         let chosenCards = Array(allCards.shuffled().prefix(Self.pairCount))
+        cardsByPairID = Dictionary(uniqueKeysWithValues: chosenCards.map { (ObjectIdentifier($0), $0) })
         tiles = chosenCards.flatMap { card in
             [
                 MatchTile(pairID: ObjectIdentifier(card), text: card.term, isTerm: true),
@@ -86,7 +90,9 @@ final class MatchGame {
 
         if selectedTile.pairID == tile.pairID {
             matchedTileIDs.formUnion([selectedTile.id, tile.id])
+            lastMatchedTerm = cardsByPairID[tile.pairID]?.term
             matchCount += 1
+            cardsByPairID[tile.pairID]?.recordAnswer(isCorrect: true, in: .match)
             self.selectedTileID = nil
             if matchedTileIDs.count == tiles.count {
                 finish()
@@ -95,6 +101,8 @@ final class MatchGame {
             mismatchedTileIDs = [selectedTile.id, tile.id]
             penaltyDuration += Self.mismatchPenalty
             mismatchCount += 1
+            // A quick mis-tap should not demote a card, so only the counts change.
+            cardsByPairID[selectedTile.pairID]?.recordAnswer(isCorrect: false, in: .match, updatesStage: false)
             self.selectedTileID = nil
         }
     }

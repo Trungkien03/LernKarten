@@ -66,8 +66,7 @@ final class WriteSession {
 
     func overrideAsCorrect() {
         guard phase == .showingFeedback, let lastIncorrectCard = incorrectCards.popLast() else { return }
-        lastIncorrectCard.incorrectAnswerCount = max(0, lastIncorrectCard.incorrectAnswerCount - 1)
-        lastIncorrectCard.correctAnswerCount += 1
+        lastIncorrectCard.convertLastAnswerToCorrect(in: .write)
         correctCards.append(lastIncorrectCard)
         continueToNextCard()
     }
@@ -92,7 +91,7 @@ final class WriteSession {
     }
 
     private func record(isCorrect: Bool, for card: Flashcard, canOverride: Bool, userAnswer: String? = nil) {
-        card.recordAnswer(isCorrect: isCorrect)
+        card.recordAnswer(isCorrect: isCorrect, in: .write)
         if isCorrect {
             correctCards.append(card)
         } else {

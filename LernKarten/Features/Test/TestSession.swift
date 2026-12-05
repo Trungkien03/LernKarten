@@ -81,6 +81,7 @@ final class TestSession {
     // MARK: - Grading
 
     func submit() {
+        guard result == nil else { return }
         let correctCount = items.map { item in
             switch item {
             case .trueFalse(let question): isCorrect(question) ? 1 : 0
@@ -91,6 +92,20 @@ final class TestSession {
         }
         .reduce(0, +)
         result = TestResult(correctCount: correctCount, totalCount: totalQuestionCount)
+        recordAnswersOnCards()
+    }
+
+    /// Saves every graded answer on its card. Unanswered questions count as mistakes.
+    private func recordAnswersOnCards() {
+        for item in items {
+            switch item {
+            case .trueFalse(let question): question.card.recordAnswer(isCorrect: isCorrect(question), in: .test)
+            case .multipleChoice(let question): question.card.recordAnswer(isCorrect: isCorrect(question), in: .test)
+            case .matching(let question):
+                for pair in question.pairs { pair.card.recordAnswer(isCorrect: isCorrect(pair), in: .test) }
+            case .written(let question): question.card.recordAnswer(isCorrect: isCorrect(question), in: .test)
+            }
+        }
     }
 
     func isCorrect(_ question: TrueFalseQuestion) -> Bool {
@@ -167,3 +182,24 @@ final class TestSession {
         return parts
     }
 }
+
+#if DEBUG
+extension TestSession {
+    /// Answers every question correctly except the first one, for screenshots.
+    func fillDemoAnswers() {
+        for (index, item) in items.enumerated() {
+            let answersCorrectly = index != 0
+            switch item {
+            case .trueFalse(let question):
+                trueFalseAnswers[question.id] = answersCorrectly ? question.isProposedAnswerCorrect : !question.isProposedAnswerCorrect
+            case .multipleChoice(let question):
+                multipleChoiceAnswers[question.id] = answersCorrectly ? question.correctOptionIndex : (question.correctOptionIndex + 1) % max(question.options.count, 1)
+            case .matching(let question):
+                for pair in question.pairs { matchingAnswers[pair.id] = pair.answer }
+            case .written(let question):
+                writtenAnswers[question.id] = answersCorrectly ? question.expectedAnswer : "?"
+            }
+        }
+    }
+}
+#endif

@@ -10,6 +10,7 @@ enum AppSettings {
         static let learnRoundSize = "settings.learnRoundSize"
         static let flashcardFrontSide = "settings.flashcardFrontSide"
         static let isFlashcardAutoSpeakEnabled = "settings.isFlashcardAutoSpeakEnabled"
+        static let isCorrectAnswerSpeechEnabled = "settings.isCorrectAnswerSpeechEnabled"
         static let isShuffleByDefaultEnabled = "settings.isShuffleByDefaultEnabled"
         static let speechRate = "settings.speechRate"
     }
@@ -21,6 +22,7 @@ enum AppSettings {
         static let learnRoundSize = 7
         static let flashcardFrontSide = FlashcardFrontSide.term
         static let isFlashcardAutoSpeakEnabled = false
+        static let isCorrectAnswerSpeechEnabled = true
         static let isShuffleByDefaultEnabled = false
         /// Multiplier of the system default speaking rate.
         static let speechRate = 0.9
@@ -46,6 +48,11 @@ enum AppSettings {
 
     static var isFlashcardAutoSpeakEnabled: Bool {
         UserDefaults.standard.object(forKey: Keys.isFlashcardAutoSpeakEnabled) as? Bool ?? Defaults.isFlashcardAutoSpeakEnabled
+    }
+
+    /// Learn, Write and Match read the term aloud after a correct answer.
+    static var isCorrectAnswerSpeechEnabled: Bool {
+        UserDefaults.standard.object(forKey: Keys.isCorrectAnswerSpeechEnabled) as? Bool ?? Defaults.isCorrectAnswerSpeechEnabled
     }
 
     static var isShuffleByDefaultEnabled: Bool {

@@ -132,8 +132,7 @@ final class LearnSession {
     func overrideLastAnswerAsCorrect() {
         guard phase == .showingFeedback, let currentQuestion, let feedback, !feedback.isCorrect else { return }
         let card = currentQuestion.card
-        card.incorrectAnswerCount = max(0, card.incorrectAnswerCount - 1)
-        card.correctAnswerCount += 1
+        card.convertLastAnswerToCorrect(in: .learn, updatesStage: false)
         if let requeuedIndex = remainingRoundQueue.lastIndex(where: { $0 === card }) {
             remainingRoundQueue.remove(at: requeuedIndex)
         }
@@ -180,7 +179,7 @@ final class LearnSession {
     private func handleAnswer(isCorrect: Bool, userAnswer: String?, correctAnswer: String, canOverride: Bool) {
         guard let currentQuestion else { return }
         let card = currentQuestion.card
-        card.recordAnswer(isCorrect: isCorrect)
+        card.recordAnswer(isCorrect: isCorrect, in: .learn, updatesStage: false)
 
         if isCorrect {
             promote(card, after: currentQuestion)

@@ -13,3 +13,15 @@ extension TimeInterval {
         return String(format: String(localized: "%d.%d giây", bundle: .appLanguage), seconds, tenths)
     }
 }
+
+extension TimeInterval {
+    /// Formats study time as `1 giờ 5 phút` / `1h 5m` in the app language; under a minute shows `0 phút`; hours only appear from 60 minutes.
+    var studyDurationText: String {
+        let roundedSeconds = (self / 60).rounded(.down) * 60
+        let units: Set<Duration.UnitsFormatStyle.Unit> = roundedSeconds >= 3_600 ? [.hours, .minutes] : [.minutes]
+        return Duration.seconds(roundedSeconds).formatted(
+            .units(allowed: units, width: .abbreviated, zeroValueUnits: roundedSeconds == 0 ? .show(length: 1) : .hide)
+                .locale(.appLanguage)
+        )
+    }
+}

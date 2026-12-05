@@ -32,6 +32,18 @@ struct MatchView: View {
         .onChange(of: game.phase) { _, newPhase in
             if newPhase == .finished { saveBestTime() }
         }
+        #if DEBUG
+        .task {
+            guard ScreenshotDemoData.isShowing(.match), game.phase == .ready else { return }
+            game.start()
+        }
+        #endif
+        .onChange(of: game.matchCount) { _, newMatchCount in
+            if newMatchCount > 0, let term = game.lastMatchedTerm {
+                SpeechService.shared.speakCorrectAnswer(term: term)
+            }
+        }
+        .onDisappear { SpeechService.shared.stop() }
         .hapticFeedback(.success, trigger: game.matchCount)
         .hapticFeedback(.failure, trigger: game.mismatchCount)
         .hapticFeedback(.celebration, trigger: game.phase == .finished)

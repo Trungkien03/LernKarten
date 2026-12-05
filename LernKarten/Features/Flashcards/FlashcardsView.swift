@@ -41,6 +41,13 @@ struct FlashcardsView: View {
                 isDeckFocused = true
                 speakTermIfNeeded()
             }
+            #if DEBUG
+            .task {
+                guard ScreenshotDemoData.isShowing(.flashcardBack) else { return }
+                try? await Task.sleep(for: .milliseconds(600))
+                flip()
+            }
+            #endif
             .onKeyPress(.space) {
                 flip()
                 return .handled

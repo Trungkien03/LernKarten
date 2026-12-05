@@ -15,6 +15,7 @@ struct StudyModeDestination: View {
             case .test: TestView(studySet: studySet)
             }
         }
+        .tracksStudyTime(for: mode)
         .navigationTitle(mode.title)
         .inlineNavigationTitleDisplay()
     }

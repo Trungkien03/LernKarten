@@ -36,6 +36,13 @@ struct AppRootView: View {
             }
         }
         .navigationSplitViewStyle(.balanced)
+        #if DEBUG
+        .onAppear {
+            if ScreenshotDemoData.screen?.needsStudySet == true {
+                selectedStudySet = ScreenshotDemoData.featuredStudySet(in: modelContext)
+            }
+        }
+        #endif
         .onChange(of: studySets.first?.persistentModelID, initial: true) {
             selectMostRecentSetIfDetailIsEmpty()
         }

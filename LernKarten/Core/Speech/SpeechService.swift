@@ -45,6 +45,12 @@ final class SpeechService: NSObject {
         synthesizer.speak(utterance)
     }
 
+    /// Reads the term after a correct answer in Learn, Write and Match (not Test), if enabled in Settings.
+    func speakCorrectAnswer(term: String) {
+        guard AppSettings.isCorrectAnswerSpeechEnabled else { return }
+        speak(SpeakableText(term, language: .german))
+    }
+
     func stop() {
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)

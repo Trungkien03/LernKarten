@@ -90,6 +90,7 @@ final class FlashcardDeck {
 
     func flip() {
         isShowingBack.toggle()
+        if isShowingBack { currentCard?.recordFlashcardFlip() }
     }
 
     func goToNextCard() {
@@ -104,6 +105,7 @@ final class FlashcardDeck {
 
     func markCurrentCard(asKnown isKnown: Bool) {
         guard let currentCard else { return }
+        currentCard.recordAnswer(isCorrect: isKnown, in: .flashcards)
         if isKnown {
             knownCardCount += 1
         } else {
@@ -164,7 +166,7 @@ final class FlashcardDeck {
             if isRememberedPass, isFinished { studySet.flashcardLastPosition = nil }
             return
         }
-        currentCard.flashcardViewedAt = .now
+        currentCard.recordFlashcardView()
         guard isRememberedPass else { return }
         studySet.flashcardLastPosition = currentCard.position
         studySet.flashcardLastStudiedAt = .now

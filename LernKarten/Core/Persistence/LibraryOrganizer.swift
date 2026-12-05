@@ -58,6 +58,17 @@ enum LibraryOrganizer {
         context.delete(folder)
     }
 
+    /// Deletes the folder together with every subfolder and study set inside it.
+    @MainActor
+    static func deleteFolderAndContents(_ folder: StudyFolder, context: ModelContext) {
+        folder.parent?.markAsUpdated()
+        for subfolder in folder.subfolderList {
+            deleteFolderAndContents(subfolder, context: context)
+        }
+        folder.studySetList.forEach(context.delete)
+        context.delete(folder)
+    }
+
     // MARK: - Cards
 
     /// Moves cards to another study set, keeping their learning progress. Returns how many moved.
@@ -136,5 +147,40 @@ enum LibraryOrganizer {
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
             .forEach { appendTree(of: $0, depth: 0) }
         return destinations
+    }
+}
+
+// MARK: - Cleanup
+
+extension LibraryOrganizer {
+    /// Removes activity rows older than `days` days (or all of them when `days` is nil). Returns the number removed.
+    @MainActor
+    @discardableResult
+    static func deleteActivityHistory(olderThanDays days: Int?, in context: ModelContext, now: Date = .now, calendar: Calendar = .current) -> Int {
+        let logs = (try? context.fetch(FetchDescriptor<StudyActivityLog>())) ?? []
+        let cutoff = days.flatMap { calendar.date(byAdding: .day, value: -$0, to: calendar.startOfDay(for: now)) }
+        let logsToDelete = logs.filter { log in cutoff.map { log.day < $0 } ?? true }
+        logsToDelete.forEach(context.delete)
+        return logsToDelete.count
+    }
+
+    /// Deletes study sets without cards and folders with nothing inside. Returns the number of items removed.
+    @MainActor
+    @discardableResult
+    static func deleteEmptyItems(in context: ModelContext) -> Int {
+        let emptySets = ((try? context.fetch(FetchDescriptor<StudySet>())) ?? []).filter { $0.cardList.isEmpty }
+        emptySets.forEach(context.delete)
+        try? context.save()
+        var removedCount = emptySets.count
+        // Repeat so a folder that only contained empty folders goes too.
+        while true {
+            let emptyFolders = ((try? context.fetch(FetchDescriptor<StudyFolder>())) ?? [])
+                .filter { $0.subfolderList.isEmpty && $0.studySetList.isEmpty }
+            guard !emptyFolders.isEmpty else { break }
+            emptyFolders.forEach(context.delete)
+            try? context.save()
+            removedCount += emptyFolders.count
+        }
+        return removedCount
     }
 }

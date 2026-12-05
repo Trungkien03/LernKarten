@@ -39,6 +39,11 @@ extension StudyFolder {
     }
 
     /// Study sets in this folder and every folder below it.
+    var allStudySets: [StudySet] {
+        studySetList + subfolderList.flatMap(\.allStudySets)
+    }
+
+    /// Study sets in this folder and every folder below it.
     var totalStudySetCount: Int {
         studySetList.count + subfolderList.reduce(0) { $0 + $1.totalStudySetCount }
     }

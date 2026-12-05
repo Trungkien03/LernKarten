@@ -58,6 +58,9 @@ struct StudySetDetailView: View {
         }
         .motionAwareAnimation(AppAnimation.standard, value: isSelectingCards)
         .hapticFeedback(hapticTrigger)
+        #if DEBUG
+        .task { await openScreenshotScreen() }
+        #endif
         .confirmationDialog(
             "Xóa \(selectedCardIDs.count) thẻ đã chọn?",
             isPresented: $isShowingDeleteSelectionConfirmation,
@@ -119,6 +122,14 @@ struct StudySetDetailView: View {
                 ],
                 total: studySet.cardList.count
             )
+            Button {
+                activeSheet = .statistics
+            } label: {
+                Label("Xem thống kê chi tiết", systemImage: "chart.bar.xaxis")
+                    .font(.subheadline.weight(.medium))
+            }
+            .buttonStyle(.borderless)
+            .padding(.top, Spacing.xxSmall)
         }
         .padding(.vertical, Spacing.xxSmall)
         .motionAwareAnimation(AppAnimation.standard, value: studySet.masteredCardCount)
@@ -158,7 +169,11 @@ struct StudySetDetailView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture {
-            if isSelectingCards { toggleSelection(of: card) }
+            if isSelectingCards {
+                toggleSelection(of: card)
+            } else {
+                activeSheet = .cardStatistics(card)
+            }
         }
         .onTapGesture(count: 2) {
             if !isSelectingCards { activeSheet = .editCard(card) }
@@ -190,6 +205,7 @@ struct StudySetDetailView: View {
 
     @ViewBuilder
     private func cardContextActions(for card: Flashcard) -> some View {
+        Button("Thống kê thẻ", systemImage: "chart.bar.xaxis") { activeSheet = .cardStatistics(card) }
         Button("Sửa", systemImage: "pencil") { activeSheet = .editCard(card) }
         Button(card.isStarred ? String(localized: "Bỏ gắn sao", bundle: .appLanguage) : String(localized: "Gắn sao", bundle: .appLanguage),
                systemImage: card.isStarred ? "star.slash" : "star") {
@@ -352,6 +368,8 @@ struct StudySetDetailView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    Button("Thống kê học phần", systemImage: "chart.bar.xaxis") { activeSheet = .statistics }
+                    Divider()
                     Button("Sửa thông tin học phần", systemImage: "pencil") { activeSheet = .editInfo }
                     Button("Di chuyển tới thư mục…", systemImage: "folder") { activeSheet = .moveToFolder }
                     Button("Nhân bản học phần", systemImage: "plus.square.on.square") { duplicateStudySet() }
@@ -380,6 +398,8 @@ struct StudySetDetailView: View {
         case .newCard: CardEditorSheet(studySet: studySet, card: nil)
         case .editCard(let card): CardEditorSheet(studySet: studySet, card: card)
         case .editInfo: StudySetInfoEditor(studySet: studySet)
+        case .statistics: StatisticsView(scope: .studySet(studySet))
+        case .cardStatistics(let card): CardStatisticsView(card: card)
         case .updateImport: ImportView(target: .existingStudySet(studySet))
         case .export: ExportView(studySet: studySet)
         case .moveToFolder:
@@ -411,10 +431,27 @@ struct StudySetDetailView: View {
     }
 }
 
+#if DEBUG
+extension StudySetDetailView {
+    private func openScreenshotScreen() async {
+        guard let screen = ScreenshotDemoData.screen else { return }
+        try? await Task.sleep(for: .milliseconds(400))
+        if let mode = screen.studyMode {
+            selectedStudyMode = mode
+        } else if screen == .cardStatistics {
+            let hardestCard = studySet.cardList.max { ($0.incorrectAnswerCount, $0.correctAnswerCount) < ($1.incorrectAnswerCount, $1.correctAnswerCount) }
+            if let hardestCard { activeSheet = .cardStatistics(hardestCard) }
+        }
+    }
+}
+#endif
+
 private enum DetailSheet: Identifiable {
     case newCard
     case editCard(Flashcard)
     case editInfo
+    case statistics
+    case cardStatistics(Flashcard)
     case updateImport
     case export
     case moveToFolder
@@ -425,6 +462,8 @@ private enum DetailSheet: Identifiable {
         case .newCard: "newCard"
         case .editCard(let card): "editCard-\(card.persistentModelID.hashValue)"
         case .editInfo: "editInfo"
+        case .statistics: "statistics"
+        case .cardStatistics(let card): "cardStatistics-\(card.persistentModelID.hashValue)"
         case .updateImport: "updateImport"
         case .export: "export"
         case .moveToFolder: "moveToFolder"

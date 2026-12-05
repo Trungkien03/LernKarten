@@ -23,6 +23,12 @@ final class ImportViewModel {
 
     init(target: ImportTarget) {
         self.target = target
+        #if DEBUG
+        if ScreenshotDemoData.isShowing(.importText) {
+            title = "Alltag in Deutschland"
+            rawText = ScreenshotDemoData.importSampleText
+        }
+        #endif
     }
 
     var isUpdatingExistingSet: Bool {

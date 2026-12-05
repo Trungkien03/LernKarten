@@ -44,6 +44,17 @@ struct LibraryView: View {
             }
         }
         .toolbar { toolbarContent }
+        #if DEBUG
+        .task {
+            try? await Task.sleep(for: .milliseconds(400))
+            switch ScreenshotDemoData.screen {
+            case .statistics, .statisticsBottom: activeSheet = .statistics
+            case .settings, .storage: activeSheet = .settings
+            case .importText: activeSheet = .importStudySet(nil)
+            default: break
+            }
+        }
+        #endif
         .sheet(item: $activeSheet) { sheet in
             sheetContent(for: sheet)
         }
@@ -89,6 +100,9 @@ struct LibraryView: View {
         }
         #endif
         ToolbarItem(placement: .primaryAction) {
+            Button("Thống kê", systemImage: "chart.bar.xaxis") { activeSheet = .statistics }
+        }
+        ToolbarItem(placement: .primaryAction) {
             Menu {
                 Button("Học phần mới", systemImage: "square.and.pencil") { activeSheet = .newStudySet(nil) }
                 Button("Thư mục mới", systemImage: "folder.badge.plus") { activeSheet = .newFolder(parent: nil) }
@@ -119,6 +133,8 @@ struct LibraryView: View {
         switch sheet {
         case .settings:
             SettingsView()
+        case .statistics:
+            StatisticsView(scope: .library)
         case .newStudySet(let folder):
             StudySetInfoEditor(studySet: nil, folder: folder) { createdSet in
                 selectedStudySet = createdSet
@@ -219,6 +235,7 @@ struct LibraryView: View {
 
 private enum LibrarySheet: Identifiable {
     case settings
+    case statistics
     case newStudySet(StudyFolder?)
     case importStudySet(StudyFolder?)
     case newFolder(parent: StudyFolder?)
@@ -229,6 +246,7 @@ private enum LibrarySheet: Identifiable {
     var id: String {
         switch self {
         case .settings: "settings"
+        case .statistics: "statistics"
         case .newStudySet(let folder): "newStudySet-\(folder?.persistentModelID.hashValue ?? 0)"
         case .importStudySet(let folder): "import-\(folder?.persistentModelID.hashValue ?? 0)"
         case .newFolder(let parentFolder): "newFolder-\(parentFolder?.persistentModelID.hashValue ?? 0)"

@@ -16,6 +16,10 @@ struct LernKartenApp: App {
                 .onAppear {
                     SampleDataSeeder.seedIfNeeded(into: modelContainer.mainContext)
                     BundledContent.installPacksIfNeeded(into: modelContainer.mainContext)
+                    ProgressMigration.migrateIfNeeded(in: modelContainer.mainContext)
+                    #if DEBUG
+                    ScreenshotDemoData.applyIfRequested(in: modelContainer.mainContext)
+                    #endif
                 }
         }
         .modelContainer(modelContainer)

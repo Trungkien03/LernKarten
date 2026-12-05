@@ -81,6 +81,82 @@
         }
       }
     },
+    "%lld / %lld thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld cards"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld thẻ"
+          }
+        }
+      }
+    },
+    "%lld câu trả lời": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld answer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld answers"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld câu trả lời"
+          }
+        }
+      }
+    },
+    "%lld câu trả lời · học %lld/%lld ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld answers · studied %lld/%lld days"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld câu trả lời · học %lld/%lld ngày"
+          }
+        }
+      }
+    },
+    "%lld câu · %lld lượt xem thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld answers · %lld card views"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld câu · %lld lượt xem thẻ"
+          }
+        }
+      }
+    },
     "%lld học phần": {
       "localizations": {
         "en": {
@@ -105,6 +181,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld học phần"
+          }
+        }
+      }
+    },
+    "%lld học phần · %lld thẻ · ≈ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld study sets · %lld cards · ≈ %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld học phần · %lld thẻ · ≈ %@"
+          }
+        }
+      }
+    },
+    "%lld ngày": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ngày"
           }
         }
       }
@@ -137,6 +257,22 @@
         }
       }
     },
+    "%lld thẻ và tiến độ học sẽ bị xóa trên mọi thiết bị dùng chung iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cards and their progress will be deleted on every device using the same iCloud account."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld thẻ và tiến độ học sẽ bị xóa trên mọi thiết bị dùng chung iCloud."
+          }
+        }
+      }
+    },
     "%lld thẻ và toàn bộ tiến độ học sẽ bị xóa vĩnh viễn.": {
       "localizations": {
         "en": {
@@ -165,6 +301,38 @@
         }
       }
     },
+    "%lld thẻ · ≈ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cards · ≈ %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld thẻ · ≈ %@"
+          }
+        }
+      }
+    },
+    "%lld đúng · %lld sai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld correct · %lld wrong"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld đúng · %lld sai"
+          }
+        }
+      }
+    },
     "%lld%%": {
       "localizations": {
         "en": {
@@ -177,6 +345,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "%lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        }
+      }
+    },
+    "30 ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Days"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 ngày"
+          }
+        }
+      }
+    },
+    "7 ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 Days"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 ngày"
+          }
+        }
+      }
+    },
+    "Biểu đồ hoạt động và chuỗi ngày học sẽ mất dữ liệu của những ngày này. Không thể hoàn tác.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The activity chart and day streak will lose these days. This cannot be undone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biểu đồ hoạt động và chuỗi ngày học sẽ mất dữ liệu của những ngày này. Không thể hoàn tác."
           }
         }
       }
@@ -305,6 +537,22 @@
         }
       }
     },
+    "Bắt đầu học bằng Thẻ ghi nhớ, Học, Viết, Ghép thẻ hoặc Kiểm tra — số liệu sẽ xuất hiện ở đây.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study with Flashcards, Learn, Write, Match or Test — your numbers will show up here."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu học bằng Thẻ ghi nhớ, Học, Viết, Ghép thẻ hoặc Kiểm tra — số liệu sẽ xuất hiện ở đây."
+          }
+        }
+      }
+    },
     "Bắt đầu kiểm tra": {
       "localizations": {
         "en": {
@@ -401,6 +649,22 @@
         }
       }
     },
+    "Bộ nhớ đệm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ nhớ đệm"
+          }
+        }
+      }
+    },
     "Chia sẻ…": {
       "localizations": {
         "en": {
@@ -429,6 +693,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chuyển \"%@\" tới"
+          }
+        }
+      }
+    },
+    "Chuỗi ngày học": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day Streak"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuỗi ngày học"
+          }
+        }
+      }
+    },
+    "Chuỗi đúng liên tiếp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct in a Row"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuỗi đúng liên tiếp"
           }
         }
       }
@@ -509,6 +805,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có học phần"
+          }
+        }
+      }
+    },
+    "Chưa có thẻ nào bị trả lời sai nhiều lần. Tuyệt vời!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No card has been missed repeatedly yet. Great job!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có thẻ nào bị trả lời sai nhiều lần. Tuyệt vời!"
           }
         }
       }
@@ -673,6 +985,22 @@
         }
       }
     },
+    "Chế độ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ"
+          }
+        }
+      }
+    },
     "Chế độ hiển thị": {
       "localizations": {
         "en": {
@@ -761,6 +1089,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chỉ học thẻ gắn sao"
+          }
+        }
+      }
+    },
+    "Chỉ xóa học phần không có thẻ nào và thư mục không chứa gì.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only study sets with no cards and folders with nothing inside are deleted."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ xóa học phần không có thẻ nào và thư mục không chứa gì."
+          }
+        }
+      }
+    },
+    "Chỉ xóa thư mục, giữ học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Folder Only, Keep Study Sets"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ xóa thư mục, giữ học phần"
           }
         }
       }
@@ -1005,6 +1365,22 @@
         }
       }
     },
+    "Câu trả lời": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answers"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câu trả lời"
+          }
+        }
+      }
+    },
     "Còn %@": {
       "localizations": {
         "en": {
@@ -1033,6 +1409,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Còn câu chưa trả lời"
+          }
+        }
+      }
+    },
+    "Cơ sở dữ liệu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Database"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cơ sở dữ liệu"
+          }
+        }
+      }
+    },
+    "Cơ sở dữ liệu chứa học phần, thẻ và tiến độ học. Bộ nhớ đệm và tệp tạm có thể xóa an toàn bất cứ lúc nào. RAM do hệ điều hành quản lý và được giải phóng khi bạn đóng các màn hình học.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The database holds your study sets, cards and progress. Cache and temporary files are safe to delete at any time. RAM is managed by the system and freed when you close study screens."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cơ sở dữ liệu chứa học phần, thẻ và tiến độ học. Bộ nhớ đệm và tệp tạm có thể xóa an toàn bất cứ lúc nào. RAM do hệ điều hành quản lý và được giải phóng khi bạn đóng các màn hình học."
+          }
+        }
+      }
+    },
+    "Cần %lld câu đúng liên tiếp để thẻ chuyển sang \"Đã thuộc\". Trả lời sai sẽ đưa thẻ về \"Đang học\".": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld correct answers in a row make a card \"Mastered\". A wrong answer moves it back to \"Learning\"."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần %lld câu đúng liên tiếp để thẻ chuyển sang \"Đã thuộc\". Trả lời sai sẽ đưa thẻ về \"Đang học\"."
           }
         }
       }
@@ -1209,6 +1633,82 @@
         }
       }
     },
+    "Dung lượng & dữ liệu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage & Data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung lượng & dữ liệu"
+          }
+        }
+      }
+    },
+    "Dung lượng trên thiết bị này": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage on This Device"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung lượng trên thiết bị này"
+          }
+        }
+      }
+    },
+    "Dung lượng ước tính dựa trên nội dung thẻ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sizes are estimated from the card content."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung lượng ước tính dựa trên nội dung thẻ."
+          }
+        }
+      }
+    },
+    "Dài nhất: %lld ngày": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Longest: %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Longest: %lld days"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dài nhất: %lld ngày"
+          }
+        }
+      }
+    },
     "Dán": {
       "localizations": {
         "en": {
@@ -1273,6 +1773,22 @@
         }
       }
     },
+    "Dọn dẹp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean Up"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dọn dẹp"
+          }
+        }
+      }
+    },
     "Dữ liệu": {
       "localizations": {
         "en": {
@@ -1285,6 +1801,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dữ liệu"
+          }
+        }
+      }
+    },
+    "Dữ liệu đã lưu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved Data"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu đã lưu"
           }
         }
       }
@@ -1545,6 +2077,22 @@
         }
       }
     },
+    "Hoạt động": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoạt động"
+          }
+        }
+      }
+    },
     "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao.": {
       "localizations": {
         "en": {
@@ -1573,6 +2121,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hãy thêm thẻ vào học phần."
+          }
+        }
+      }
+    },
+    "Hôm nay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hôm nay"
           }
         }
       }
@@ -1625,6 +2189,22 @@
         }
       }
     },
+    "Học gần nhất": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Studied"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học gần nhất"
+          }
+        }
+      }
+    },
     "Học lại từ thẻ đầu": {
       "localizations": {
         "en": {
@@ -1657,6 +2237,22 @@
         }
       }
     },
+    "Học lần đầu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First Studied"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học lần đầu"
+          }
+        }
+      }
+    },
     "Học phần": {
       "localizations": {
         "en": {
@@ -1685,6 +2281,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Học phần có sẵn"
+          }
+        }
+      }
+    },
+    "Học phần lớn nhất": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest Study Sets"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Học phần lớn nhất"
           }
         }
       }
@@ -1801,6 +2413,38 @@
         }
       }
     },
+    "Khi trả lời đúng trong Học, Viết chính tả và Ghép thẻ, app đọc to thuật ngữ tiếng Đức. Kiểm tra không đọc để không lộ đáp án.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After a correct answer in Learn, Write and Match, the German term is read aloud. Test stays silent so answers are not given away."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi trả lời đúng trong Học, Viết chính tả và Ghép thẻ, app đọc to thuật ngữ tiếng Đức. Kiểm tra không đọc để không lộ đáp án."
+          }
+        }
+      }
+    },
+    "Khoảng thời gian": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Range"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khoảng thời gian"
+          }
+        }
+      }
+    },
     "Khá ổn, ôn thêm nhé.": {
       "localizations": {
         "en": {
@@ -1893,6 +2537,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không khả dụng"
+          }
+        }
+      }
+    },
+    "Không thuộc thư mục nào": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in a Folder"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thuộc thư mục nào"
           }
         }
       }
@@ -2025,6 +2685,22 @@
         }
       }
     },
+    "Kết quả": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết quả"
+          }
+        }
+      }
+    },
     "Kết quả: %lld%%": {
       "localizations": {
         "en": {
@@ -2105,6 +2781,22 @@
         }
       }
     },
+    "Luyện tập theo chế độ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice by Mode"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luyện tập theo chế độ"
+          }
+        }
+      }
+    },
     "Làm bài mới": {
       "localizations": {
         "en": {
@@ -2169,6 +2861,70 @@
         }
       }
     },
+    "Lượt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt"
+          }
+        }
+      }
+    },
+    "Lượt xem thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card Views"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt xem thẻ"
+          }
+        }
+      }
+    },
+    "Lượt xem trong Thẻ ghi nhớ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Views in Flashcards"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lượt xem trong Thẻ ghi nhớ"
+          }
+        }
+      }
+    },
+    "Lần tới, Thẻ ghi nhớ của mọi học phần sẽ bắt đầu từ thẻ đầu tiên. Tiến độ học không bị ảnh hưởng.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next time, Flashcards starts at the first card in every study set. Learning progress is not affected."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lần tới, Thẻ ghi nhớ của mọi học phần sẽ bắt đầu từ thẻ đầu tiên. Tiến độ học không bị ảnh hưởng."
+          }
+        }
+      }
+    },
     "Lật thẻ": {
       "localizations": {
         "en": {
@@ -2197,6 +2953,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lật thẻ, ôn nhanh"
+          }
+        }
+      }
+    },
+    "Lịch sử hoạt động chỉ dùng cho biểu đồ Thống kê; số liệu lưu trên từng thẻ không bị ảnh hưởng. Thay đổi được đồng bộ qua iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity history only feeds the Statistics charts; the figures saved on each card are not affected. Changes sync through iCloud."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lịch sử hoạt động chỉ dùng cho biểu đồ Thống kê; số liệu lưu trên từng thẻ không bị ảnh hưởng. Thay đổi được đồng bộ qua iCloud."
           }
         }
       }
@@ -2313,6 +3085,22 @@
         }
       }
     },
+    "Mức độ ghi nhớ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory Level"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mức độ ghi nhớ"
+          }
+        }
+      }
+    },
     "Nghe phát âm": {
       "localizations": {
         "en": {
@@ -2341,6 +3129,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nghe thử"
+          }
+        }
+      }
+    },
+    "Ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngày"
+          }
+        }
+      }
+    },
+    "Ngày có lịch sử hoạt động": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days with Activity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngày có lịch sử hoạt động"
           }
         }
       }
@@ -2501,6 +3321,22 @@
         }
       }
     },
+    "Nếu giữ học phần, chúng sẽ được chuyển ra thư mục cha. Thay đổi được đồng bộ qua iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept study sets move up to the parent folder. Changes sync through iCloud."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu giữ học phần, chúng sẽ được chuyển ra thư mục cha. Thay đổi được đồng bộ qua iCloud."
+          }
+        }
+      }
+    },
     "Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi.": {
       "extractionState": "stale",
       "localizations": {
@@ -2598,6 +3434,22 @@
         }
       }
     },
+    "Phút": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phút"
+          }
+        }
+      }
+    },
     "Phản hồi": {
       "localizations": {
         "en": {
@@ -2610,6 +3462,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phản hồi"
+          }
+        }
+      }
+    },
+    "Quên vị trí": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget Positions"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quên vị trí"
+          }
+        }
+      }
+    },
+    "Quên vị trí đã lưu của Thẻ ghi nhớ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget Saved Flashcard Positions"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quên vị trí đã lưu của Thẻ ghi nhớ"
+          }
+        }
+      }
+    },
+    "Quên vị trí đã lưu của Thẻ ghi nhớ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget saved Flashcard positions?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quên vị trí đã lưu của Thẻ ghi nhớ?"
+          }
+        }
+      }
+    },
+    "RAM đang dùng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAM in Use"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAM đang dùng"
           }
         }
       }
@@ -2642,6 +3558,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rung phản hồi (Haptics)"
+          }
+        }
+      }
+    },
+    "Sai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sai"
           }
         }
       }
@@ -2786,6 +3718,38 @@
         }
       }
     },
+    "Số liệu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metric"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số liệu"
+          }
+        }
+      }
+    },
+    "Số thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số thẻ"
+          }
+        }
+      }
+    },
     "Số thẻ mỗi vòng Học": {
       "localizations": {
         "en": {
@@ -2898,6 +3862,22 @@
         }
       }
     },
+    "Theo chế độ học": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By Study Mode"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo chế độ học"
+          }
+        }
+      }
+    },
     "Theo dõi tiến độ": {
       "localizations": {
         "en": {
@@ -2926,6 +3906,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Theo hệ thống"
+          }
+        }
+      }
+    },
+    "Theo thư mục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By Folder"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo thư mục"
+          }
+        }
+      }
+    },
+    "Thu gọn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Less"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thu gọn"
           }
         }
       }
@@ -2979,6 +3991,7 @@
       }
     },
     "Thuộc %lld%%": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -3214,6 +4227,22 @@
         }
       }
     },
+    "Thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ"
+          }
+        }
+      }
+    },
     "Thẻ chỉ được tính là đã thuộc khi bạn trả lời đúng ở dạng tự luận.": {
       "localizations": {
         "en": {
@@ -3230,6 +4259,22 @@
         }
       }
     },
+    "Thẻ cần ôn thêm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cards to Review"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ cần ôn thêm"
+          }
+        }
+      }
+    },
     "Thẻ ghi nhớ": {
       "localizations": {
         "en": {
@@ -3242,6 +4287,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thẻ ghi nhớ"
+          }
+        }
+      }
+    },
+    "Thẻ ghi nhớ của mọi học phần sẽ bắt đầu lại từ thẻ đầu tiên.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flashcards will start again from the first card in every study set."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ ghi nhớ của mọi học phần sẽ bắt đầu lại từ thẻ đầu tiên."
+          }
+        }
+      }
+    },
+    "Thẻ ghi nhớ tính lượt xem và lượt đánh dấu Đã biết / Đang học; các chế độ khác tính số câu trả lời.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flashcards counts views and Know / Still learning marks; other modes count answers."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thẻ ghi nhớ tính lượt xem và lượt đánh dấu Đã biết / Đang học; các chế độ khác tính số câu trả lời."
           }
         }
       }
@@ -3310,6 +4387,70 @@
         }
       }
     },
+    "Thống kê": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thống kê"
+          }
+        }
+      }
+    },
+    "Thống kê học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Study Set Statistics"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thống kê học phần"
+          }
+        }
+      }
+    },
+    "Thống kê thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card Statistics"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thống kê thẻ"
+          }
+        }
+      }
+    },
+    "Thời gian": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời gian"
+          }
+        }
+      }
+    },
     "Tiêu đề": {
       "localizations": {
         "en": {
@@ -3338,6 +4479,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tiêu đề học phần"
+          }
+        }
+      }
+    },
+    "Tiến độ từng học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress by Study Set"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiến độ từng học phần"
           }
         }
       }
@@ -3438,6 +4595,22 @@
         }
       }
     },
+    "Trạng thái": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trạng thái"
+          }
+        }
+      }
+    },
     "Trả lời": {
       "localizations": {
         "en": {
@@ -3498,6 +4671,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trả lời bằng định nghĩa"
+          }
+        }
+      }
+    },
+    "Trả lời sai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong Answers"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trả lời sai"
+          }
+        }
+      }
+    },
+    "Trả lời đúng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correct Answers"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trả lời đúng"
           }
         }
       }
@@ -3774,6 +4979,22 @@
         }
       }
     },
+    "Tệp tạm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary Files"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp tạm"
+          }
+        }
+      }
+    },
     "Tốc độ đọc": {
       "localizations": {
         "en": {
@@ -3802,6 +5023,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tối"
+          }
+        }
+      }
+    },
+    "Tổng %@ · học %lld/%lld ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ total · studied %lld/%lld days"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng %@ · học %lld/%lld ngày"
+          }
+        }
+      }
+    },
+    "Tổng cộng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng cộng"
           }
         }
       }
@@ -4026,6 +5279,38 @@
         }
       }
     },
+    "Xem gần nhất": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Viewed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem gần nhất"
+          }
+        }
+      }
+    },
+    "Xem thống kê chi tiết": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Detailed Statistics"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem thống kê chi tiết"
+          }
+        }
+      }
+    },
     "Xem trước · %lld thẻ": {
       "localizations": {
         "en": {
@@ -4050,6 +5335,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xem trước · %lld thẻ"
+          }
+        }
+      }
+    },
+    "Xem tất cả %lld học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show All %lld Study Sets"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem tất cả %lld học phần"
           }
         }
       }
@@ -4178,6 +5479,22 @@
         }
       }
     },
+    "Xóa bộ nhớ đệm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Cache"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa bộ nhớ đệm"
+          }
+        }
+      }
+    },
     "Xóa học phần": {
       "localizations": {
         "en": {
@@ -4194,6 +5511,22 @@
         }
       }
     },
+    "Xóa học phần \"%@\"?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete study set \"%@\"?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa học phần \"%@\"?"
+          }
+        }
+      }
+    },
     "Xóa học phần này?": {
       "localizations": {
         "en": {
@@ -4206,6 +5539,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xóa học phần này?"
+          }
+        }
+      }
+    },
+    "Xóa học phần và thư mục trống": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Empty Study Sets and Folders"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa học phần và thư mục trống"
+          }
+        }
+      }
+    },
+    "Xóa học phần và thư mục trống?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete empty study sets and folders?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa học phần và thư mục trống?"
+          }
+        }
+      }
+    },
+    "Xóa lịch sử cũ hơn %lld ngày?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete history older than %lld days?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa lịch sử cũ hơn %lld ngày?"
+          }
+        }
+      }
+    },
+    "Xóa lịch sử hoạt động cũ hơn %lld ngày": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Activity Older Than %lld Days"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa lịch sử hoạt động cũ hơn %lld ngày"
           }
         }
       }
@@ -4258,6 +5655,22 @@
         }
       }
     },
+    "Xóa thư mục \"%@\"?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete folder \"%@\"?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa thư mục \"%@\"?"
+          }
+        }
+      }
+    },
     "Xóa thư mục này?": {
       "localizations": {
         "en": {
@@ -4270,6 +5683,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xóa thư mục này?"
+          }
+        }
+      }
+    },
+    "Xóa thư mục và %lld học phần": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Folder and %lld Study Sets"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa thư mục và %lld học phần"
+          }
+        }
+      }
+    },
+    "Xóa toàn bộ lịch sử hoạt động": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete All Activity History"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa toàn bộ lịch sử hoạt động"
+          }
+        }
+      }
+    },
+    "Xóa toàn bộ lịch sử hoạt động?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all activity history?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa toàn bộ lịch sử hoạt động?"
           }
         }
       }
@@ -4318,6 +5779,50 @@
         }
       }
     },
+    "phút": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "phút"
+          }
+        }
+      }
+    },
+    "trên %lld thẻ": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "of %lld card"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "of %lld cards"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trên %lld thẻ"
+          }
+        }
+      }
+    },
     "xóa %lld thẻ": {
       "localizations": {
         "en": {
@@ -4347,6 +5852,7 @@
       }
     },
     "·": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -4498,6 +6004,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đang kiểm tra…"
+          }
+        }
+      }
+    },
+    "Đang tính dung lượng…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating storage…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tính dung lượng…"
           }
         }
       }
@@ -4674,6 +6196,38 @@
         }
       }
     },
+    "Đã giải phóng %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freed %@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã giải phóng %@."
+          }
+        }
+      }
+    },
+    "Đã học": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studied"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã học"
+          }
+        }
+      }
+    },
     "Đã nhập xong": {
       "localizations": {
         "en": {
@@ -4794,6 +6348,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã xem %@/%@"
+          }
+        }
+      }
+    },
+    "Đã xóa %lld mục lịch sử.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deleted %lld history entry."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deleted %lld history entries."
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa %lld mục lịch sử."
+          }
+        }
+      }
+    },
+    "Đã xóa %lld mục trống.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deleted %lld empty item."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deleted %lld empty items."
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa %lld mục trống."
           }
         }
       }
@@ -4938,6 +6548,38 @@
         }
       }
     },
+    "Đặt lại số liệu của thẻ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Card Statistics"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại số liệu của thẻ"
+          }
+        }
+      }
+    },
+    "Đặt lại số liệu của thẻ này?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset this card's statistics?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại số liệu của thẻ này?"
+          }
+        }
+      }
+    },
     "Đặt lại tiến độ của tất cả học phần?": {
       "localizations": {
         "en": {
@@ -5066,6 +6708,22 @@
         }
       }
     },
+    "Đọc từ vựng khi trả lời đúng": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the Word After a Correct Answer"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc từ vựng khi trả lời đúng"
+          }
+        }
+      }
+    },
     "Đồng bộ": {
       "localizations": {
         "en": {
@@ -5142,6 +6800,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đổi tên thư mục"
+          }
+        }
+      }
+    },
+    "Độ chính xác": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accuracy"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ chính xác"
+          }
+        }
+      }
+    },
+    "đã thuộc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mastered"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã thuộc"
           }
         }
       }

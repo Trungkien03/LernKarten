@@ -25,6 +25,16 @@ struct TestView: View {
         .background(Color.screenBackground)
         .motionAwareAnimation(AppAnimation.standard, value: session == nil)
         .hapticFeedback(hapticTrigger)
+        #if DEBUG
+        .task {
+            guard ScreenshotDemoData.isShowing(.testResult), session == nil else { return }
+            configuration.questionCount = 10
+            let demoSession = TestSession(cards: studySet.orderedCards, configuration: configuration)
+            demoSession.fillDemoAnswers()
+            demoSession.submit()
+            session = demoSession
+        }
+        #endif
         .toolbar {
             if session != nil {
                 ToolbarItem(placement: .primaryAction) {

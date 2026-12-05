@@ -16,6 +16,17 @@ final class Flashcard {
     var lastStudiedAt: Date?
     /// First / latest time the card was shown in Flashcards.
     var flashcardViewedAt: Date?
+    /// How many times the card was shown in Flashcards.
+    var flashcardViewCount: Int = 0
+    /// Consecutive correct answers; a mistake resets it.
+    var correctStreak: Int = 0
+    var firstStudiedAt: Date?
+    // Answers given per study mode (Flashcards uses Know / Still learning).
+    var flashcardAnswerCount: Int = 0
+    var learnAnswerCount: Int = 0
+    var writeAnswerCount: Int = 0
+    var matchAnswerCount: Int = 0
+    var testAnswerCount: Int = 0
     var studySet: StudySet?
 
     init(term: String, definition: String, position: Int, isStarred: Bool = false) {
@@ -46,19 +57,18 @@ extension Flashcard {
 
     var exampleSentence: String? { definitionComponents.exampleSentence }
 
-    func recordAnswer(isCorrect: Bool) {
-        if isCorrect {
-            correctAnswerCount += 1
-        } else {
-            incorrectAnswerCount += 1
-        }
-        lastStudiedAt = .now
-    }
-
     func resetProgress() {
         learnStage = .notStudied
         correctAnswerCount = 0
         incorrectAnswerCount = 0
         lastStudiedAt = nil
+        firstStudiedAt = nil
+        correctStreak = 0
+        flashcardViewCount = 0
+        flashcardAnswerCount = 0
+        learnAnswerCount = 0
+        writeAnswerCount = 0
+        matchAnswerCount = 0
+        testAnswerCount = 0
     }
 }
