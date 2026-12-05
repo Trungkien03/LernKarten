@@ -1,11 +1,11 @@
-# raw-file	headline (\n = line break)	subtitle
-iphone-02-detail.png	Học từ vựng\nthông minh hơn	5 chế độ học trong một học phần
-iphone-04-flashcardBack.png	Thẻ ghi nhớ\ncó phát âm	Lật thẻ, nghe giọng Đức, nhớ chỗ bạn dừng
-iphone-05-learn.png	Học theo tiến độ	Trắc nghiệm rồi tự gõ đến khi thuộc
-iphone-06-write.png	Viết đúng chính tả	Chấp nhận ä, ö, ü, ß và nhận ra lỗi gõ
-iphone-07-match.png	Ghép thẻ\nđua thời gian	Phá kỷ lục của chính bạn
-iphone-08-testResult.png	Kiểm tra\nnhư thi thật	Đúng/sai, trắc nghiệm, ghép cặp, tự luận
-iphone-09-statistics.png	Theo dõi tiến độ\nbằng biểu đồ	Chuỗi ngày học, độ chính xác, thời gian học
-iphone-10-cardStatistics.png	Số liệu\ncho từng thẻ	Biết ngay từ nào cần ôn thêm
-iphone-01-library.png	Sắp xếp\ntheo thư mục	Thư mục lồng nhau, đồng bộ iCloud
-iphone-11-importText.png	Nhập nhanh\ntừ văn bản	Dán từ Excel, Word hoặc chọn tệp .txt, .csv
+# raw-file	headline (*highlight*, \n = new line)	subtitle	badge-symbol	badge-text	badge-y (optional)
+iphone-02-detail.png	Học từ vựng\n*thông minh hơn*	5 chế độ học trong một học phần	checkmark.seal.fill	511 thẻ đã thuộc
+iphone-04-flashcardBack.png	Thẻ ghi nhớ\n*có phát âm*	Lật thẻ, nghe giọng Đức, nhớ chỗ bạn dừng	speaker.wave.2.fill	Phát âm chuẩn Đức	0.45
+iphone-05-learn.png	*Học* theo\ntiến độ	Trắc nghiệm rồi tự gõ đến khi thuộc	brain.head.profile	Học thích ứng	0.20
+iphone-06-write.png	Viết đúng\n*chính tả*	Chấp nhận ä, ö, ü, ß và nhận ra lỗi gõ	keyboard	Tự nhận ä, ö, ü, ß	0.30
+iphone-07-match.png	Ghép thẻ\n*đua thời gian*	Phá kỷ lục của chính bạn	stopwatch.fill	Kỷ lục mới!
+iphone-08-testResult.png	Kiểm tra\n*như thi thật*	Đúng/sai, trắc nghiệm, ghép cặp, tự luận	rosette	Đạt 90%
+iphone-09-statistics.png	Theo dõi *tiến độ*\nbằng biểu đồ	Chuỗi ngày học, độ chính xác, thời gian học	flame.fill	Chuỗi 12 ngày
+iphone-10-cardStatistics.png	Số liệu\n*cho từng thẻ*	Biết ngay từ nào cần ôn thêm	chart.bar.fill	Theo dõi từng từ
+iphone-01-library.png	Sắp xếp\n*theo thư mục*	Thư mục lồng nhau, đồng bộ iCloud	icloud.fill	Đồng bộ iCloud
+iphone-11-importText.png	Nhập nhanh\n*từ văn bản*	Dán từ Excel, Word hoặc chọn tệp .txt, .csv	square.and.arrow.down.fill	Nhập trong 1 giây

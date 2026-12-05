@@ -56,6 +56,14 @@ enum ScreenshotDemoData {
     pünktlich\tđúng giờ
     """
 
+    /// Empty defaults for the seeders, so screenshot mode always seeds its in-memory store
+    /// and never marks the real app as seeded.
+    static let scratchDefaults: UserDefaults = {
+        let suiteName = "LernKarten.ScreenshotDemo"
+        UserDefaults().removePersistentDomain(forName: suiteName)
+        return UserDefaults(suiteName: suiteName) ?? .standard
+    }()
+
     static var isEnabled: Bool {
         UserDefaults.standard.bool(forKey: launchArgument)
     }

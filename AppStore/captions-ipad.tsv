@@ -1,8 +1,8 @@
-# raw-file	headline	subtitle
-ipad-library.png	Học trên màn hình lớn	Thư viện và học phần hiển thị cạnh nhau
-ipad-flashcardBack.png	Thẻ ghi nhớ có phát âm	Thẻ to, rõ, tự co giãn theo màn hình
-ipad-learn.png	Học theo tiến độ	Trắc nghiệm rồi tự gõ đến khi thuộc
-ipad-match.png	Ghép thẻ đua thời gian	Phá kỷ lục của chính bạn
-ipad-testResult.png	Kiểm tra như thi thật	Đúng/sai, trắc nghiệm, ghép cặp, tự luận
-ipad-statistics.png	Theo dõi tiến độ trực quan	Chuỗi ngày học, độ chính xác, thời gian học
-ipad-importText.png	Nhập nhanh từ văn bản	Dán từ Excel, Word hoặc chọn tệp .txt, .csv
+# raw-file	headline (*highlight*, \n = new line)	subtitle	badge-symbol	badge-text
+ipad-library.png	Học trên *màn hình lớn*	Thư viện và học phần hiển thị cạnh nhau	icloud.fill	Đồng bộ iCloud
+ipad-flashcardBack.png	Thẻ ghi nhớ *có phát âm*	Thẻ to, rõ, tự co giãn theo màn hình	speaker.wave.2.fill	Phát âm chuẩn Đức
+ipad-learn.png	*Học* theo tiến độ	Trắc nghiệm rồi tự gõ đến khi thuộc	brain.head.profile	Học thích ứng
+ipad-match.png	Ghép thẻ *đua thời gian*	Phá kỷ lục của chính bạn	stopwatch.fill	Kỷ lục mới!
+ipad-testResult.png	Kiểm tra *như thi thật*	Đúng/sai, trắc nghiệm, ghép cặp, tự luận	rosette	Đạt 90%
+ipad-statistics.png	Theo dõi tiến độ *trực quan*	Chuỗi ngày học, độ chính xác, thời gian học	flame.fill	Chuỗi 12 ngày
+ipad-importText.png	Nhập nhanh *từ văn bản*	Dán từ Excel, Word hoặc chọn tệp .txt, .csv	square.and.arrow.down.fill	Nhập trong 1 giây
