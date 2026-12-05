@@ -1,0 +1,53 @@
+:root {
+  --background: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --secondary: #6e6e73;
+  --accent: #4b2fd6;
+  --border: rgba(0, 0, 0, 0.08);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --secondary: #a1a1a6;
+    --accent: #8f7dff;
+    --border: rgba(255, 255, 255, 0.12);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header.hero {
+  background: linear-gradient(135deg, #6d5bff 0%, #4b2fd6 55%, #22166f 100%);
+  color: #fff;
+  text-align: center;
+  padding: 56px 24px 48px;
+}
+header.hero img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3); }
+header.hero h1 { margin: 20px 0 6px; font-size: 40px; letter-spacing: -0.02em; }
+header.hero p { margin: 0; font-size: 19px; opacity: 0.88; }
+nav { display: flex; justify-content: center; gap: 24px; padding: 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+nav a[aria-current="page"] { color: var(--text); }
+main { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+section.card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px 28px; margin-bottom: 20px; }
+h2 { font-size: 22px; margin: 0 0 8px; letter-spacing: -0.01em; }
+h3 { font-size: 17px; margin: 20px 0 4px; }
+p, li { color: var(--text); }
+.muted { color: var(--secondary); font-size: 15px; }
+ul { padding-left: 22px; }
+a { color: var(--accent); }
+.summary { font-size: 18px; font-weight: 600; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.features div { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.features strong { display: block; margin-bottom: 4px; }
+footer { text-align: center; color: var(--secondary); font-size: 14px; padding: 0 24px 40px; }

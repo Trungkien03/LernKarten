@@ -11,6 +11,19 @@ Thông tin app: bundle ID `com.trungkien.LernKarten` · team `7WWD56Z85U` · iCl
 
 ---
 
+## Bước 0 — Bật trang web (privacy policy & support)
+
+Trang web nằm trong thư mục `docs/` của repo. Bật một lần:
+
+1. GitHub → repo **LernKarten** → **Settings** → **Pages**.
+2. **Source:** Deploy from a branch · **Branch:** `main` · thư mục **`/docs`** → **Save**.
+3. Sau 1–2 phút các trang sẽ chạy:
+   - https://trungkien03.github.io/LernKarten/privacy.html (Privacy Policy URL)
+   - https://trungkien03.github.io/LernKarten/support.html (Support URL)
+   - https://trungkien03.github.io/LernKarten/ (Marketing URL)
+
+Sửa nội dung: chỉnh file trong `docs/`, commit và push — trang tự cập nhật.
+
 ## Bước 1 — Deploy schema iCloud lên Production (bắt buộc, làm trước)
 
 Bản trên App Store / TestFlight dùng môi trường **Production** của CloudKit. Nếu chưa deploy, app vẫn chạy nhưng **không đồng bộ** được.
@@ -61,7 +74,7 @@ Chờ 5–30 phút để Apple xử lý build (có email báo).
 - **Price:** Free · chọn các quốc gia muốn phát hành.
 
 ### App Privacy
-- **Privacy Policy URL:** `https://github.com/Trungkien03/LernKarten/blob/main/PRIVACY.md`
+- **Privacy Policy URL:** `https://trungkien03.github.io/LernKarten/privacy.html`
 - **Get Started** → "Do you or your third-party partners collect data from this app?" → **No, we do not collect data from this app** → **Publish**.
 
 ### Trang phiên bản 1.0 (iOS App → 1.0 Prepare for Submission)
@@ -99,8 +112,8 @@ Chờ 5–30 phút để Apple xử lý build (có email báo).
 - **Keywords** (≤ 100 ký tự, cách nhau bằng dấu phẩy, không cách):
   `tiếng Đức,từ vựng,flashcard,thẻ ghi nhớ,học tiếng Đức,German,Deutsch,vocabulary,ngoại ngữ,A1,B1`
   > Không đưa tên app khác (ví dụ Quizlet) vào keywords — Apple sẽ từ chối.
-- **Support URL:** `https://github.com/Trungkien03/LernKarten/issues`
-- **Marketing URL:** để trống (tuỳ chọn).
+- **Support URL:** `https://trungkien03.github.io/LernKarten/support.html`
+- **Marketing URL:** `https://trungkien03.github.io/LernKarten/` (tuỳ chọn).
 - **Version:** `1.0` · **Copyright:** `2026 <họ tên của bạn>`.
 - **Build:** bấm **Add Build** → chọn build đã qua TestFlight.
 
