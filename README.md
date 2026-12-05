@@ -1,95 +1,143 @@
-# LernKarten
+<p align="center">
+  <img src="docs/icon.png" width="120" alt="Biểu tượng LernKarten">
+</p>
 
-Ứng dụng học từ vựng phong cách Quizlet, viết bằng SwiftUI + SwiftData, chạy native trên **iOS / iPadOS 17+** và **macOS 14+** (một target đa nền tảng).
+<h1 align="center">LernKarten</h1>
 
-Lần chạy đầu tiên app tự nạp dữ liệu mẫu: **1.192 thẻ Đức – Việt (Lektion 01–62)** từ `Resources/SampleData/SampleVocabulary.txt`.
+<p align="center">
+  Học từ vựng bằng thẻ ghi nhớ trên iPhone, iPad và Mac.<br>
+  Làm cho người Việt học tiếng Đức, nhưng dùng được cho bất kỳ ngôn ngữ nào.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17%2B-blue" alt="iOS 17+">
+  <img src="https://img.shields.io/badge/macOS-14%2B-blue" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/SwiftUI-SwiftData-orange" alt="SwiftUI + SwiftData">
+  <img src="https://img.shields.io/badge/iCloud-CloudKit-lightgrey" alt="CloudKit">
+</p>
+
+<p align="center">
+  <img src="AppStore/Mac/01.png" width="860" alt="LernKarten trên Mac">
+</p>
+
+App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. Lần mở đầu tiên app nạp sẵn 1.192 từ tiếng Đức có câu ví dụ để học được ngay.
+
+[Chính sách quyền riêng tư](https://trungkien03.github.io/LernKarten/privacy.html) · [Hỗ trợ](https://trungkien03.github.io/LernKarten/support.html)
+
+## Ảnh chụp
+
+<p align="center">
+  <img src="AppStore/iPhone-6.3/01.png" width="19%" alt="Học phần">
+  <img src="AppStore/iPhone-6.3/02.png" width="19%" alt="Thẻ ghi nhớ">
+  <img src="AppStore/iPhone-6.3/03.png" width="19%" alt="Học">
+  <img src="AppStore/iPhone-6.3/04.png" width="19%" alt="Viết chính tả">
+  <img src="AppStore/iPhone-6.3/05.png" width="19%" alt="Ghép thẻ">
+</p>
+<p align="center">
+  <img src="AppStore/iPhone-6.3/06.png" width="19%" alt="Kiểm tra">
+  <img src="AppStore/iPhone-6.3/07.png" width="19%" alt="Thống kê">
+  <img src="AppStore/iPhone-6.3/08.png" width="19%" alt="Số liệu từng thẻ">
+  <img src="AppStore/iPhone-6.3/09.png" width="19%" alt="Thư mục">
+  <img src="AppStore/iPhone-6.3/10.png" width="19%" alt="Nhập dữ liệu">
+</p>
+<p align="center">
+  <img src="AppStore/iPad/02.png" width="32%" alt="Thẻ ghi nhớ trên iPad">
+  <img src="AppStore/iPad/06.png" width="32%" alt="Thống kê trên iPad">
+  <img src="AppStore/iPad/05.png" width="32%" alt="Kiểm tra trên iPad">
+</p>
 
 ## Tính năng
 
-| Chế độ | Mô tả |
+### Năm cách học một học phần
+
+| Chế độ | Cách hoạt động |
 | --- | --- |
-| Thư mục | Gom học phần vào thư mục, thư mục lồng nhau không giới hạn; tạo / đổi tên / di chuyển / xóa (nội dung được chuyển ra thư mục cha), kéo-thả trên Mac và iPad, vuốt để thao tác nhanh trên iPhone/iPad |
-| Sắp xếp thẻ | Chọn nhiều thẻ → di chuyển / sao chép sang học phần khác (hoặc tạo học phần mới để tách bộ), gắn sao, xóa; nhân bản học phần |
-| Duyệt (Browse) | Danh sách thẻ, tìm kiếm, lọc theo sao / tiến độ, thêm / sửa / xóa thẻ |
-| Thẻ ghi nhớ | Lật 3D, vuốt, trộn thẻ, chỉ thẻ gắn sao, theo dõi "Đã biết / Đang học", phím tắt (Space, ← →, L / ⌘L); **nhớ vị trí** từng học phần (kể cả khi trộn), thống kê đã xem / còn lại / lần trước, đồng bộ qua iCloud |
-| Học | Thuật toán thích ứng: trắc nghiệm → tự luận, theo vòng, lưu tiến độ trên từng thẻ |
-| Viết chính tả | Gõ đáp án cho từng thẻ, chấm lỗi gõ (ä = ae, ß = ss), "Tôi đã trả lời đúng", viết lại thẻ sai |
-| Ghép thẻ | 6 cặp, bấm giờ, phạt +1 giây khi sai, lưu kỷ lục |
-| Kiểm tra | Đề trộn Đúng/Sai, Trắc nghiệm, Ghép thẻ, Tự luận; nộp bài và xem lại kết quả |
-| Phát âm | Tự nhận diện phần tiếng Đức (bỏ qua ghi chú tiếng Việt), chạm từng từ để nghe, tô sáng từ đang đọc, đọc câu ví dụ, tự động phát âm |
-| Nhập / Xuất | Giống Quizlet: dán văn bản hoặc chọn tệp .txt/.csv, chọn ký tự phân tách (Tab / phẩy / tùy chỉnh — dòng mới / chấm phẩy / tùy chỉnh), xem trước; cập nhật học phần đã có bằng *Thêm vào cuối*, *Cập nhật & thêm mới* hoặc *Thay thế toàn bộ*; xuất ra clipboard, Share Sheet hoặc tệp |
+| **Thẻ ghi nhớ** | Lật thẻ, vuốt trái/phải, trộn thẻ hoặc chỉ học thẻ gắn sao. App nhớ bạn đang ở thẻ nào trong từng học phần, kể cả khi đã trộn. Trên Mac dùng phím Space và ← →. |
+| **Học** | Hỏi trắc nghiệm trước, khi bạn trả lời đúng thì chuyển sang tự gõ. Thẻ sai được hỏi lại ở vòng sau cho đến khi thuộc. |
+| **Viết chính tả** | Gõ lại từ theo nghĩa. Chấp nhận cả `ae`, `oe`, `ue`, `ss` thay cho ä, ö, ü, ß, và nhận ra khi bạn chỉ gõ nhầm một chữ. |
+| **Ghép thẻ** | Ghép 6 cặp từ với nghĩa nhanh nhất có thể. Ghép sai bị cộng 1 giây. App lưu kỷ lục của bạn. |
+| **Kiểm tra** | Đề trộn bốn dạng câu: đúng/sai, trắc nghiệm, ghép cặp và tự luận. Nộp bài xong được xem lại từng câu. |
 
-## Ngôn ngữ
+Ở Học, Viết chính tả và Ghép thẻ, mỗi lần trả lời đúng app đọc to từ đó (tắt được trong Cài đặt).
 
-Giao diện có **Tiếng Việt** (ngôn ngữ gốc) và **English**, quản lý bằng String Catalog `Resources/Localizable.xcstrings` (có số ít / số nhiều cho tiếng Anh). Đổi trong **Cài đặt → Ngôn ngữ** (Theo hệ thống / Tiếng Việt / English): áp dụng ngay, giao diện tải lại tại chỗ, không cần mở lại app. SwiftUI dùng `locale` của môi trường; chuỗi tạo trong code dùng `String(localized: …, bundle: .appLanguage)`. Nội dung thẻ không bị dịch.
+### Tiến độ và thống kê
 
-Thêm chuỗi mới: viết chuỗi tiếng Việt trong `Text("…")`, `Button("…")`… hoặc `String(localized: "…", bundle: .appLanguage)`, build trong Xcode để chuỗi xuất hiện trong catalog, rồi điền bản tiếng Anh.
+- Mỗi thẻ đi qua ba mức: **chưa học → đang học → đã thuộc**. Trả lời đúng hai lần liên tiếp thì thẻ được tính là đã thuộc; trả lời sai thì quay về đang học.
+- Số liệu lưu ngay trên từng thẻ: số lần đúng/sai, chuỗi đúng liên tiếp, số lần trả lời theo từng chế độ, lần học đầu và lần học gần nhất.
+- Màn Thống kê có biểu đồ mức độ ghi nhớ, hoạt động 7 hoặc 30 ngày, chuỗi ngày học, thời gian học, số câu theo từng chế độ và danh sách thẻ hay sai nhất.
 
-## Đồng bộ iCloud
+### Phát âm
 
-Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ đồng bộ giữa iPhone, iPad và Mac qua **SwiftData + CloudKit** (private database `iCloud.com.trungkien.LernKarten`). Các thiết bị chỉ cần đăng nhập cùng Apple ID và bật iCloud; trạng thái hiển thị ở **Cài đặt → Đồng bộ**.
+- Tự nhận ra phần tiếng Đức trong thẻ và bỏ qua phần ghi chú tiếng Việt khi đọc.
+- Chạm vào từng từ để nghe riêng, từ đang đọc được tô sáng. Đọc được cả câu ví dụ.
+- Dùng giọng đọc có sẵn của Apple, chạy hoàn toàn trên máy.
 
-- Model tuân theo yêu cầu CloudKit: mọi thuộc tính có giá trị mặc định, quan hệ là optional, không dùng `unique`.
-- Nếu iCloud không khả dụng, app tự chuyển sang lưu cục bộ.
-- Bộ từ vựng mẫu được tạo riêng trên mỗi máy mang cùng `sourceIdentifier`; khi đồng bộ, `StudySetDeduplicator` gộp chúng lại và giữ tiến độ cao nhất của từng thẻ.
-- Cài đặt (UserDefaults) được lưu riêng trên từng thiết bị.
-- **Trước khi phát hành TestFlight/App Store:** mở CloudKit Console → container `iCloud.com.trungkien.LernKarten` → **Deploy Schema Changes** lên Production (bản Debug tự tạo schema ở môi trường Development).
+### Thư viện và dữ liệu
 
-## Design system
+- Thư mục lồng nhau không giới hạn. Kéo thả trên Mac và iPad, vuốt để thao tác nhanh trên iPhone.
+- Chọn nhiều thẻ để chuyển hoặc chép sang học phần khác, hoặc tách ra thành học phần mới.
+- **Nhập** bằng cách dán văn bản (từ Excel, Word, Google Docs…) hoặc chọn tệp `.txt` / `.csv`. Chọn ký tự phân cách và xem trước trước khi lưu. Với học phần đã có, chọn thêm vào cuối, cập nhật thẻ trùng hoặc thay toàn bộ.
+- **Xuất** ra clipboard, Share Sheet hoặc tệp.
+- Màn **Dung lượng & dữ liệu** cho biết cơ sở dữ liệu, bộ nhớ đệm và RAM đang dùng bao nhiêu, và cho phép xoá bộ nhớ đệm, xoá lịch sử cũ, xoá thư mục trống hoặc xoá cả thư mục cùng học phần bên trong.
 
-- **Spacing** theo lưới 4/8 pt của Human Interface Guidelines (`Core/DesignSystem/Spacing.swift`): `xxSmall 4 · xSmall 8 · small 12 · medium 16 · large 20 · xLarge 24 · xxLarge 32`. Lề màn hình dùng `scenePadding()` để khớp lề hệ thống trên từng thiết bị.
-- **Typography** dùng Dynamic Type (`.largeTitle`, `.title2`, `.body`…), kích thước ô dùng `@ScaledMetric`; vùng chạm tối thiểu 44 × 44 pt.
-- **Motion** (`AppAnimation`): spring chung cho cả app, câu hỏi trượt vào/ra, phản hồi trượt lên, số đếm `numericText`, lật thẻ 3D, thẻ bay ra khi vuốt, lắc khi chọn sai. Mọi animation tự tắt khi bật *Giảm chuyển động* (Reduce Motion).
-- **Responsive**: `NavigationSplitView` hai cột trên iPad / Mac / màn hình lớn của máy gập, một cột trên iPhone; thẻ ghi nhớ chuyển sang bố cục ngang khi chiều cao hẹp; lưới tự giãn số cột; chiều rộng nội dung giới hạn để dễ đọc.
+### Đồng bộ, ngôn ngữ, giao diện
 
-## Haptics
+- Đồng bộ học phần, tiến độ, thẻ gắn sao và kỷ lục giữa iPhone, iPad và Mac qua iCloud (cùng Apple ID là được).
+- Giao diện tiếng Việt và tiếng Anh, đổi ngay trong Cài đặt mà không cần mở lại app.
+- Hỗ trợ Dark Mode, Dynamic Type và Reduce Motion. Có phản hồi rung khi trả lời đúng/sai, tắt được trong Cài đặt.
 
-| Sự kiện | Phản hồi |
-| --- | --- |
-| Trả lời đúng, ghép đúng cặp | `success` |
-| Trả lời sai, ghép sai cặp | `error` (kèm hiệu ứng lắc) |
-| Gõ gần đúng (sai chính tả nhẹ) | `warning` |
-| Lật thẻ | impact mềm |
-| Chọn đáp án trong bài kiểm tra, gắn sao, lùi thẻ, "Đang học" | `selection` |
-| Vuốt "Đã biết" | `success` |
-| Hết vòng Học, xong Ghép thẻ, xong bộ thẻ, điểm kiểm tra ≥ 80% | impact mạnh (ăn mừng) |
-| Nhập dữ liệu / sao chép xuất thành công | `success` |
+## Kiến trúc
 
-Có thể tắt trong **Cài đặt → Phản hồi**.
+Toàn bộ app là **một target SwiftUI** chạy trên iOS, iPadOS và macOS. Phần khác nhau giữa các nền tảng được tách bằng `#if os(macOS)` ở vài chỗ cần thiết.
 
-## Cài đặt
+```mermaid
+flowchart LR
+    V["Views (SwiftUI)"] --> S["Session / ViewModel<br/>@Observable"]
+    S --> L["Logic thuần<br/>AnswerEvaluator, QuestionFactory,<br/>CardTextParser, StudyStatistics"]
+    S --> M["SwiftData models<br/>StudyFolder · StudySet · Flashcard · StudyActivityLog"]
+    M <--> C["CloudKit<br/>private database"]
+```
 
-iOS/iPadOS: nút ⚙︎ ở Thư viện. macOS: menu ứng dụng → Settings (⌘,). Gồm giao diện Sáng/Tối/Hệ thống, hướng trả lời mặc định, mặt trước thẻ, số thẻ mỗi vòng Học, trộn thẻ mặc định, tự động đọc, tốc độ đọc, haptics, thêm lại dữ liệu mẫu, đặt lại toàn bộ tiến độ.
+- **View** chỉ lo hiển thị. Logic của từng màn nằm trong một lớp `@Observable`: `FlashcardDeck`, `LearnSession`, `WriteSession`, `MatchGame`, `TestSession`, `ImportViewModel`.
+- **Logic thuần** không phụ thuộc giao diện nên test được dễ: chấm đáp án, sinh câu hỏi, đọc văn bản nhập, tính thống kê.
+- **Dữ liệu** dùng SwiftData với bốn model. Tiến độ ghi trên từng `Flashcard`. Hoạt động theo ngày (số câu, thời gian học) ghi vào `StudyActivityLog`, mỗi ngày một dòng cho mỗi chế độ.
+- **Đồng bộ** dùng SwiftData + CloudKit. Vì CloudKit không hỗ trợ ràng buộc `unique`, mọi thuộc tính đều có giá trị mặc định, quan hệ đều optional, và `StudySetDeduplicator` gộp các bản trùng (ví dụ bộ từ mẫu được tạo trên hai máy), giữ tiến độ cao hơn của từng thẻ. Nếu iCloud không dùng được, app tự chuyển sang lưu cục bộ.
 
-## Cấu trúc thư mục
+### Thư mục
 
 ```
 LernKarten/
-├── App/                    # Entry point, root NavigationSplitView
+├── App/                 Điểm khởi động, màn gốc NavigationSplitView
 ├── Core/
-│   ├── Models/             # SwiftData models (StudySet, Flashcard) + value types
-│   ├── Persistence/        # ModelContainer (CloudKit), sample-data seeder, duplicate merging
-│   ├── ImportExport/       # Parser, exporter, importer (strategies), file reading
-│   ├── Study/              # AnswerEvaluator, question models & factory
-│   ├── Speech/             # Language detection, speakable text, TTS service
-│   ├── DesignSystem/       # Spacing, corner radii, motion, haptic events
-│   ├── Settings/           # AppSettings (UserDefaults keys & defaults)
-│   ├── Services/           # Clipboard
-│   └── Extensions/         # Cross-platform View / Color helpers
-├── Features/               # One folder per screen: View + @Observable session/view model
-│   ├── Library/  StudySetDetail/  Flashcards/  Learn/
-│   ├── Write/    Match/           Test/        ImportExport/   Settings/
-├── Shared/Components/      # Reusable UI (option buttons, feedback, flow layout…)
-└── Resources/              # Assets, sample vocabulary
-LernKartenTests/            # Swift Testing unit tests
-Config/                     # Entitlements (iCloud, sandbox) and extra iOS Info.plist keys
+│   ├── Models/          Model SwiftData và các kiểu dữ liệu nhỏ
+│   ├── Persistence/     ModelContainer, nạp dữ liệu mẫu, gộp bản trùng, sắp xếp thư viện
+│   ├── Study/           Chấm đáp án, sinh câu hỏi, ghi tiến độ, tính thống kê
+│   ├── Speech/          Nhận diện ngôn ngữ và đọc bằng AVSpeechSynthesizer
+│   ├── ImportExport/    Đọc/ghi văn bản, các cách nhập vào học phần có sẵn
+│   ├── Services/        Clipboard, trạng thái iCloud, đo dung lượng
+│   ├── DesignSystem/    Khoảng cách, bo góc, animation, haptics
+│   ├── Settings/        Khoá và giá trị mặc định của Cài đặt
+│   └── Extensions/      Tiện ích dùng chung cho iOS và macOS
+├── Features/            Mỗi màn một thư mục: View + session của màn đó
+│   ├── Library/  StudySetDetail/  Flashcards/  Learn/  Write/
+│   └── Match/    Test/  Statistics/  ImportExport/  Settings/
+├── Shared/Components/   Thành phần giao diện dùng lại (nút đáp án, thanh tiến độ…)
+└── Resources/           Asset, String Catalog, dữ liệu từ vựng mẫu
+LernKartenTests/         Unit test (Swift Testing)
+AppStore/                Ảnh App Store, script ghép ảnh, hướng dẫn phát hành
+docs/                    Trang GitHub Pages: privacy policy, hỗ trợ
+Config/                  Entitlements (iCloud, sandbox)
 ```
 
-Kiến trúc: **MVVM** — View SwiftUI mỏng, logic nằm trong các lớp `@Observable` (`LearnSession`, `TestSession`, `MatchGame`, `FlashcardDeck`, `ImportViewModel`…) và các service thuần (`CardTextParser`, `AnswerEvaluator`, `QuestionFactory`) có unit test.
+## Chạy dự án
 
-## Chạy
+Cần Xcode 16 trở lên.
 
-Mở `LernKarten.xcodeproj` trong Xcode, chọn scheme **LernKarten**, chọn đích *My Mac* hoặc một iPhone/iPad simulator rồi Run. Muốn chạy trên thiết bị thật: đặt *Team* ở tab Signing & Capabilities.
+1. Mở `LernKarten.xcodeproj`, chọn scheme **LernKarten**.
+2. Chọn *My Mac* hoặc một simulator iPhone/iPad rồi bấm Run.
+3. Muốn chạy trên máy thật hoặc dùng iCloud: chọn *Team* của bạn trong **Signing & Capabilities**.
+
+Chạy test:
 
 ```bash
 xcodebuild -scheme LernKarten -destination 'platform=macOS' test
@@ -97,4 +145,20 @@ xcodebuild -scheme LernKarten -destination 'platform=macOS' test
 
 ## Định dạng nhập
 
-Mặc định giống Quizlet: mỗi dòng là một thẻ, thuật ngữ và định nghĩa cách nhau bằng Tab. Thêm `— VD: …` vào cuối định nghĩa để kèm câu ví dụ (câu ví dụ được ẩn khi làm câu hỏi để không lộ đáp án).
+Mỗi dòng là một thẻ, từ và nghĩa cách nhau bằng Tab (giống khi copy từ Excel):
+
+```
+die Wohnung	căn hộ
+der Bahnhof	nhà ga
+pünktlich	đúng giờ — VD: Der Zug ist pünktlich.
+```
+
+Phần sau `— VD:` là câu ví dụ. Câu ví dụ được ẩn khi làm bài để không lộ đáp án.
+
+## Thêm bản dịch
+
+Chuỗi gốc viết bằng tiếng Việt trong code (`Text("…")` hoặc `String(localized: "…", bundle: .appLanguage)`). Build một lần để chuỗi mới xuất hiện trong `Resources/Localizable.xcstrings`, sau đó điền bản tiếng Anh. Nội dung thẻ không bị dịch.
+
+## Phát hành
+
+Các bước đưa app lên App Store, kích thước ảnh và cách tạo lại ảnh chụp nằm trong [AppStore/APP_STORE_GUIDE.md](AppStore/APP_STORE_GUIDE.md).
