@@ -398,7 +398,7 @@ struct StudySetDetailView: View {
         case .newCard: CardEditorSheet(studySet: studySet, card: nil)
         case .editCard(let card): CardEditorSheet(studySet: studySet, card: card)
         case .editInfo: StudySetInfoEditor(studySet: studySet)
-        case .statistics: StatisticsView(scope: .studySet(studySet))
+        case .statistics: StatisticsView(scope: .studySet(studySet)).pageSheetSizing()
         case .cardStatistics(let card): CardStatisticsView(card: card)
         case .updateImport: ImportView(target: .existingStudySet(studySet))
         case .export: ExportView(studySet: studySet)

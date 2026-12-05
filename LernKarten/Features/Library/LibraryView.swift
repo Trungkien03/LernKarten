@@ -135,6 +135,7 @@ struct LibraryView: View {
             SettingsView()
         case .statistics:
             StatisticsView(scope: .library)
+                .pageSheetSizing()
         case .newStudySet(let folder):
             StudySetInfoEditor(studySet: nil, folder: folder) { createdSet in
                 selectedStudySet = createdSet

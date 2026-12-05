@@ -7,7 +7,13 @@ struct WriteView: View {
     @State private var hapticTrigger = HapticTrigger()
 
     init(studySet: StudySet) {
-        _session = State(initialValue: WriteSession(cards: studySet.orderedCards))
+        let session = WriteSession(cards: studySet.orderedCards)
+        #if DEBUG
+        if ScreenshotDemoData.isShowing(.write), let card = session.currentCard {
+            session.answerText = session.direction.answer(for: card)
+        }
+        #endif
+        _session = State(initialValue: session)
     }
 
     var body: some View {

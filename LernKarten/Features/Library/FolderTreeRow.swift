@@ -6,7 +6,11 @@ struct FolderTreeRow: View {
     let folder: StudyFolder
     let actions: LibraryActions
 
+    #if DEBUG
+    @State private var isExpanded = ScreenshotDemoData.isShowing(.library)
+    #else
     @State private var isExpanded = false
+    #endif
     @State private var isDropTargeted = false
 
     var body: some View {

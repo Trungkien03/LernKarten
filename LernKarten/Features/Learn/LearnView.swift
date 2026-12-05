@@ -8,7 +8,15 @@ struct LearnView: View {
     @State private var hapticTrigger = HapticTrigger()
 
     init(studySet: StudySet) {
-        _session = State(initialValue: LearnSession(cards: studySet.orderedCards))
+        let session = LearnSession(cards: studySet.orderedCards)
+        #if DEBUG
+        if ScreenshotDemoData.isShowing(.learn) {
+            var multipleChoiceOnly = session.options
+            multipleChoiceOnly.isWrittenEnabled = false
+            session.update(options: multipleChoiceOnly)
+        }
+        #endif
+        _session = State(initialValue: session)
     }
 
     var body: some View {

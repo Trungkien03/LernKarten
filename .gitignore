@@ -48,3 +48,6 @@ fastlane/test_output
 .env
 .env.*
 *.xcconfig.local
+
+# Raw simulator captures (regenerate with the App Store guide)
+AppStore/raw/
