@@ -2,12 +2,23 @@ import SwiftUI
 
 /// Test mode: configure → answer the whole sheet → submit → review results.
 struct TestView: View {
-    let studySet: StudySet
+    private let source: StudySource
 
-    @State private var configuration = TestConfiguration()
+    @State private var configuration: TestConfiguration
     @State private var session: TestSession?
+    @State private var isShowingResumeNotice: Bool
     @State private var isShowingUnansweredAlert = false
     @State private var hapticTrigger = HapticTrigger()
+
+    /// Opens an unfinished test of this source where it was left; otherwise shows the setup
+    /// with the defaults from Settings.
+    init(source: StudySource) {
+        self.source = source
+        let resumedSession = TestSession.resumed(cards: source.cards, resumeKey: source.resumeKey)
+        _configuration = State(initialValue: resumedSession?.configuration ?? StudyModeSettings.testConfiguration)
+        _session = State(initialValue: resumedSession)
+        _isShowingResumeNotice = State(initialValue: resumedSession != nil)
+    }
 
     var body: some View {
         Group {
@@ -15,8 +26,8 @@ struct TestView: View {
                 testSheet(for: session)
             } else {
                 TestSetupView(
-                    availableCardCount: studySet.cardList.count,
-                    starredCardCount: studySet.cardList.filter(\.isStarred).count,
+                    availableCardCount: source.cards.count,
+                    starredCardCount: source.offersStarredOnly ? source.cards.filter(\.isStarred).count : nil,
                     configuration: $configuration,
                     onStart: startNewTest
                 )
@@ -29,7 +40,7 @@ struct TestView: View {
         .task {
             guard ScreenshotDemoData.isShowing(.testResult), session == nil else { return }
             configuration.questionCount = 10
-            let demoSession = TestSession(cards: studySet.orderedCards, configuration: configuration)
+            let demoSession = TestSession(cards: source.cards, configuration: configuration)
             demoSession.fillDemoAnswers()
             demoSession.submit()
             session = demoSession
@@ -38,7 +49,7 @@ struct TestView: View {
         .toolbar {
             if session != nil {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Bài mới", systemImage: "arrow.counterclockwise") { withMotionAwareAnimation { session = nil } }
+                    Button("Bài mới", systemImage: "arrow.counterclockwise") { abandonTest() }
                 }
             }
         }
@@ -47,11 +58,18 @@ struct TestView: View {
     private func testSheet(for session: TestSession) -> some View {
         ScrollViewReader { scrollProxy in
             StudyModeContainer {
+                if isShowingResumeNotice, !session.isSubmitted {
+                    ResumeNoticeBanner(
+                        message: String(localized: "Đang tiếp tục bài kiểm tra dở · đã trả lời \(session.answeredQuestionCount)/\(session.totalQuestionCount) câu", bundle: .appLanguage),
+                        onStartOver: { abandonTest() },
+                        onDismiss: { withMotionAwareAnimation { isShowingResumeNotice = false } }
+                    )
+                }
                 if let result = session.result {
                     TestResultHeader(result: result) {
                         startNewTest()
                     } onChangeSettings: {
-                        withMotionAwareAnimation { self.session = nil }
+                        abandonTest()
                     }
                     .id(Self.topAnchorID)
                     .transition(.move(edge: .top).combined(with: .opacity))
@@ -155,9 +173,19 @@ struct TestView: View {
 
     private func startNewTest() {
         withMotionAwareAnimation {
-            session = TestSession(cards: studySet.orderedCards, configuration: configuration)
+            isShowingResumeNotice = false
+            session = TestSession(cards: source.cards, configuration: configuration, resumeKey: source.resumeKey)
         }
         hapticTrigger.fire(.selection)
+    }
+
+    /// Leaves the current test (finished or not) and returns to the setup.
+    private func abandonTest() {
+        TestSession.discardSavedTest(resumeKey: source.resumeKey)
+        withMotionAwareAnimation {
+            isShowingResumeNotice = false
+            session = nil
+        }
     }
 
     private func submit(_ session: TestSession, scrollProxy: ScrollViewProxy) {

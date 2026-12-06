@@ -1,18 +1,18 @@
 import SwiftUI
 
-/// Routes a `StudyMode` to its screen.
+/// Routes a `StudyMode` to its screen, for a study set or the Review list.
 struct StudyModeDestination: View {
     let mode: StudyMode
-    let studySet: StudySet
+    let source: StudySource
 
     var body: some View {
         Group {
             switch mode {
-            case .flashcards: FlashcardsView(studySet: studySet)
-            case .learn: LearnView(studySet: studySet)
-            case .write: WriteView(studySet: studySet)
-            case .match: MatchView(studySet: studySet)
-            case .test: TestView(studySet: studySet)
+            case .flashcards: FlashcardsView(source: source)
+            case .learn: LearnView(source: source)
+            case .write: WriteView(source: source)
+            case .match: MatchView(source: source)
+            case .test: TestView(source: source)
             }
         }
         .tracksStudyTime(for: mode)

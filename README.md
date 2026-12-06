@@ -6,7 +6,7 @@
 
 <p align="center">
   Học từ vựng bằng thẻ ghi nhớ trên iPhone, iPad và Mac.<br>
-  Làm cho người Việt học tiếng Đức, nhưng dùng được cho bất kỳ ngôn ngữ nào.
+  Dùng cho bất kỳ ngôn ngữ nào: bạn tự chọn nội dung muốn học.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
   <img src="AppStore/Mac/01.png" width="860" alt="LernKarten trên Mac">
 </p>
 
-App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. Lần mở đầu tiên app nạp sẵn 1.192 từ tiếng Đức có câu ví dụ để học được ngay.
+App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. Để thử ngay, app có sẵn dữ liệu mẫu tiếng Đức: bộ 1.192 từ có câu ví dụ và thư mục "Tiếng Đức theo chủ đề" gồm 35 bài (581 thẻ).
 
 [Chính sách quyền riêng tư](https://trungkien03.github.io/LernKarten/privacy.html) · [Hỗ trợ](https://trungkien03.github.io/LernKarten/support.html)
 
@@ -60,6 +60,14 @@ App không cần tài khoản, không có quảng cáo và không thu thập d�
 
 Ở Học, Viết chính tả và Ghép thẻ, mỗi lần trả lời đúng app đọc to từ đó (tắt được trong Cài đặt).
 
+**Học tiếp từ chỗ đã dừng.** Thoát giữa chừng rồi mở lại, mỗi chế độ tiếp tục đúng chỗ cũ: Thẻ ghi nhớ ở thẻ đang xem, Học ở vòng đang dở, Viết chính tả ở thẻ kế tiếp, Ghép thẻ ở phần bộ thẻ chưa ghép, Kiểm tra với các câu đã trả lời. Ô chế độ học hiện "Tiếp tục…" khi có phiên dở, và mỗi màn có nút **Bắt đầu lại**.
+
+**Tùy chọn chung cho từng chế độ.** Trong Cài đặt → *Tùy chọn Học, Viết, Ghép thẻ, Kiểm tra*: hướng trả lời, dạng câu hỏi và số thẻ mỗi vòng của Học; trộn thẻ và chấp nhận lỗi gõ nhỏ của Viết chính tả; số cặp mỗi ván và phạt 1 giây của Ghép thẻ; số câu, hướng trả lời và dạng câu của Kiểm tra. Phiên mới dùng các giá trị này, phiên đang dở giữ tùy chọn cũ.
+
+### Ôn tập
+
+Chạm ngôi sao trên một thẻ (trong danh sách thẻ hoặc khi đang học) để đưa thẻ vào **Ôn tập**. Mục Ôn tập ở đầu thư viện gom thẻ gắn sao từ mọi học phần, xếp theo học phần, và học được bằng cả năm chế độ như một học phần bình thường. Chọn nhiều thẻ để bỏ khỏi Ôn tập, chuyển hoặc chép sang học phần khác.
+
 ### Tiến độ và thống kê
 
 - Mỗi thẻ đi qua ba mức: **chưa học → đang học → đã thuộc**. Trả lời đúng hai lần liên tiếp thì thẻ được tính là đã thuộc; trả lời sai thì quay về đang học.
@@ -75,15 +83,18 @@ App không cần tài khoản, không có quảng cáo và không thu thập d�
 ### Thư viện và dữ liệu
 
 - Thư mục lồng nhau không giới hạn. Kéo thả trên Mac và iPad, vuốt để thao tác nhanh trên iPhone.
+- **Chọn nhiều mục** trong thư viện (thư mục và học phần ở bất kỳ đâu) để chuyển vào thư mục khác hoặc xoá cùng lúc.
 - Chọn nhiều thẻ để chuyển hoặc chép sang học phần khác, hoặc tách ra thành học phần mới.
 - **Nhập** bằng cách dán văn bản (từ Excel, Word, Google Docs…) hoặc chọn tệp `.txt` / `.csv`. Chọn ký tự phân cách và xem trước trước khi lưu. Với học phần đã có, chọn thêm vào cuối, cập nhật thẻ trùng hoặc thay toàn bộ.
+- **Tạo nhiều học phần một lần**: thêm dòng `# Tiêu đề` trước mỗi nhóm thẻ, hoặc chọn nhiều tệp cùng lúc (mỗi tệp thành một học phần). Có thể gom tất cả vào một thư mục mới.
+- **Thêm thẻ nhanh**: nút *Lưu & thêm tiếp* giữ cửa sổ mở để gõ liên tục nhiều thẻ.
 - **Xuất** ra clipboard, Share Sheet hoặc tệp.
 - Màn **Dung lượng & dữ liệu** cho biết cơ sở dữ liệu, bộ nhớ đệm và RAM đang dùng bao nhiêu, và cho phép xoá bộ nhớ đệm, xoá lịch sử cũ, xoá thư mục trống hoặc xoá cả thư mục cùng học phần bên trong.
 
 ### Đồng bộ, ngôn ngữ, giao diện
 
 - Đồng bộ học phần, tiến độ, thẻ gắn sao và kỷ lục giữa iPhone, iPad và Mac qua iCloud (cùng Apple ID là được).
-- Giao diện tiếng Việt và tiếng Anh, đổi ngay trong Cài đặt mà không cần mở lại app.
+- Giao diện tiếng Việt, tiếng Anh, tiếng Đức và tiếng Nhật, đổi ngay trong Cài đặt mà không cần mở lại app.
 - Hỗ trợ Dark Mode, Dynamic Type và Reduce Motion. Có phản hồi rung khi trả lời đúng/sai, tắt được trong Cài đặt.
 
 ## Kiến trúc
@@ -99,6 +110,8 @@ flowchart LR
 ```
 
 - **View** chỉ lo hiển thị. Logic của từng màn nằm trong một lớp `@Observable`: `FlashcardDeck`, `LearnSession`, `WriteSession`, `MatchGame`, `TestSession`, `ImportViewModel`.
+- **Nguồn học** (`StudySource`) là một học phần hoặc danh sách Ôn tập, nên cả năm chế độ dùng chung cho cả hai.
+- **Phiên dở** được lưu riêng trên từng máy (`StudyResumeStore`, một tệp JSON nhỏ cho mỗi chế độ và nguồn học), tham chiếu thẻ bằng định danh ổn định. Đề Kiểm tra được dựng lại y hệt từ seed ngẫu nhiên đã lưu. Danh sách Ôn tập dùng lại cờ gắn sao có sẵn nên không phải đổi schema CloudKit.
 - **Logic thuần** không phụ thuộc giao diện nên test được dễ: chấm đáp án, sinh câu hỏi, đọc văn bản nhập, tính thống kê.
 - **Dữ liệu** dùng SwiftData với bốn model. Tiến độ ghi trên từng `Flashcard`. Hoạt động theo ngày (số câu, thời gian học) ghi vào `StudyActivityLog`, mỗi ngày một dòng cho mỗi chế độ.
 - **Đồng bộ** dùng SwiftData + CloudKit. Vì CloudKit không hỗ trợ ràng buộc `unique`, mọi thuộc tính đều có giá trị mặc định, quan hệ đều optional, và `StudySetDeduplicator` gộp các bản trùng (ví dụ bộ từ mẫu được tạo trên hai máy), giữ tiến độ cao hơn của từng thẻ. Nếu iCloud không dùng được, app tự chuyển sang lưu cục bộ.
@@ -119,7 +132,7 @@ LernKarten/
 │   ├── Settings/        Khoá và giá trị mặc định của Cài đặt
 │   └── Extensions/      Tiện ích dùng chung cho iOS và macOS
 ├── Features/            Mỗi màn một thư mục: View + session của màn đó
-│   ├── Library/  StudySetDetail/  Flashcards/  Learn/  Write/
+│   ├── Library/  StudySetDetail/  Review/  Flashcards/  Learn/  Write/
 │   └── Match/    Test/  Statistics/  ImportExport/  Settings/
 ├── Shared/Components/   Thành phần giao diện dùng lại (nút đáp án, thanh tiến độ…)
 └── Resources/           Asset, String Catalog, dữ liệu từ vựng mẫu
@@ -155,9 +168,19 @@ pünktlich	đúng giờ — VD: Der Zug ist pünktlich.
 
 Phần sau `— VD:` là câu ví dụ. Câu ví dụ được ẩn khi làm bài để không lộ đáp án.
 
+Muốn tạo nhiều học phần cùng lúc, đặt một dòng bắt đầu bằng `#` trước mỗi nhóm:
+
+```
+# Lektion 1
+die Wohnung	căn hộ
+der Bahnhof	nhà ga
+# Lektion 2
+pünktlich	đúng giờ
+```
+
 ## Thêm bản dịch
 
-Chuỗi gốc viết bằng tiếng Việt trong code (`Text("…")` hoặc `String(localized: "…", bundle: .appLanguage)`). Build một lần để chuỗi mới xuất hiện trong `Resources/Localizable.xcstrings`, sau đó điền bản tiếng Anh. Nội dung thẻ không bị dịch.
+Chuỗi gốc viết bằng tiếng Việt trong code (`Text("…")` hoặc `String(localized: "…", bundle: .appLanguage)`). Build một lần để chuỗi mới xuất hiện trong `Resources/Localizable.xcstrings`, sau đó điền bản tiếng Anh, tiếng Đức và tiếng Nhật. Nội dung thẻ không bị dịch.
 
 ## Phát hành
 

@@ -10,7 +10,8 @@ struct CardDestinationSheet: View {
 
     let operation: Operation
     let cardCount: Int
-    let sourceStudySet: StudySet
+    /// `nil` when the cards come from several sets (the Review list).
+    let sourceStudySet: StudySet?
     let onSelect: (StudySet) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -37,7 +38,7 @@ struct CardDestinationSheet: View {
                 } header: {
                     Text("Học phần mới")
                 } footer: {
-                    if let folder = sourceStudySet.folder {
+                    if let folder = sourceStudySet?.folder {
                         Text("Học phần mới được tạo trong \(folder.path).")
                     }
                 }
@@ -108,7 +109,7 @@ struct CardDestinationSheet: View {
 
     private func createAndSelect() {
         guard !newStudySetTitle.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-        let newStudySet = LibraryOrganizer.createStudySet(named: newStudySetTitle, in: sourceStudySet.folder, context: modelContext)
+        let newStudySet = LibraryOrganizer.createStudySet(named: newStudySetTitle, in: sourceStudySet?.folder, context: modelContext)
         choose(newStudySet)
     }
 

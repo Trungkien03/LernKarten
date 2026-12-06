@@ -94,22 +94,57 @@ struct FlashcardMemoryTests {
 
 @MainActor
 struct BundledContentTests {
-    @Test func deutschtrainerPackInstallsIntoItsFolderOnce() throws {
+    @Test func germanPackInstallsIntoItsFolderOnce() throws {
         let container = ModelContainerFactory.makeContainer(inMemory: true)
         let context = container.mainContext
-        let pack = try #require(BundledContent.packs.first { $0.folderName == "Deutschtrainer" })
-        #expect(pack.studySets.count == 15)
+        let pack = try #require(BundledContent.packs.first { $0.folderName == "Tiếng Đức theo chủ đề" })
+        #expect(pack.studySets.count == 35)
 
         let folder = BundledContent.install(pack, into: context)
         BundledContent.install(pack, into: context)
 
         #expect(try context.fetch(FetchDescriptor<StudyFolder>()).count == 1)
-        #expect(folder.studySetList.count == 15)
+        #expect(folder.studySetList.count == 35)
         #expect(folder.sortedStudySets.first?.title == "1 - Introducing yourself")
-        #expect(folder.sortedStudySets.last?.title == "15 - Months of the year")
+        #expect(folder.sortedStudySets.last?.title == "35 - At the doctor's")
         let firstSet = try #require(folder.sortedStudySets.first)
         #expect(firstSet.cardList.count == 15)
         #expect(firstSet.orderedCards.first?.exampleSentence == "Wie schreibt man Ihren Namen?")
+    }
+
+    /// A device that installed the first version (15 sets, old folder name) gets the new sets and name once.
+    @Test func olderPackInstallIsUpgraded() throws {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let pack = try #require(BundledContent.packs.first)
+        let defaults = try #require(UserDefaults(suiteName: "BundledContentTests.upgrade"))
+        defaults.removePersistentDomain(forName: "BundledContentTests.upgrade")
+        defaults.set(true, forKey: "didInstallPack." + pack.folderIdentifier)
+
+        let oldFolder = LibraryOrganizer.createFolder(named: "Deutschtrainer", in: nil, context: context)
+        oldFolder.sourceIdentifier = pack.folderIdentifier
+        let oldSet = StudySetImporter.createStudySet(title: pack.studySets[0].title, parsedCards: pack.studySets[0].cards, in: context)
+        oldSet.sourceIdentifier = pack.studySets[0].identifier
+        oldSet.folder = oldFolder
+
+        BundledContent.installPacksIfNeeded(into: context, defaults: defaults)
+        BundledContent.installPacksIfNeeded(into: context, defaults: defaults)
+
+        #expect(oldFolder.name == "Tiếng Đức theo chủ đề")
+        #expect(oldFolder.studySetList.count == 35)
+        #expect(try context.fetch(FetchDescriptor<StudyFolder>()).count == 1)
+    }
+
+    @Test func renamedPackFolderKeepsTheUsersName() throws {
+        let container = ModelContainerFactory.makeContainer(inMemory: true)
+        let context = container.mainContext
+        let pack = try #require(BundledContent.packs.first)
+        let folder = LibraryOrganizer.createFolder(named: "Tiếng Đức của tôi", in: nil, context: context)
+        folder.sourceIdentifier = pack.folderIdentifier
+
+        BundledContent.install(pack, into: context)
+
+        #expect(folder.name == "Tiếng Đức của tôi")
     }
 
     @Test func foldersCreatedOnTwoDevicesAreMerged() throws {

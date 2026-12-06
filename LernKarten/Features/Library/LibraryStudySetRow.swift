@@ -6,7 +6,7 @@ struct LibraryStudySetRow: View {
     let actions: LibraryActions
 
     var body: some View {
-        NavigationLink(value: studySet) {
+        NavigationLink(value: SidebarItem.studySet(studySet)) {
             StudySetRow(studySet: studySet)
         }
         .draggable(LibraryItemTransfer(studySet)) {

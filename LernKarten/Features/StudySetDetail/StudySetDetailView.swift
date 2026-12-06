@@ -25,7 +25,10 @@ struct StudySetDetailView: View {
             }
 
             Section {
-                StudyModeGrid(subtitleOverrides: studyModeSubtitles) { mode in selectedStudyMode = mode }
+                StudyModeGrid(subtitleOverrides: studyModeSubtitles) { mode in
+                    StudySource.savePendingChanges(modelContext)
+                    selectedStudyMode = mode
+                }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             } header: {
@@ -44,7 +47,7 @@ struct StudySetDetailView: View {
         .inlineNavigationTitleDisplay()
         .searchable(text: $searchText, prompt: String(localized: "Tìm thuật ngữ hoặc định nghĩa", bundle: .appLanguage))
         .navigationDestination(item: $selectedStudyMode) { mode in
-            StudyModeDestination(mode: mode, studySet: studySet)
+            StudyModeDestination(mode: mode, source: .studySet(studySet))
         }
         .toolbar { toolbarContent }
         .sheet(item: $activeSheet) { sheet in
@@ -207,7 +210,7 @@ struct StudySetDetailView: View {
     private func cardContextActions(for card: Flashcard) -> some View {
         Button("Thống kê thẻ", systemImage: "chart.bar.xaxis") { activeSheet = .cardStatistics(card) }
         Button("Sửa", systemImage: "pencil") { activeSheet = .editCard(card) }
-        Button(card.isStarred ? String(localized: "Bỏ gắn sao", bundle: .appLanguage) : String(localized: "Gắn sao", bundle: .appLanguage),
+        Button(card.isStarred ? String(localized: "Bỏ khỏi Ôn tập", bundle: .appLanguage) : String(localized: "Thêm vào Ôn tập", bundle: .appLanguage),
                systemImage: card.isStarred ? "star.slash" : "star") {
             card.isStarred.toggle()
         }
@@ -247,7 +250,7 @@ struct StudySetDetailView: View {
                 selectionActionButton("Sao chép", systemImage: "doc.on.doc") {
                     activeSheet = .cardDestination(.copy, selectedCards)
                 }
-                selectionActionButton(areAllSelectedStarred ? "Bỏ sao" : "Gắn sao", systemImage: areAllSelectedStarred ? "star.slash" : "star") {
+                selectionActionButton(areAllSelectedStarred ? "Bỏ Ôn tập" : "Ôn tập", systemImage: areAllSelectedStarred ? "star.slash" : "star") {
                     toggleStarOnSelection()
                 }
                 selectionActionButton("Xóa", systemImage: "trash", role: .destructive) {
@@ -414,8 +417,11 @@ struct StudySetDetailView: View {
     }
 
     private var studyModeSubtitles: [StudyMode: String] {
-        guard let resumePoint = FlashcardResumePoint(studySet: studySet) else { return [:] }
-        return [.flashcards: String(localized: "Tiếp tục ở thẻ \(resumePoint.cardNumber.formatted(.number.locale(.appLanguage)))/\(resumePoint.totalCardCount.formatted(.number.locale(.appLanguage))) · đã xem \(studySet.flashcardViewedCount.formatted(.number.locale(.appLanguage)))", bundle: .appLanguage)]
+        var subtitles = StudyModeResumeSummary.subtitles(for: .studySet(studySet))
+        if let resumePoint = FlashcardResumePoint(studySet: studySet) {
+            subtitles[.flashcards] = String(localized: "Tiếp tục ở thẻ \(resumePoint.cardNumber.formatted(.number.locale(.appLanguage)))/\(resumePoint.totalCardCount.formatted(.number.locale(.appLanguage))) · đã xem \(studySet.flashcardViewedCount.formatted(.number.locale(.appLanguage)))", bundle: .appLanguage)
+        }
+        return subtitles
     }
 
     // MARK: - Filtering

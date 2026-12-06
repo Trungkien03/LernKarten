@@ -120,7 +120,7 @@ struct FlippableCardView: View {
                 .symbolEffect(.bounce, value: starToggleCount)
                 .frame(minWidth: HitTarget.minimum / 1.5, minHeight: HitTarget.minimum / 1.5)
                 .contentShape(Rectangle())
-                .accessibilityLabel(card.isStarred ? String(localized: "Bỏ gắn sao", bundle: .appLanguage) : String(localized: "Gắn sao", bundle: .appLanguage))
+                .accessibilityLabel(card.isStarred ? String(localized: "Bỏ khỏi Ôn tập", bundle: .appLanguage) : String(localized: "Thêm vào Ôn tập", bundle: .appLanguage))
         }
         .buttonStyle(.borderless)
         .hapticFeedback(.selection, trigger: starToggleCount)

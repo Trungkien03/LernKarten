@@ -34,22 +34,56 @@ struct TestResult: Equatable {
 }
 
 /// A generated test: questions, the user's answers and grading.
+///
+/// Questions come from a seeded generator, so an unfinished test can be rebuilt exactly
+/// and its answers restored when the user comes back.
 @MainActor
 @Observable
 final class TestSession {
     let configuration: TestConfiguration
+    private let seed: UInt64
+    private let resumeKey: String?
     private(set) var items: [TestItem] = []
     private(set) var result: TestResult?
+    /// Card IDs in the order the test was built from, saved so it can be rebuilt.
+    fileprivate var cardIDsForResume: [String]?
+    fileprivate var resumeKeyForRestored: String?
+    fileprivate var isRestoringAnswers = false
 
-    var trueFalseAnswers: [UUID: Bool] = [:]
-    var multipleChoiceAnswers: [UUID: Int] = [:]
+    var trueFalseAnswers: [UUID: Bool] = [:] { didSet { saveProgress() } }
+    var multipleChoiceAnswers: [UUID: Int] = [:] { didSet { saveProgress() } }
     /// Keyed by `MatchingQuestion.Pair.id`.
-    var matchingAnswers: [UUID: String] = [:]
-    var writtenAnswers: [UUID: String] = [:]
+    var matchingAnswers: [UUID: String] = [:] { didSet { saveProgress() } }
+    var writtenAnswers: [UUID: String] = [:] { didSet { saveProgress() } }
 
-    init(cards: [Flashcard], configuration: TestConfiguration) {
+    init(cards: [Flashcard], configuration: TestConfiguration, seed: UInt64 = .random(in: 1...UInt64.max), resumeKey: String? = nil) {
         self.configuration = configuration
-        items = Self.makeItems(from: cards, configuration: configuration)
+        self.seed = seed
+        self.resumeKey = resumeKey
+        var generator = SeededRandomNumberGenerator(seed: seed)
+        items = Self.makeItems(from: cards, configuration: configuration, using: &generator)
+        if resumeKey != nil { cardIDsForResume = CardLookup.identifiers(of: cards) }
+        saveProgress()
+    }
+
+    /// Rebuilds the unfinished test of this source with its answers, or `nil` if there is none.
+    static func resumed(cards: [Flashcard], resumeKey: String) -> TestSession? {
+        guard let snapshot = StudyResumeStore.load(Snapshot.self, mode: .test, sourceKey: resumeKey) else { return nil }
+        // The test is rebuilt from the same cards in the same order, so it only works if none were deleted.
+        let lookup = CardLookup(cards)
+        let savedCards = lookup.cards(for: snapshot.cardIDs)
+        guard savedCards.count == snapshot.cardIDs.count, !savedCards.isEmpty else { return nil }
+        let session = TestSession(cards: savedCards, configuration: snapshot.configuration.value, seed: snapshot.seed, resumeKey: nil)
+        guard session.items.count == snapshot.itemCount else { return nil }
+        session.restoreAnswers(from: snapshot)
+        session.cardIDsForResume = snapshot.cardIDs
+        session.resumeKeyForRestored = resumeKey
+        return session
+    }
+
+    /// Drops the saved unfinished test of a source.
+    static func discardSavedTest(resumeKey: String) {
+        StudyResumeStore.clear(mode: .test, sourceKey: resumeKey)
     }
 
     var isSubmitted: Bool { result != nil }
@@ -93,6 +127,7 @@ final class TestSession {
         .reduce(0, +)
         result = TestResult(correctCount: correctCount, totalCount: totalQuestionCount)
         recordAnswersOnCards()
+        if let activeResumeKey { StudyResumeStore.clear(mode: .test, sourceKey: activeResumeKey) }
     }
 
     /// Saves every graded answer on its card. Unanswered questions count as mistakes.
@@ -126,9 +161,13 @@ final class TestSession {
 
     // MARK: - Generation
 
-    private static func makeItems(from cards: [Flashcard], configuration: TestConfiguration) -> [TestItem] {
+    private static func makeItems(
+        from cards: [Flashcard],
+        configuration: TestConfiguration,
+        using generator: inout SeededRandomNumberGenerator
+    ) -> [TestItem] {
         let scopedCards = configuration.isStarredOnly ? cards.filter(\.isStarred) : cards
-        let selectedCards = Array(scopedCards.shuffled().prefix(configuration.questionCount))
+        let selectedCards = Array(scopedCards.shuffled(using: &generator).prefix(configuration.questionCount))
         let questionTypes = TestQuestionType.allCases.filter(configuration.enabledQuestionTypes.contains)
         guard !selectedCards.isEmpty, !questionTypes.isEmpty else { return [] }
 
@@ -139,14 +178,14 @@ final class TestSession {
             switch questionType {
             case .trueFalse:
                 items += typeCards.map { card in
-                    .trueFalse(QuestionFactory.makeTrueFalse(for: card, direction: configuration.direction, distractorPool: cards))
+                    .trueFalse(QuestionFactory.makeTrueFalse(for: card, direction: configuration.direction, distractorPool: cards, using: &generator))
                 }
             case .multipleChoice:
                 items += typeCards.map { card in
-                    .multipleChoice(QuestionFactory.makeMultipleChoice(for: card, direction: configuration.direction, distractorPool: cards))
+                    .multipleChoice(QuestionFactory.makeMultipleChoice(for: card, direction: configuration.direction, distractorPool: cards, using: &generator))
                 }
             case .matching:
-                items += makeMatchingItems(from: typeCards, allCards: cards, direction: configuration.direction)
+                items += makeMatchingItems(from: typeCards, allCards: cards, direction: configuration.direction, using: &generator)
             case .written:
                 items += typeCards.map { card in
                     .written(QuestionFactory.makeWritten(for: card, direction: configuration.direction))
@@ -156,16 +195,24 @@ final class TestSession {
         return items
     }
 
-    private static func makeMatchingItems(from cards: [Flashcard], allCards: [Flashcard], direction: StudyDirection) -> [TestItem] {
-        stride(from: 0, to: cards.count, by: TestConfiguration.maximumMatchingGroupSize).map { startIndex in
+    private static func makeMatchingItems(
+        from cards: [Flashcard],
+        allCards: [Flashcard],
+        direction: StudyDirection,
+        using generator: inout SeededRandomNumberGenerator
+    ) -> [TestItem] {
+        var items: [TestItem] = []
+        for startIndex in stride(from: 0, to: cards.count, by: TestConfiguration.maximumMatchingGroupSize) {
             let endIndex = min(startIndex + TestConfiguration.maximumMatchingGroupSize, cards.count)
             let groupCards = Array(cards[startIndex..<endIndex])
             // A matching group of one card would be trivial, so ask it as multiple choice instead.
             if groupCards.count == 1, let onlyCard = groupCards.first {
-                return .multipleChoice(QuestionFactory.makeMultipleChoice(for: onlyCard, direction: direction, distractorPool: allCards))
+                items.append(.multipleChoice(QuestionFactory.makeMultipleChoice(for: onlyCard, direction: direction, distractorPool: allCards, using: &generator)))
+            } else {
+                items.append(.matching(QuestionFactory.makeMatching(for: groupCards, direction: direction, using: &generator)))
             }
-            return .matching(QuestionFactory.makeMatching(for: groupCards, direction: direction))
         }
+        return items
     }
 
     /// Splits `[1,2,3,4,5]` into 2 parts as `[[1,2,3],[4,5]]`.
@@ -180,6 +227,99 @@ final class TestSession {
             startIndex += partSize
         }
         return parts
+    }
+}
+
+// MARK: - Resume
+
+extension TestSession {
+    struct CodableConfiguration: Codable {
+        var questionCount: Int
+        var direction: String
+        var questionTypes: [String]
+        var isStarredOnly: Bool
+
+        init(_ configuration: TestConfiguration) {
+            questionCount = configuration.questionCount
+            direction = configuration.direction.rawValue
+            questionTypes = configuration.enabledQuestionTypes.map(\.rawValue).sorted()
+            isStarredOnly = configuration.isStarredOnly
+        }
+
+        @MainActor
+        var value: TestConfiguration {
+            var configuration = TestConfiguration()
+            configuration.questionCount = questionCount
+            configuration.direction = StudyDirection(rawValue: direction) ?? configuration.direction
+            configuration.enabledQuestionTypes = Set(questionTypes.compactMap(TestQuestionType.init(rawValue:)))
+            configuration.isStarredOnly = isStarredOnly
+            return configuration
+        }
+    }
+
+    /// Answers are stored by question position, because question IDs are new on every rebuild.
+    struct Snapshot: Codable {
+        var seed: UInt64
+        var configuration: CodableConfiguration
+        var cardIDs: [String]
+        var itemCount: Int
+        var trueFalseAnswers: [Int: Bool]
+        var multipleChoiceAnswers: [Int: Int]
+        /// "item-pair" → chosen answer.
+        var matchingAnswers: [String: String]
+        var writtenAnswers: [Int: String]
+    }
+
+    /// Number of answered questions in the saved unfinished test of a source, if any.
+    static func savedProgress(resumeKey: String) -> (answered: Int, total: Int)? {
+        guard let snapshot = StudyResumeStore.load(Snapshot.self, mode: .test, sourceKey: resumeKey) else { return nil }
+        let answered = snapshot.trueFalseAnswers.count + snapshot.multipleChoiceAnswers.count
+            + snapshot.matchingAnswers.count + snapshot.writtenAnswers.values.filter { !$0.isEmpty }.count
+        return (answered, min(snapshot.configuration.questionCount, snapshot.cardIDs.count))
+    }
+
+    fileprivate var activeResumeKey: String? { resumeKey ?? resumeKeyForRestored }
+
+    func saveProgress() {
+        guard let activeResumeKey, result == nil, !items.isEmpty, !isRestoringAnswers else { return }
+        var snapshot = Snapshot(
+            seed: seed,
+            configuration: CodableConfiguration(configuration),
+            cardIDs: cardIDsForResume ?? [],
+            itemCount: items.count,
+            trueFalseAnswers: [:],
+            multipleChoiceAnswers: [:],
+            matchingAnswers: [:],
+            writtenAnswers: [:]
+        )
+        for (index, item) in items.enumerated() {
+            switch item {
+            case .trueFalse(let question): snapshot.trueFalseAnswers[index] = trueFalseAnswers[question.id]
+            case .multipleChoice(let question): snapshot.multipleChoiceAnswers[index] = multipleChoiceAnswers[question.id]
+            case .matching(let question):
+                for (pairIndex, pair) in question.pairs.enumerated() {
+                    if let answer = matchingAnswers[pair.id] { snapshot.matchingAnswers["\(index)-\(pairIndex)"] = answer }
+                }
+            case .written(let question): snapshot.writtenAnswers[index] = writtenAnswers[question.id]
+            }
+        }
+        StudyResumeStore.save(snapshot, mode: .test, sourceKey: activeResumeKey)
+    }
+
+    fileprivate func restoreAnswers(from snapshot: Snapshot) {
+        isRestoringAnswers = true
+        defer { isRestoringAnswers = false }
+        for (index, item) in items.enumerated() {
+            switch item {
+            case .trueFalse(let question): trueFalseAnswers[question.id] = snapshot.trueFalseAnswers[index]
+            case .multipleChoice(let question): multipleChoiceAnswers[question.id] = snapshot.multipleChoiceAnswers[index]
+            case .matching(let question):
+                for (pairIndex, pair) in question.pairs.enumerated() {
+                    matchingAnswers[pair.id] = snapshot.matchingAnswers["\(index)-\(pairIndex)"]
+                }
+            case .written(let question): writtenAnswers[question.id] = snapshot.writtenAnswers[index]
+            }
+        }
     }
 }
 

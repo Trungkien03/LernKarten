@@ -34,6 +34,10 @@ enum LearnPhase: Equatable {
 @Observable
 final class LearnSession {
     private let allCards: [Flashcard]
+    /// Where an unfinished round is remembered; `nil` keeps nothing (tests, previews).
+    private let resumeKey: String?
+    /// Round number the session resumed at, for a "continuing…" notice.
+    private(set) var resumedRoundNumber: Int?
 
     private(set) var options: LearnOptions
     private(set) var studyCards: [Flashcard] = []
@@ -47,10 +51,18 @@ final class LearnSession {
 
     private var remainingRoundQueue: [Flashcard] = []
 
-    init(cards: [Flashcard], options: LearnOptions = LearnOptions()) {
+    init(cards: [Flashcard], options: LearnOptions = LearnOptions(), resumeKey: String? = nil) {
         allCards = cards
         self.options = options
-        restart()
+        self.resumeKey = resumeKey
+        if !resumeSavedRound() {
+            restart()
+        }
+    }
+
+    /// Starts from the defaults in Settings and continues an unfinished round of this source.
+    convenience init(source: StudySource) {
+        self.init(cards: source.cards, options: StudyModeSettings.learnOptions, resumeKey: source.resumeKey)
     }
 
     // MARK: - Progress
@@ -79,6 +91,7 @@ final class LearnSession {
     }
 
     func startNextRound() {
+        resumedRoundNumber = nil
         let unmasteredCards = studyCards.filter { $0.learnStage != .mastered }
         guard !unmasteredCards.isEmpty else {
             currentQuestion = nil
@@ -96,6 +109,10 @@ final class LearnSession {
         remainingRoundQueue = roundCards.shuffled()
         roundNumber += 1
         askNextQuestion()
+    }
+
+    func dismissResumeNotice() {
+        resumedRoundNumber = nil
     }
 
     // MARK: - Answering
@@ -155,12 +172,78 @@ final class LearnSession {
         guard !remainingRoundQueue.isEmpty else {
             currentQuestion = nil
             phase = studyCards.allSatisfy { $0.learnStage == .mastered } ? .completed : .roundSummary
+            saveProgress()
             return
         }
 
         let card = remainingRoundQueue.removeFirst()
         currentQuestion = makeQuestion(for: card)
         phase = .answering
+        saveProgress()
+    }
+
+    // MARK: - Resume
+
+    private struct Snapshot: Codable {
+        var direction: String
+        var isMultipleChoiceEnabled: Bool
+        var isWrittenEnabled: Bool
+        var roundSize: Int
+        var isStarredOnly: Bool
+        var roundNumber: Int
+        var roundCardIDs: [String]
+        /// Cards still to ask in this round, the one on screen first.
+        var queueCardIDs: [String]
+    }
+
+    private func saveProgress() {
+        guard let resumeKey else { return }
+        guard phase != .completed else {
+            StudyResumeStore.clear(mode: .learn, sourceKey: resumeKey)
+            return
+        }
+        var queue = remainingRoundQueue
+        if phase == .answering, let currentQuestion { queue.insert(currentQuestion.card, at: 0) }
+        let snapshot = Snapshot(
+            direction: options.direction.rawValue,
+            isMultipleChoiceEnabled: options.isMultipleChoiceEnabled,
+            isWrittenEnabled: options.isWrittenEnabled,
+            roundSize: options.roundSize,
+            isStarredOnly: options.isStarredOnly,
+            roundNumber: roundNumber,
+            roundCardIDs: CardLookup.identifiers(of: roundCards),
+            queueCardIDs: CardLookup.identifiers(of: queue)
+        )
+        StudyResumeStore.save(snapshot, mode: .learn, sourceKey: resumeKey)
+    }
+
+    /// Round number of the unfinished session saved for a source, if any.
+    static func savedRoundNumber(resumeKey: String) -> Int? {
+        StudyResumeStore.load(Snapshot.self, mode: .learn, sourceKey: resumeKey)?.roundNumber
+    }
+
+    /// Restores the round saved last time. Returns `false` when there is nothing usable to resume.
+    private func resumeSavedRound() -> Bool {
+        guard let resumeKey, let snapshot = StudyResumeStore.load(Snapshot.self, mode: .learn, sourceKey: resumeKey) else { return false }
+        let lookup = CardLookup(allCards)
+        let savedRoundCards = lookup.cards(for: snapshot.roundCardIDs)
+        let savedQueue = lookup.cards(for: snapshot.queueCardIDs).filter { $0.learnStage != .mastered }
+        guard !savedRoundCards.isEmpty, !savedQueue.isEmpty else { return false }
+
+        options.direction = StudyDirection(rawValue: snapshot.direction) ?? options.direction
+        options.isMultipleChoiceEnabled = snapshot.isMultipleChoiceEnabled
+        options.isWrittenEnabled = snapshot.isWrittenEnabled
+        options.roundSize = snapshot.roundSize
+        options.isStarredOnly = snapshot.isStarredOnly
+        guard options.hasAnyQuestionType else { return false }
+
+        studyCards = options.isStarredOnly ? allCards.filter(\.isStarred) : allCards
+        roundNumber = snapshot.roundNumber
+        roundCards = savedRoundCards
+        remainingRoundQueue = savedQueue
+        resumedRoundNumber = roundNumber
+        askNextQuestion()
+        return true
     }
 
     private func makeQuestion(for card: Flashcard) -> LearnQuestion {

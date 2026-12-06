@@ -10,7 +10,7 @@ final class StudyFolder {
     var updatedAt: Date = Date.now
     /// `nil` for folders at the top of the library.
     var parent: StudyFolder?
-    /// Identifies a bundled folder (e.g. Deutschtrainer) so copies made on different devices can be merged.
+    /// Identifies a bundled folder (e.g. the German vocabulary pack) so copies made on different devices can be merged.
     var sourceIdentifier: String?
 
     @Relationship(deleteRule: .nullify, inverse: \StudyFolder.parent)

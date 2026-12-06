@@ -17,12 +17,13 @@ enum FlashcardFrontSide: String, CaseIterable, Identifiable {
 
 /// State of a Flashcards session: order, current card, flip state and know / still-learning tracking.
 ///
-/// The position in the full deck is remembered on the `StudySet` (and synced through iCloud),
-/// so leaving and coming back — even on another device — continues at the same card.
+/// The position in the full deck is remembered (on the `StudySet` and synced through iCloud,
+/// or on this device for the Review list), so leaving and coming back continues at the same card.
 @MainActor
 @Observable
 final class FlashcardDeck {
-    private let studySet: StudySet
+    private let source: StudySource
+    private let memory: FlashcardMemory
 
     private(set) var cards: [Flashcard] = []
     private(set) var currentIndex = 0
@@ -40,7 +41,7 @@ final class FlashcardDeck {
     var isShuffled: Bool {
         didSet {
             guard isShuffled != oldValue else { return }
-            studySet.flashcardShuffleSeed = isShuffled ? FlashcardOrder.makeShuffleSeed() : nil
+            memory.shuffleSeed = isShuffled ? FlashcardOrder.makeShuffleSeed() : nil
             restart()
         }
     }
@@ -50,23 +51,32 @@ final class FlashcardDeck {
     /// Reads the term aloud whenever it comes into view.
     var isAutoSpeaking = AppSettings.isFlashcardAutoSpeakEnabled
 
-    init(studySet: StudySet) {
-        self.studySet = studySet
-        previousSessionDate = studySet.flashcardLastStudiedAt
+    convenience init(studySet: StudySet) {
+        self.init(source: .studySet(studySet))
+    }
 
-        let isFirstSession = studySet.flashcardLastStudiedAt == nil
-        if isFirstSession, AppSettings.isShuffleByDefaultEnabled, studySet.flashcardShuffleSeed == nil {
-            studySet.flashcardShuffleSeed = FlashcardOrder.makeShuffleSeed()
+    init(source: StudySource) {
+        self.source = source
+        let memory = FlashcardMemory(source: source)
+        self.memory = memory
+        previousSessionDate = memory.lastStudiedAt
+
+        let isFirstSession = memory.lastStudiedAt == nil
+        if isFirstSession, AppSettings.isShuffleByDefaultEnabled, memory.shuffleSeed == nil {
+            memory.shuffleSeed = FlashcardOrder.makeShuffleSeed()
         }
-        isShuffled = studySet.flashcardShuffleSeed != nil
+        isShuffled = memory.shuffleSeed != nil
 
-        cards = FlashcardOrder.cards(for: studySet)
-        if let resumePoint = FlashcardResumePoint(studySet: studySet) {
+        cards = memory.orderedCards
+        if let resumePoint = FlashcardResumePoint(source: source) {
             currentIndex = resumePoint.cardIndex
             resumedCardNumber = resumePoint.cardNumber
         }
         rememberCurrentPosition()
     }
+
+    /// "Starred only" is pointless in the Review list, where every card is starred.
+    var offersStarredOnly: Bool { source.offersStarredOnly }
 
     // MARK: - Derived state
 
@@ -83,8 +93,8 @@ final class FlashcardDeck {
     }
 
     var remainingCardCount: Int { max(cards.count - currentIndex - 1, 0) }
-    var viewedCardCount: Int { studySet.flashcardViewedCount }
-    var totalCardCount: Int { studySet.cardList.count }
+    var viewedCardCount: Int { source.cards.filter { $0.flashcardViewedAt != nil }.count }
+    var totalCardCount: Int { source.cards.count }
 
     // MARK: - Navigation
 
@@ -122,13 +132,13 @@ final class FlashcardDeck {
 
     /// Back to the first card of the full (or starred) deck.
     func restart() {
-        let deckCards = FlashcardOrder.cards(for: studySet)
+        let deckCards = memory.orderedCards
         startPass(with: isStarredOnly ? deckCards.filter(\.isStarred) : deckCards, isRemembered: !isStarredOnly)
     }
 
     /// Forgets which cards were seen and where the user stopped.
     func clearHistory() {
-        studySet.resetFlashcardMemory()
+        memory.reset()
         isShuffled = false
         restart()
     }
@@ -163,12 +173,11 @@ final class FlashcardDeck {
     private func rememberCurrentPosition() {
         guard let currentCard else {
             // Finished the deck: next time starts from the beginning.
-            if isRememberedPass, isFinished { studySet.flashcardLastPosition = nil }
+            if isRememberedPass, isFinished { memory.forgetPosition() }
             return
         }
         currentCard.recordFlashcardView()
         guard isRememberedPass else { return }
-        studySet.flashcardLastPosition = currentCard.position
-        studySet.flashcardLastStudiedAt = .now
+        memory.remember(currentCard)
     }
 }

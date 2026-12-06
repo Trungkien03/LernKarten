@@ -22,8 +22,8 @@ struct FlashcardsView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
 
-    init(studySet: StudySet) {
-        _deck = State(initialValue: FlashcardDeck(studySet: studySet))
+    init(source: StudySource) {
+        _deck = State(initialValue: FlashcardDeck(source: source))
     }
 
     /// Short screens (iPhone landscape, small cover displays) put the controls beside the card.
@@ -291,7 +291,9 @@ struct FlashcardsView: View {
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 Toggle("Trộn thẻ", systemImage: "shuffle", isOn: $deck.isShuffled)
-                Toggle("Chỉ học thẻ gắn sao", systemImage: "star", isOn: $deck.isStarredOnly)
+                if deck.offersStarredOnly {
+                    Toggle("Chỉ học thẻ gắn sao", systemImage: "star", isOn: $deck.isStarredOnly)
+                }
                 Toggle("Theo dõi tiến độ", systemImage: "checklist", isOn: $deck.isTrackingProgress)
                 Toggle("Tự động phát âm", systemImage: "speaker.wave.2", isOn: $deck.isAutoSpeaking)
                 Picker("Mặt trước", selection: $deck.frontSide) {

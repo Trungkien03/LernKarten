@@ -48,10 +48,10 @@ enum LibraryOrganizer {
     @MainActor
     static func deleteFolder(_ folder: StudyFolder, context: ModelContext) {
         let parentFolder = folder.parent
-        for studySet in folder.studySetList {
+        for studySet in folder.studySetList where !studySet.isDeleted {
             studySet.folder = parentFolder
         }
-        for subfolder in folder.subfolderList {
+        for subfolder in folder.subfolderList where !subfolder.isDeleted {
             subfolder.parent = parentFolder
         }
         parentFolder?.markAsUpdated()
@@ -67,6 +67,50 @@ enum LibraryOrganizer {
         }
         folder.studySetList.forEach(context.delete)
         context.delete(folder)
+    }
+
+    // MARK: - Several items at once
+
+    /// Moves several folders and study sets. Items inside another selected folder move along with it
+    /// and are left where they are. Folders that cannot go into the destination (itself or a subfolder)
+    /// are skipped and returned.
+    @MainActor
+    @discardableResult
+    static func move(folders: [StudyFolder], studySets: [StudySet], to destination: StudyFolder?) -> (movedCount: Int, skippedFolders: [StudyFolder]) {
+        let topFolders = folders.filter { folder in !folders.contains { $0 !== folder && folder.isWithin($0) } }
+        let looseStudySets = studySets.filter { studySet in
+            guard let folder = studySet.folder else { return true }
+            return !topFolders.contains { folder.isWithin($0) }
+        }
+        var movedCount = 0
+        var skippedFolders: [StudyFolder] = []
+        for folder in topFolders {
+            do {
+                try move(folder, to: destination)
+                movedCount += 1
+            } catch {
+                skippedFolders.append(folder)
+            }
+        }
+        for studySet in looseStudySets {
+            move(studySet, to: destination)
+            movedCount += 1
+        }
+        return (movedCount, skippedFolders)
+    }
+
+    /// Deletes the selected study sets, then the selected folders (deepest first).
+    /// Like `deleteFolder`, a deleted folder's other contents move up to its parent.
+    @MainActor
+    static func delete(folders: [StudyFolder], studySets: [StudySet], context: ModelContext) {
+        for studySet in studySets {
+            studySet.folder?.markAsUpdated()
+            context.delete(studySet)
+        }
+        let deepestFirst = folders.sorted { $0.ancestors.count > $1.ancestors.count }
+        for folder in deepestFirst {
+            deleteFolder(folder, context: context)
+        }
     }
 
     // MARK: - Cards

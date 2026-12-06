@@ -7,6 +7,8 @@ struct MoveDestinationSheet: View {
     let currentFolder: StudyFolder?
     /// The folder being moved — hidden together with its subfolders.
     let movingFolder: StudyFolder?
+    /// Off when moving several items from different places: every destination can be picked.
+    var marksCurrentLocation = true
     let onSelect: (StudyFolder?) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -36,7 +38,7 @@ struct MoveDestinationSheet: View {
     }
 
     private func destinationRow(title: String, systemImage: String, depth: Int, destination: StudyFolder?) -> some View {
-        let isCurrentLocation = destination === currentFolder
+        let isCurrentLocation = marksCurrentLocation && destination === currentFolder
         return Button {
             onSelect(destination)
             dismiss()

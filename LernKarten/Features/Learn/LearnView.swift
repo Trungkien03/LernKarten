@@ -6,9 +6,11 @@ struct LearnView: View {
     @State private var session: LearnSession
     @State private var isShowingOptions = false
     @State private var hapticTrigger = HapticTrigger()
+    private let source: StudySource
 
-    init(studySet: StudySet) {
-        let session = LearnSession(cards: studySet.orderedCards)
+    init(source: StudySource) {
+        self.source = source
+        let session = LearnSession(source: source)
         #if DEBUG
         if ScreenshotDemoData.isShowing(.learn) {
             var multipleChoiceOnly = session.options
@@ -21,6 +23,13 @@ struct LearnView: View {
 
     var body: some View {
         StudyModeContainer {
+            if let resumedRoundNumber = session.resumedRoundNumber {
+                ResumeNoticeBanner(
+                    message: String(localized: "Đang tiếp tục vòng \(resumedRoundNumber) từ lần trước", bundle: .appLanguage),
+                    onStartOver: { withMotionAwareAnimation { session.restart() } },
+                    onDismiss: { withMotionAwareAnimation { session.dismissResumeNotice() } }
+                )
+            }
             progressHeader
 
             Group {
@@ -49,6 +58,7 @@ struct LearnView: View {
         .sheet(isPresented: $isShowingOptions) {
             LearnOptionsSheet(
                 options: session.options,
+                offersStarredOnly: source.offersStarredOnly,
                 onApply: { newOptions in session.update(options: newOptions) },
                 onResetProgress: { session.resetProgressAndRestart() }
             )

@@ -123,6 +123,9 @@ struct StorageManagementView: View {
             Button("Quên vị trí đã lưu của Thẻ ghi nhớ", systemImage: "bookmark.slash") {
                 pendingAction = .forgetFlashcardPositions
             }
+            Button("Quên các phiên học dở", systemImage: "arrow.uturn.backward.circle") {
+                pendingAction = .forgetUnfinishedSessions
+            }
             Button("Xóa toàn bộ lịch sử hoạt động", systemImage: "chart.bar.xaxis", role: .destructive) {
                 pendingAction = .deleteAllHistory
             }
@@ -233,6 +236,9 @@ struct StorageManagementView: View {
         case .forgetFlashcardPositions:
             studySets.forEach { $0.resetFlashcardMemory() }
             resultMessage = String(localized: "Thẻ ghi nhớ của mọi học phần sẽ bắt đầu lại từ thẻ đầu tiên.", bundle: .appLanguage)
+        case .forgetUnfinishedSessions:
+            StudyResumeStore.clearAll()
+            resultMessage = String(localized: "Học, Viết chính tả, Ghép thẻ và Kiểm tra sẽ bắt đầu phiên mới ở lần tới.", bundle: .appLanguage)
         }
         try? modelContext.save()
         hapticTrigger.fire(.success)
@@ -298,6 +304,7 @@ private enum StorageAction: Identifiable {
     case deleteAllHistory
     case deleteEmptyItems
     case forgetFlashcardPositions
+    case forgetUnfinishedSessions
 
     var id: String { confirmationTitle }
 
@@ -307,12 +314,13 @@ private enum StorageAction: Identifiable {
         case .deleteAllHistory: String(localized: "Xóa toàn bộ lịch sử hoạt động?", bundle: .appLanguage)
         case .deleteEmptyItems: String(localized: "Xóa học phần và thư mục trống?", bundle: .appLanguage)
         case .forgetFlashcardPositions: String(localized: "Quên vị trí đã lưu của Thẻ ghi nhớ?", bundle: .appLanguage)
+        case .forgetUnfinishedSessions: String(localized: "Quên các phiên học dở?", bundle: .appLanguage)
         }
     }
 
     var confirmationButtonTitle: String {
         switch self {
-        case .forgetFlashcardPositions: String(localized: "Quên vị trí", bundle: .appLanguage)
+        case .forgetFlashcardPositions, .forgetUnfinishedSessions: String(localized: "Quên vị trí", bundle: .appLanguage)
         default: String(localized: "Xóa", bundle: .appLanguage)
         }
     }
@@ -325,6 +333,8 @@ private enum StorageAction: Identifiable {
             String(localized: "Chỉ xóa học phần không có thẻ nào và thư mục không chứa gì.", bundle: .appLanguage)
         case .forgetFlashcardPositions:
             String(localized: "Lần tới, Thẻ ghi nhớ của mọi học phần sẽ bắt đầu từ thẻ đầu tiên. Tiến độ học không bị ảnh hưởng.", bundle: .appLanguage)
+        case .forgetUnfinishedSessions:
+            String(localized: "Vòng Học, lượt Viết chính tả, lượt Ghép thẻ và bài Kiểm tra đang làm dở trên thiết bị này sẽ bị bỏ. Tiến độ từng thẻ không bị ảnh hưởng.", bundle: .appLanguage)
         }
     }
 }

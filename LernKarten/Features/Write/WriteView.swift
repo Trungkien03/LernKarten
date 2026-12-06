@@ -5,9 +5,11 @@ struct WriteView: View {
 
     @State private var session: WriteSession
     @State private var hapticTrigger = HapticTrigger()
+    private let offersStarredOnly: Bool
 
-    init(studySet: StudySet) {
-        let session = WriteSession(cards: studySet.orderedCards)
+    init(source: StudySource) {
+        offersStarredOnly = source.offersStarredOnly
+        let session = WriteSession(source: source)
         #if DEBUG
         if ScreenshotDemoData.isShowing(.write), let card = session.currentCard {
             session.answerText = session.direction.answer(for: card)
@@ -22,6 +24,13 @@ struct WriteView: View {
                 switch session.phase {
                 case .answering, .showingFeedback:
                     if let currentCard = session.currentCard {
+                        if let resumedCardNumber = session.resumedCardNumber {
+                            ResumeNoticeBanner(
+                                message: String(localized: "Đang tiếp tục ở thẻ \(resumedCardNumber)/\(session.roundCards.count) từ lần trước", bundle: .appLanguage),
+                                onStartOver: { withMotionAwareAnimation { session.restart() } },
+                                onDismiss: { withMotionAwareAnimation { session.dismissResumeNotice() } }
+                            )
+                        }
                         progressHeader
                         questionView(for: currentCard)
                             .id(currentCard.persistentModelID)
@@ -146,7 +155,9 @@ struct WriteView: View {
                     }
                 }
                 Toggle("Trộn thẻ", systemImage: "shuffle", isOn: $session.isShuffled)
-                Toggle("Chỉ học thẻ gắn sao", systemImage: "star", isOn: $session.isStarredOnly)
+                if offersStarredOnly {
+                    Toggle("Chỉ học thẻ gắn sao", systemImage: "star", isOn: $session.isStarredOnly)
+                }
             } label: {
                 Label("Tùy chọn", systemImage: "slider.horizontal.3")
             }

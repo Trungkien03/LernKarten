@@ -1,0 +1,2544 @@
+{
+ "folderName": "Tiếng Đức theo chủ đề",
+ "folderIdentifier": "pack.deutschtrainer",
+ "version": 2,
+ "previousFolderNames": [
+  "Deutschtrainer"
+ ],
+ "studySets": [
+  {
+   "identifier": "pack.deutschtrainer.01",
+   "title": "1 - Introducing yourself",
+   "cards": [
+    {
+     "term": "der Name, die Namen",
+     "definition": "tên, họ tên (nói chung) — VD: Wie schreibt man Ihren Namen?"
+    },
+    {
+     "term": "der Vorname, die Vornamen",
+     "definition": "tên gọi (đứng trước họ) — VD: Mein Vorname ist Nico."
+    },
+    {
+     "term": "der Nachname, die Nachnamen",
+     "definition": "họ (tên gia đình) — VD: Wie ist Ihr Nachname?"
+    },
+    {
+     "term": "Wie ist dein Name?",
+     "definition": "Tên của bạn là gì? (thân mật) — VD: Hallo, wie ist dein Name?"
+    },
+    {
+     "term": "Wie ist Ihr Name?",
+     "definition": "Tên của Ngài là gì? (trang trọng) — VD: Guten Tag, wie ist Ihr Name?"
+    },
+    {
+     "term": "Mein Name ist Philipp.",
+     "definition": "Tên của tôi là Philipp. — VD: Mein Name ist Philipp und ich komme aus Berlin."
+    },
+    {
+     "term": "Wie heißen Sie?",
+     "definition": "Ngài tên là gì? (trang trọng) — VD: Wie heißen Sie bitte?"
+    },
+    {
+     "term": "Wie heißt du?",
+     "definition": "Bạn tên là gì? (thân mật) — VD: Hallo! Wie heißt du?"
+    },
+    {
+     "term": "Ich heiße Franziska.",
+     "definition": "Tôi tên là Franziska. — VD: Ich heiße Franziska und wohne hier."
+    },
+    {
+     "term": "Wie ist dein Nachname?",
+     "definition": "Họ của bạn là gì? (thân mật) — VD: Wie ist dein Nachname? - Mein Nachname ist Müller."
+    },
+    {
+     "term": "Wie ist Ihr Nachname?",
+     "definition": "Họ của Ngài là gì? (trang trọng) — VD: Wie ist Ihr Nachname? - Mein Nachname ist Neumann."
+    },
+    {
+     "term": "Mein Nachname ist Neumann.",
+     "definition": "Họ của tôi là Neumann. — VD: Guten Tag, mein Nachname ist Neumann."
+    },
+    {
+     "term": "Wer sind Sie?",
+     "definition": "Ngài là ai? (trang trọng) — VD: Guten Abend, wer sind Sie bitte?"
+    },
+    {
+     "term": "Wer bist du?",
+     "definition": "Bạn là ai? (thân mật) — VD: Wer bist du? - Ich bin ein Freund von Max."
+    },
+    {
+     "term": "Ich bin Franziska.",
+     "definition": "Tôi là Franziska. — VD: Hallo, ich bin Franziska."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.02",
+   "title": "2 - In a Conversation",
+   "cards": [
+    {
+     "term": "Ja.",
+     "definition": "Vâng, có, đúng vậy — VD: Ja, ich komme gerne mit."
+    },
+    {
+     "term": "Nein.",
+     "definition": "Không, không phải — VD: Nein, ich trinke keinen Kaffee."
+    },
+    {
+     "term": "Okay.",
+     "definition": "Được rồi, ổn (từ tiếng Anh) — VD: Treffen wir uns um 8 Uhr? - Okay!"
+    },
+    {
+     "term": "Entschuldigung!",
+     "definition": "Xin lỗi! — VD: Entschuldigung, wo ist der Bahnhof?"
+    },
+    {
+     "term": "Danke. (Danke schön. / Danke sehr.)",
+     "definition": "Cảm ơn bạn / Cảm ơn Ngài — VD: Danke für deine Hilfe!"
+    },
+    {
+     "term": "Vielen Dank.",
+     "definition": "Cảm ơn rất nhiều, xin chân thành cảm ơn — VD: Vielen Dank für das Geschenk!"
+    },
+    {
+     "term": "Bitte.",
+     "definition": "Không có chi / Xin mời / Làm ơn — VD: Danke schön! - Bitte!"
+    },
+    {
+     "term": "Gerne.",
+     "definition": "Rất sẵn lòng, vui lòng — VD: Möchtest du noch Kuchen? - Gerne!"
+    },
+    {
+     "term": "Gern geschehen.",
+     "definition": "Không có chi đâu (đáp lại lời cảm ơn) — VD: Vielen Dank für die Hilfe! - Gern geschehen!"
+    },
+    {
+     "term": "Kein Problem.",
+     "definition": "Không có vấn đề gì cả! — VD: Ich bin etwas spät. - Kein Problem!"
+    },
+    {
+     "term": "Das macht nichts!",
+     "definition": "Không sao đâu! / Không hề gì! — VD: Tut mir leid! - Das macht nichts!"
+    },
+    {
+     "term": "Herzlichen Glückwunsch!",
+     "definition": "Xin nhiệt liệt chúc mừng! — VD: Herzlichen Glückwunsch zum Geburtstag!"
+    },
+    {
+     "term": "Viel Glück!",
+     "definition": "Chúc may mắn! — VD: Viel Glück bei der Prüfung!"
+    },
+    {
+     "term": "Ich freue mich!",
+     "definition": "Tôi thấy rất vui / Tôi rất mừng! — VD: Du kommst morgen? Ich freue mich!"
+    },
+    {
+     "term": "Das ist toll!",
+     "definition": "Điều đó thật tuyệt vời! — VD: Wir haben Urlaub. - Das ist toll!"
+    },
+    {
+     "term": "Achtung!",
+     "definition": "Coi chừng! / Chú ý! / Cẩn thận! — VD: Achtung, der Zug fährt ein!"
+    },
+    {
+     "term": "Auf keinen Fall!",
+     "definition": "Tuyệt đối không! / Không đời nào! — VD: Gehst du bei Regen spazieren? - Auf keinen Fall!"
+    },
+    {
+     "term": "Das geht leider nicht.",
+     "definition": "Điều đó tiếc là không được / Không thể thực hiện được — VD: Das geht leider nicht, ich habe keine Zeit."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.03",
+   "title": "3 - Greeting and Parting",
+   "cards": [
+    {
+     "term": "Hallo!",
+     "definition": "Xin chào! (thân mật) — VD: Hallo! Wie geht es dir?"
+    },
+    {
+     "term": "Hi!",
+     "definition": "Chào! (thân mật, từ mượn tiếng Anh) — VD: Hi! Schön, dich zu sehen!"
+    },
+    {
+     "term": "Guten Tag!",
+     "definition": "Xin chào! (trang trọng/ban ngày) — VD: Guten Tag! Kann ich Ihnen helfen?"
+    },
+    {
+     "term": "Hallo, Herr Richter!",
+     "definition": "Chào ông Richter! — VD: Hallo, Herr Richter! Einen schönen Tag noch."
+    },
+    {
+     "term": "Hallo, Anna!",
+     "definition": "Chào Anna! — VD: Hallo, Anna! Gehen wir heute zusammen essen?"
+    },
+    {
+     "term": "Guten Morgen, Peter!",
+     "definition": "Chào buổi sáng, Peter! — VD: Guten Morgen, Peter! Hast du gut geschlafen?"
+    },
+    {
+     "term": "Guten Tag, Frau Steller!",
+     "definition": "Chào bà Steller! — VD: Guten Tag, Frau Steller! Haben Sie kurz Zeit?"
+    },
+    {
+     "term": "Guten Abend, Herr Richter!",
+     "definition": "Kính chào buổi tối, ông Richter! — VD: Guten Abend, Herr Richter! Herzlich willkommen."
+    },
+    {
+     "term": "Gute Nacht, Anna!",
+     "definition": "Chúc ngủ ngon, Anna! — VD: Schlaf gut und gute Nacht, Anna!"
+    },
+    {
+     "term": "Bis morgen!",
+     "definition": "Hẹn gặp lại ngày mai! — VD: Ich gehe jetzt nach Hause. Bis morgen!"
+    },
+    {
+     "term": "Auf Wiedersehen!",
+     "definition": "Tạm biệt! (trang trọng, gặp trực tiếp) — VD: Vielen Dank und auf Wiedersehen!"
+    },
+    {
+     "term": "Bis bald!",
+     "definition": "Hẹn sớm gặp lại! — VD: Tschüss, bis bald!"
+    },
+    {
+     "term": "Tschüss!",
+     "definition": "Tạm biệt! (thân mật) — VD: Tschüss! Wir sehen uns am Wochenende."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.04",
+   "title": "4 - How are you?",
+   "cards": [
+    {
+     "term": "Wie geht es dir?",
+     "definition": "How are you?"
+    },
+    {
+     "term": "Wie geht es Ihnen?",
+     "definition": "How are you? (formal)"
+    },
+    {
+     "term": "Mir geht es gut, danke.",
+     "definition": "I'm fine, thank you."
+    },
+    {
+     "term": "Mir geht es nicht so gut.",
+     "definition": "I'm not so well."
+    },
+    {
+     "term": "Mir geht es schlecht.",
+     "definition": "I'm not doing well."
+    },
+    {
+     "term": "Ich bin glücklich.",
+     "definition": "I'm happy."
+    },
+    {
+     "term": "Ich bin müde.",
+     "definition": "I'm tired."
+    },
+    {
+     "term": "Ich bin krank.",
+     "definition": "I'm sick."
+    },
+    {
+     "term": "Ich bin erkältet.",
+     "definition": "I have a cold."
+    },
+    {
+     "term": "Ich bin gestresst.",
+     "definition": "I'm stressed out."
+    },
+    {
+     "term": "Ich bin sauer.",
+     "definition": "I'm angry."
+    },
+    {
+     "term": "Ich bin traurig.",
+     "definition": "I'm sad."
+    },
+    {
+     "term": "Ich brauche Hilfe.",
+     "definition": "I need help."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.05",
+   "title": "5 - Where are you from?",
+   "cards": [
+    {
+     "term": "Woher kommst du?",
+     "definition": "Where are you from?"
+    },
+    {
+     "term": "Woher kommen Sie?",
+     "definition": "Where are you from? (formal)"
+    },
+    {
+     "term": "Ich komme aus Russland.",
+     "definition": "I'm from Russia."
+    },
+    {
+     "term": "Wir kommen aus der Türkei.",
+     "definition": "We're from Turkey."
+    },
+    {
+     "term": "Ich komme aus der Nähe von Berlin.",
+     "definition": "I come from near Berlin."
+    },
+    {
+     "term": "das Land, die Länder",
+     "definition": "country"
+    },
+    {
+     "term": "die Stadt, die Städte",
+     "definition": "city"
+    },
+    {
+     "term": "Wo ist das?",
+     "definition": "Where is that?"
+    },
+    {
+     "term": "Das ist eine Stadt in Deutschland.",
+     "definition": "It's a city in Germany."
+    },
+    {
+     "term": "Herzlich willkommen!",
+     "definition": "Welcome!"
+    },
+    {
+     "term": "(das) Asien",
+     "definition": "Asia"
+    },
+    {
+     "term": "(das) Europa",
+     "definition": "Europe"
+    },
+    {
+     "term": "(das) Afrika",
+     "definition": "Africa"
+    },
+    {
+     "term": "(das) Nordamerika",
+     "definition": "North America"
+    },
+    {
+     "term": "(das) Südamerika",
+     "definition": "South America"
+    },
+    {
+     "term": "(das) Australien",
+     "definition": "Australia"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.06",
+   "title": "6 - Place of residence",
+   "cards": [
+    {
+     "term": "Wo wohnst du?",
+     "definition": "Where do you live?"
+    },
+    {
+     "term": "Wo wohnen Sie?",
+     "definition": "Where do you live? (formal)"
+    },
+    {
+     "term": "Ich wohne in Berlin.",
+     "definition": "I live in Berlin."
+    },
+    {
+     "term": "Das liegt in Ostdeutschland.",
+     "definition": "That is in eastern Germany."
+    },
+    {
+     "term": "Wir wohnen in einem Dorf.",
+     "definition": "We live in a village."
+    },
+    {
+     "term": "Ich wohne auf dem Land.",
+     "definition": "I live in the country."
+    },
+    {
+     "term": "Wo ist das?",
+     "definition": "Where is that?"
+    },
+    {
+     "term": "Das ist in Bayern.",
+     "definition": "It's in Bavaria."
+    },
+    {
+     "term": "das Bundesland, die Bundesländer",
+     "definition": "German state"
+    },
+    {
+     "term": "Wie ist die Adresse?",
+     "definition": "What's the address?"
+    },
+    {
+     "term": "Die Adresse ist: …",
+     "definition": "The address is …"
+    },
+    {
+     "term": "Ich wohne in der Bahnhofstraße.",
+     "definition": "I live on Bahnhofstraße."
+    },
+    {
+     "term": "Ich wohne bei Freunden.",
+     "definition": "I live with friends."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.07",
+   "title": "7 - My family",
+   "cards": [
+    {
+     "term": "Wer ist das?",
+     "definition": "Who is that?"
+    },
+    {
+     "term": "die Familie, die Familien",
+     "definition": "family"
+    },
+    {
+     "term": "Das ist meine Familie.",
+     "definition": "That's my family."
+    },
+    {
+     "term": "die Eltern",
+     "definition": "parents"
+    },
+    {
+     "term": "die Mutter, die Mütter",
+     "definition": "mother"
+    },
+    {
+     "term": "der Vater, die Väter",
+     "definition": "father"
+    },
+    {
+     "term": "das Kind, die Kinder",
+     "definition": "child"
+    },
+    {
+     "term": "Ich habe keine Kinder.",
+     "definition": "I don't have any children."
+    },
+    {
+     "term": "die Tochter, die Töchter",
+     "definition": "daughter"
+    },
+    {
+     "term": "der Sohn, die Söhne",
+     "definition": "son"
+    },
+    {
+     "term": "Ich habe zwei Söhne.",
+     "definition": "I have two sons."
+    },
+    {
+     "term": "die Schwester, die Schwestern",
+     "definition": "sister"
+    },
+    {
+     "term": "der Bruder, die Brüder",
+     "definition": "brother"
+    },
+    {
+     "term": "die Großmutter, die Großmütter",
+     "definition": "grandmother"
+    },
+    {
+     "term": "der Großvater, die Großväter",
+     "definition": "grandfather"
+    },
+    {
+     "term": "die Ehefrau, die Ehefrauen",
+     "definition": "wife"
+    },
+    {
+     "term": "der Ehemann, die Ehemänner",
+     "definition": "husband"
+    },
+    {
+     "term": "Ich bin verheiratet.",
+     "definition": "I'm married."
+    },
+    {
+     "term": "Ich bin ledig.",
+     "definition": "I'm single."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.08",
+   "title": "8 - Immigration",
+   "cards": [
+    {
+     "term": "Ich möchte Asyl beantragen.",
+     "definition": "I would like to apply for asylum."
+    },
+    {
+     "term": "der Flüchtling, die Flüchtlinge",
+     "definition": "refugee"
+    },
+    {
+     "term": "befristet",
+     "definition": "temporary"
+    },
+    {
+     "term": "der befristete Aufenthalt (nur Singular)",
+     "definition": "temporary residence"
+    },
+    {
+     "term": "unbefristet",
+     "definition": "permanent"
+    },
+    {
+     "term": "die Duldung, die Duldungen (Plural selten)",
+     "definition": "temporary suspension of deportation"
+    },
+    {
+     "term": "die Aufenthaltserlaubnis, die Aufenthaltserlaubnisse (Plural selten)",
+     "definition": "residence permit"
+    },
+    {
+     "term": "Ich habe eine Aufenthaltserlaubnis.",
+     "definition": "I have a residence permit."
+    },
+    {
+     "term": "Meine Aufenthaltserlaubnis ist abgelaufen.",
+     "definition": "My residence permit has expired."
+    },
+    {
+     "term": "Ich möchte sie verlängern.",
+     "definition": "I would like to extend it."
+    },
+    {
+     "term": "die Arbeitserlaubnis, die Arbeitserlaubnisse",
+     "definition": "work permit"
+    },
+    {
+     "term": "die Unterschrift, die Unterschriften",
+     "definition": "signature"
+    },
+    {
+     "term": "das Formular, die Formulare",
+     "definition": "form"
+    },
+    {
+     "term": "das Dokument, die Dokumente",
+     "definition": "document"
+    },
+    {
+     "term": "der Pass, die Pässe (Kurzform von: Reisepass)",
+     "definition": "passport"
+    },
+    {
+     "term": "das Visum, die Visa",
+     "definition": "visa"
+    },
+    {
+     "term": "die Staatsbürgerschaft, die Staatsbürgerschaften",
+     "definition": "citizenship"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.09",
+   "title": "9 - Asking for help",
+   "cards": [
+    {
+     "term": "Entschuldigung, kannst du mir helfen?",
+     "definition": "Excuse me, can you help me? (informal)"
+    },
+    {
+     "term": "Entschuldigung, können Sie mir helfen?",
+     "definition": "Excuse me, can you help me? (formal)"
+    },
+    {
+     "term": "Ja, natürlich.",
+     "definition": "Yes, of course."
+    },
+    {
+     "term": "Vielen Dank.",
+     "definition": "Thank you very much."
+    },
+    {
+     "term": "Ich habe eine Frage.",
+     "definition": "I have a question."
+    },
+    {
+     "term": "Wissen Sie, wo das ist?",
+     "definition": "Do you know where it is? (formal)"
+    },
+    {
+     "term": "Leider nicht.",
+     "definition": "Unfortunately not."
+    },
+    {
+     "term": "Ich spreche kein Deutsch.",
+     "definition": "I don't speak German."
+    },
+    {
+     "term": "Ich verstehe das nicht.",
+     "definition": "I don't understand that."
+    },
+    {
+     "term": "Was bedeutet das?",
+     "definition": "What does that mean?"
+    },
+    {
+     "term": "Wie bitte?",
+     "definition": "I beg your pardon?"
+    },
+    {
+     "term": "Können Sie das wiederholen bitte?",
+     "definition": "Could you please repeat that? (formal)"
+    },
+    {
+     "term": "Können Sie bitte langsamer sprechen?",
+     "definition": "Could you please speak more slowly? (formal)"
+    },
+    {
+     "term": "Entschuldigung, sprechen Sie Englisch?",
+     "definition": "Excuse me, do you speak English? (formal)"
+    },
+    {
+     "term": "Entschuldigung, wo ist die Information?",
+     "definition": "Excuse me, where is the information desk?"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.10",
+   "title": "10 - Learning German",
+   "cards": [
+    {
+     "term": "die deutsche Sprache (nur Singular)",
+     "definition": "German language"
+    },
+    {
+     "term": "die Grammatik, die Grammatiken (Plural selten)",
+     "definition": "grammar"
+    },
+    {
+     "term": "die Vokabel, die Vokabeln",
+     "definition": "vocabulary"
+    },
+    {
+     "term": "der Deutschkurs, die Deutschkurse",
+     "definition": "German course"
+    },
+    {
+     "term": "Ich möchte mich für einen Kurs anmelden.",
+     "definition": "I would like to sign up for a course."
+    },
+    {
+     "term": "Ich möchte Deutsch lernen.",
+     "definition": "I would like to learn German."
+    },
+    {
+     "term": "Ich spreche ein bisschen Deutsch.",
+     "definition": "I can speak some German."
+    },
+    {
+     "term": "Ich spreche kein Deutsch.",
+     "definition": "I don't speak German."
+    },
+    {
+     "term": "die Niveaustufe, die Niveaustufen",
+     "definition": "level"
+    },
+    {
+     "term": "Ich lerne Deutsch.",
+     "definition": "I'm learning German."
+    },
+    {
+     "term": "der Lehrer, die Lehrer",
+     "definition": "teacher (male)"
+    },
+    {
+     "term": "die Lehrerin, die Lehrerinnen",
+     "definition": "teacher (female)"
+    },
+    {
+     "term": "die Prüfung, die Prüfungen",
+     "definition": "test"
+    },
+    {
+     "term": "die Fremdsprache, die Fremdsprachen",
+     "definition": "foreign language"
+    },
+    {
+     "term": "Ich spreche Englisch.",
+     "definition": "I speak English."
+    },
+    {
+     "term": "Ich spreche Arabisch.",
+     "definition": "I speak Arabic."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.11",
+   "title": "11 - Work and professions",
+   "cards": [
+    {
+     "term": "der Beruf, die Berufe",
+     "definition": "occupation"
+    },
+    {
+     "term": "Was machst du beruflich?",
+     "definition": "What's your job? (informal)"
+    },
+    {
+     "term": "Was machen Sie beruflich?",
+     "definition": "What do you do for a living? (formal)"
+    },
+    {
+     "term": "Was bist du von Beruf?",
+     "definition": "What do you do? (informal)"
+    },
+    {
+     "term": "Was sind Sie von Beruf?",
+     "definition": "What's your profession? (formal)"
+    },
+    {
+     "term": "Ich bin Bauarbeiter.",
+     "definition": "I'm a construction worker."
+    },
+    {
+     "term": "Ich bin Polizistin.",
+     "definition": "I'm a policewoman."
+    },
+    {
+     "term": "Ich bin arbeitslos.",
+     "definition": "I'm unemployed."
+    },
+    {
+     "term": "Ich studiere.",
+     "definition": "I am a university student."
+    },
+    {
+     "term": "Ich mache eine Ausbildung.",
+     "definition": "I do vocational training."
+    },
+    {
+     "term": "arbeiten (arbeitet, arbeitete, hat gearbeitet)",
+     "definition": "to work"
+    },
+    {
+     "term": "die Arbeit (hier nur Singular)",
+     "definition": "job"
+    },
+    {
+     "term": "Ich suche Arbeit.",
+     "definition": "I'm looking for a job."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.12",
+   "title": "12 - Professions",
+   "cards": [
+    {
+     "term": "der Arzt, die Ärzte",
+     "definition": "doctor (male)"
+    },
+    {
+     "term": "die Ärztin, die Ärztinnen",
+     "definition": "doctor (female)"
+    },
+    {
+     "term": "Ich bin Ärztin.",
+     "definition": "I'm a doctor."
+    },
+    {
+     "term": "der Lehrer, die Lehrer",
+     "definition": "teacher (male)"
+    },
+    {
+     "term": "die Lehrerin, die Lehrerinnen",
+     "definition": "teacher (female)"
+    },
+    {
+     "term": "Ich möchte Lehrer werden.",
+     "definition": "I want to be a teacher."
+    },
+    {
+     "term": "der Erzieher, die Erzieher",
+     "definition": "pre-school/day care teacher (male)"
+    },
+    {
+     "term": "die Erzieherin, die Erzieherinnen",
+     "definition": "pre-school/day care teacher (female)"
+    },
+    {
+     "term": "der Krankenpfleger, die Krankenpfleger",
+     "definition": "nurse (male)"
+    },
+    {
+     "term": "die Krankenschwester, die Krankenschwestern",
+     "definition": "nurse (female)"
+    },
+    {
+     "term": "der Journalist, die Journalisten",
+     "definition": "journalist (male)"
+    },
+    {
+     "term": "die Journalistin, die Journalistinnen",
+     "definition": "journalist (female)"
+    },
+    {
+     "term": "der Ingenieur, die Ingenieure",
+     "definition": "engineer (male)"
+    },
+    {
+     "term": "die Ingenieurin, die Ingenieurinnen",
+     "definition": "engineer (female)"
+    },
+    {
+     "term": "der Computerspezialist, die Computerspezialisten",
+     "definition": "computer specialist (male)"
+    },
+    {
+     "term": "die Computerspezialistin, die Computerspezialistinnen",
+     "definition": "computer specialist (female)"
+    },
+    {
+     "term": "der Architekt, die Architekten",
+     "definition": "architect (male)"
+    },
+    {
+     "term": "die Architektin, die Architektinnen",
+     "definition": "architect (female)"
+    },
+    {
+     "term": "der Taxifahrer, die Taxifahrer",
+     "definition": "taxi driver (male)"
+    },
+    {
+     "term": "die Taxifahrerin, die Taxifahrerinnen",
+     "definition": "taxi driver (female)"
+    },
+    {
+     "term": "der Busfahrer, die Busfahrer",
+     "definition": "bus driver (male)"
+    },
+    {
+     "term": "die Busfahrerin, die Busfahrerinnen",
+     "definition": "bus driver (female)"
+    },
+    {
+     "term": "der Friseur, die Friseure",
+     "definition": "hairdresser/hairstylist (male)"
+    },
+    {
+     "term": "die Friseurin, die Friseurinnen",
+     "definition": "hairdresser/hairstylist (female)"
+    },
+    {
+     "term": "der Koch, die Köche",
+     "definition": "cook (male)"
+    },
+    {
+     "term": "die Köchin, die Köchinnen",
+     "definition": "cook (female)"
+    },
+    {
+     "term": "der Verkäufer, die Verkäufer",
+     "definition": "salesman (male)"
+    },
+    {
+     "term": "die Verkäuferin, die Verkäuferinnen",
+     "definition": "saleswoman (female)"
+    },
+    {
+     "term": "der Kfz-Mechatroniker, die Kfz-Mechatroniker",
+     "definition": "mechatronics engineer (male)"
+    },
+    {
+     "term": "die Kfz-Mechatronikerin, die Kfz-Mechatronikerinnen",
+     "definition": "mechatronics engineer (female)"
+    },
+    {
+     "term": "der Handwerker, die Handwerker",
+     "definition": "handyman / craftsman (male)"
+    },
+    {
+     "term": "die Handwerkerin, die Handwerkerinnen",
+     "definition": "craftswoman (female)"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.13",
+   "title": "13 - Phone and email",
+   "cards": [
+    {
+     "term": "die Telefonnummer, die Telefonnummern",
+     "definition": "phone number"
+    },
+    {
+     "term": "Wie ist deine Telefonnummer?",
+     "definition": "What's your phone number? (informal)"
+    },
+    {
+     "term": "Wie ist Ihre Telefonnummer?",
+     "definition": "What's your phone number? (formal)"
+    },
+    {
+     "term": "Meine Telefonnummer ist 0735455577.",
+     "definition": "My phone number is 0735455577."
+    },
+    {
+     "term": "die E-Mail-Adresse, die E-Mail-Adressen",
+     "definition": "email address"
+    },
+    {
+     "term": "Kannst du mir deine E-Mail-Adresse geben?",
+     "definition": "Can you give me your email address? (informal)"
+    },
+    {
+     "term": "Wie ist Ihre E-Mail-Adresse?",
+     "definition": "What's your email address? (formal)"
+    },
+    {
+     "term": "Meine E-Mail-Adresse ist hallo@example.com.",
+     "definition": "My email address is hallo@example.com."
+    },
+    {
+     "term": "jemanden an|rufen (ruft an, rief an, hat angerufen)",
+     "definition": "to call"
+    },
+    {
+     "term": "Kann ich dich anrufen?",
+     "definition": "Can I call you? (informal)"
+    },
+    {
+     "term": "Kann ich Sie anrufen?",
+     "definition": "Can I call you? (formal)"
+    },
+    {
+     "term": "das Handy, die Handys",
+     "definition": "cell phone"
+    },
+    {
+     "term": "die Handy-Nummer, die Handy-Nummern",
+     "definition": "cell phone number"
+    },
+    {
+     "term": "Ich habe kein Handy.",
+     "definition": "I don't have a cell phone."
+    },
+    {
+     "term": "Ich habe keine E-Mail-Adresse.",
+     "definition": "I don't have an email address."
+    },
+    {
+     "term": "Bist du auf Facebook?",
+     "definition": "Are you on Facebook? (informal)"
+    },
+    {
+     "term": "Hast du WhatsApp?",
+     "definition": "Are you on WhatsApp? (informal)"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.14",
+   "title": "14 - Numbers",
+   "cards": [
+    {
+     "term": "die Zahl, die Zahlen",
+     "definition": "number"
+    },
+    {
+     "term": "null",
+     "definition": "zero"
+    },
+    {
+     "term": "eins",
+     "definition": "one"
+    },
+    {
+     "term": "zwei",
+     "definition": "two"
+    },
+    {
+     "term": "drei",
+     "definition": "three"
+    },
+    {
+     "term": "vier",
+     "definition": "four"
+    },
+    {
+     "term": "fünf",
+     "definition": "five"
+    },
+    {
+     "term": "sechs",
+     "definition": "six"
+    },
+    {
+     "term": "sieben",
+     "definition": "seven"
+    },
+    {
+     "term": "acht",
+     "definition": "eight"
+    },
+    {
+     "term": "neun",
+     "definition": "nine"
+    },
+    {
+     "term": "zehn",
+     "definition": "ten"
+    },
+    {
+     "term": "elf",
+     "definition": "eleven"
+    },
+    {
+     "term": "zwölf",
+     "definition": "twelve"
+    },
+    {
+     "term": "dreizehn",
+     "definition": "thirteen"
+    },
+    {
+     "term": "vierzehn",
+     "definition": "fourteen"
+    },
+    {
+     "term": "fünfzehn",
+     "definition": "fifteen"
+    },
+    {
+     "term": "sechzehn",
+     "definition": "sixteen"
+    },
+    {
+     "term": "siebzehn",
+     "definition": "seventeen"
+    },
+    {
+     "term": "achtzehn",
+     "definition": "eighteen"
+    },
+    {
+     "term": "neunzehn",
+     "definition": "nineteen"
+    },
+    {
+     "term": "zwanzig",
+     "definition": "twenty"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.15",
+   "title": "15 - Months of the year",
+   "cards": [
+    {
+     "term": "das Jahr, die Jahre",
+     "definition": "year"
+    },
+    {
+     "term": "der Monat, die Monate",
+     "definition": "month"
+    },
+    {
+     "term": "der Januar (nur Singular)",
+     "definition": "January"
+    },
+    {
+     "term": "Es ist Januar.",
+     "definition": "It's January."
+    },
+    {
+     "term": "im Januar",
+     "definition": "in January"
+    },
+    {
+     "term": "der Februar (nur Singular)",
+     "definition": "February"
+    },
+    {
+     "term": "der März (nur Singular)",
+     "definition": "March"
+    },
+    {
+     "term": "der April (nur Singular)",
+     "definition": "April"
+    },
+    {
+     "term": "der Mai (nur Singular)",
+     "definition": "May"
+    },
+    {
+     "term": "der Juni (nur Singular)",
+     "definition": "June"
+    },
+    {
+     "term": "der Juli (nur Singular)",
+     "definition": "July"
+    },
+    {
+     "term": "der August (nur Singular)",
+     "definition": "August"
+    },
+    {
+     "term": "der September (nur Singular)",
+     "definition": "September"
+    },
+    {
+     "term": "der Oktober (nur Singular)",
+     "definition": "October"
+    },
+    {
+     "term": "der November (nur Singular)",
+     "definition": "November"
+    },
+    {
+     "term": "der Dezember (nur Singular)",
+     "definition": "December"
+    },
+    {
+     "term": "der Frühling, die Frühlinge (Plural selten)",
+     "definition": "spring"
+    },
+    {
+     "term": "der Sommer, die Sommer",
+     "definition": "summer"
+    },
+    {
+     "term": "der Herbst, die Herbste (Plural selten)",
+     "definition": "autumn"
+    },
+    {
+     "term": "der Winter, die Winter",
+     "definition": "winter"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.16",
+   "title": "16 - Days of the week",
+   "cards": [
+    {
+     "term": "der Tag, die Tage",
+     "definition": "day"
+    },
+    {
+     "term": "der Montag, die Montage",
+     "definition": "Monday"
+    },
+    {
+     "term": "am Montag",
+     "definition": "on Monday"
+    },
+    {
+     "term": "der Dienstag, die Dienstage",
+     "definition": "Tuesday"
+    },
+    {
+     "term": "der Mittwoch, die Mittwoche",
+     "definition": "Wednesday"
+    },
+    {
+     "term": "der Donnerstag, die Donnerstage",
+     "definition": "Thursday"
+    },
+    {
+     "term": "der Freitag, die Freitage",
+     "definition": "Friday"
+    },
+    {
+     "term": "der Samstag, die Samstage",
+     "definition": "Saturday"
+    },
+    {
+     "term": "der Sonntag, die Sonntage",
+     "definition": "Sunday"
+    },
+    {
+     "term": "die Woche, die Wochen",
+     "definition": "week"
+    },
+    {
+     "term": "diese Woche",
+     "definition": "this week"
+    },
+    {
+     "term": "nächste Woche",
+     "definition": "next week"
+    },
+    {
+     "term": "das Wochenende, die Wochenenden",
+     "definition": "weekend"
+    },
+    {
+     "term": "am Wochenende",
+     "definition": "on the weekend"
+    },
+    {
+     "term": "heute",
+     "definition": "today"
+    },
+    {
+     "term": "gestern",
+     "definition": "yesterday"
+    },
+    {
+     "term": "vorgestern",
+     "definition": "the day before yesterday"
+    },
+    {
+     "term": "morgen",
+     "definition": "tomorrow"
+    },
+    {
+     "term": "übermorgen",
+     "definition": "the day after tomorrow"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.17",
+   "title": "17 - Telling time",
+   "cards": [
+    {
+     "term": "die Uhr, die Uhren",
+     "definition": "clock"
+    },
+    {
+     "term": "Entschuldigung, wie viel Uhr ist es?",
+     "definition": "Excuse me, what time is it?"
+    },
+    {
+     "term": "Entschuldigung, wie spät ist es?",
+     "definition": "Excuse me, what time is it?"
+    },
+    {
+     "term": "Es ist zwei Uhr.",
+     "definition": "It's two o'clock."
+    },
+    {
+     "term": "Es ist 14 Uhr.",
+     "definition": "It's two in the afternoon."
+    },
+    {
+     "term": "Es ist Viertel nach acht.",
+     "definition": "It's quarter past eight."
+    },
+    {
+     "term": "Es ist halb drei.",
+     "definition": "It's half past two."
+    },
+    {
+     "term": "Es ist Viertel vor zwölf.",
+     "definition": "It's quarter to twelve."
+    },
+    {
+     "term": "Es ist zwanzig vor zehn.",
+     "definition": "It's twenty to ten."
+    },
+    {
+     "term": "Es ist zehn nach sieben.",
+     "definition": "It's ten past seven."
+    },
+    {
+     "term": "Wir treffen uns um 15 Uhr.",
+     "definition": "We're meeting at 3:00 p.m."
+    },
+    {
+     "term": "die Stunde, die Stunden",
+     "definition": "hour"
+    },
+    {
+     "term": "Das dauert eine halbe Stunde.",
+     "definition": "It takes half an hour."
+    },
+    {
+     "term": "die Minute, die Minuten",
+     "definition": "minute"
+    },
+    {
+     "term": "Es dauert fünf Minuten.",
+     "definition": "It takes five minutes."
+    },
+    {
+     "term": "Das geht von zwei bis drei Uhr.",
+     "definition": "It runs from 2:00 p.m. to 3:00 p.m."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.18",
+   "title": "18 - Daily routine",
+   "cards": [
+    {
+     "term": "morgens",
+     "definition": "in the morning"
+    },
+    {
+     "term": "Ich stehe um acht Uhr auf.",
+     "definition": "I get up at 8:00 a.m."
+    },
+    {
+     "term": "frühstücken (frühstückt, frühstückte, hat gefrühstückt)",
+     "definition": "to have breakfast"
+    },
+    {
+     "term": "Ich putze mir die Zähne.",
+     "definition": "I brush my teeth."
+    },
+    {
+     "term": "Ich dusche täglich.",
+     "definition": "I shower every day."
+    },
+    {
+     "term": "Ich wasche mir die Haare.",
+     "definition": "I wash my hair."
+    },
+    {
+     "term": "Ich ziehe mich an.",
+     "definition": "I get dressed."
+    },
+    {
+     "term": "Um neun Uhr fahre ich zur Arbeit.",
+     "definition": "I go to work at nine o'clock."
+    },
+    {
+     "term": "mittags",
+     "definition": "at noon"
+    },
+    {
+     "term": "die Mittagspause, die Mittagspausen",
+     "definition": "lunch break"
+    },
+    {
+     "term": "Um eins esse ich zu Mittag.",
+     "definition": "I have lunch at one p.m."
+    },
+    {
+     "term": "abends",
+     "definition": "in the evening"
+    },
+    {
+     "term": "Ich mache um 18:30 Uhr Feierabend.",
+     "definition": "I finish work at 6:30 p.m."
+    },
+    {
+     "term": "Ich gehe nach Hause.",
+     "definition": "I go home."
+    },
+    {
+     "term": "nachts",
+     "definition": "at night"
+    },
+    {
+     "term": "Ich gehe um 22 Uhr ins Bett.",
+     "definition": "I go to bed at 10:00 p.m."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.19",
+   "title": "19 - Cancellations",
+   "cards": [
+    {
+     "term": "der Termin, die Termine",
+     "definition": "appointment"
+    },
+    {
+     "term": "Ich hatte einen Termin.",
+     "definition": "I had an appointment."
+    },
+    {
+     "term": "Ich muss den Termin leider absagen.",
+     "definition": "Unfortunately, I have to cancel the appointment."
+    },
+    {
+     "term": "Ich kann leider nicht kommen.",
+     "definition": "Unfortunately, I can't come."
+    },
+    {
+     "term": "Ich schaffe es leider nicht.",
+     "definition": "Unfortunately, I can't make it."
+    },
+    {
+     "term": "Mir ist etwas dazwischengekommen.",
+     "definition": "Something came up."
+    },
+    {
+     "term": "Ich bin krank.",
+     "definition": "I'm sick."
+    },
+    {
+     "term": "Ich habe einen wichtigen Termin.",
+     "definition": "I have an important appointment."
+    },
+    {
+     "term": "Ich habe den Bus verpasst.",
+     "definition": "I missed the bus."
+    },
+    {
+     "term": "Ich komme etwas später.",
+     "definition": "I'm coming a bit later."
+    },
+    {
+     "term": "Es tut mir leid.",
+     "definition": "I'm sorry."
+    },
+    {
+     "term": "Können wir das verschieben?",
+     "definition": "Can we postpone it?"
+    },
+    {
+     "term": "Das ist schade.",
+     "definition": "That's too bad."
+    },
+    {
+     "term": "Das macht nichts.",
+     "definition": "It doesn't matter."
+    },
+    {
+     "term": "Wir machen einen neuen Termin.",
+     "definition": "We'll arrange a new appointment."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.20",
+   "title": "20 - Transportation",
+   "cards": [
+    {
+     "term": "der Nahverkehr (nur Singular)",
+     "definition": "public transportation"
+    },
+    {
+     "term": "der Bus, die Busse",
+     "definition": "bus"
+    },
+    {
+     "term": "Ich fahre mit dem Bus.",
+     "definition": "I take the bus."
+    },
+    {
+     "term": "die U-Bahn, die U-Bahnen",
+     "definition": "subway / metro"
+    },
+    {
+     "term": "Ich nehme die U-Bahn.",
+     "definition": "I take the subway."
+    },
+    {
+     "term": "die Straßenbahn, die Straßenbahnen",
+     "definition": "tram"
+    },
+    {
+     "term": "Die Straßenbahn fährt zum Hauptbahnhof.",
+     "definition": "The tram goes to the main train station."
+    },
+    {
+     "term": "die Haltestelle, die Haltestellen",
+     "definition": "stop"
+    },
+    {
+     "term": "Sie müssen hier einsteigen.",
+     "definition": "You have to get on here. (formal)"
+    },
+    {
+     "term": "Sie müssen hier aussteigen.",
+     "definition": "You have to get off here. (formal)"
+    },
+    {
+     "term": "Sie müssen hier umsteigen.",
+     "definition": "You have to change here. (formal)"
+    },
+    {
+     "term": "das Fahrrad, die Fahrräder (Kurzform: das Rad, die Räder)",
+     "definition": "bike"
+    },
+    {
+     "term": "Ich fahre mit dem Fahrrad.",
+     "definition": "I ride a bike."
+    },
+    {
+     "term": "das Auto, die Autos",
+     "definition": "car"
+    },
+    {
+     "term": "Ich fahre mit dem Auto.",
+     "definition": "I drive a car."
+    },
+    {
+     "term": "das Taxi, die Taxis (alternativ: die Taxe, die Taxen)",
+     "definition": "taxi"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.21",
+   "title": "21 - Traveling",
+   "cards": [
+    {
+     "term": "Ich möchte verreisen.",
+     "definition": "I want to travel."
+    },
+    {
+     "term": "Wohin fährst du?",
+     "definition": "Where are you traveling to?"
+    },
+    {
+     "term": "Ich möchte nach Berlin fahren.",
+     "definition": "I want to go to Berlin."
+    },
+    {
+     "term": "Ich möchte Freunde besuchen.",
+     "definition": "I want to visit friends."
+    },
+    {
+     "term": "der Hauptbahnhof, die Hauptbahnhöfe (Abkürzung: Hbf.)",
+     "definition": "main train station"
+    },
+    {
+     "term": "der Zug, die Züge",
+     "definition": "train"
+    },
+    {
+     "term": "Entschuldigung, fährt der Zug nach Berlin?",
+     "definition": "Excuse me, does the train go to Berlin?"
+    },
+    {
+     "term": "Entschuldigung, wann fährt der Zug?",
+     "definition": "Excuse me, when does the train leave?"
+    },
+    {
+     "term": "Der Zug fährt um 12:30 Uhr.",
+     "definition": "The train leaves at 12:30 p.m."
+    },
+    {
+     "term": "Der Zug hat Verspätung.",
+     "definition": "The train is delayed."
+    },
+    {
+     "term": "die Bahn, die Bahnen",
+     "definition": "train / railway"
+    },
+    {
+     "term": "Die Bahn fährt nach Potsdam.",
+     "definition": "The train goes to Potsdam."
+    },
+    {
+     "term": "der ICE, die ICEs (Abkürzung für: Intercityexpress)",
+     "definition": "Intercity-Express"
+    },
+    {
+     "term": "Der ICE fährt nach München.",
+     "definition": "The ICE goes to Munich."
+    },
+    {
+     "term": "das Flugzeug, die Flugzeuge",
+     "definition": "airplane"
+    },
+    {
+     "term": "Ich fliege nach Ägypten.",
+     "definition": "I'm flying to Egypt."
+    },
+    {
+     "term": "die Fähre, die Fähren",
+     "definition": "ferry"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.22",
+   "title": "22 - A train ticket",
+   "cards": [
+    {
+     "term": "die Fahrkarte, die Fahrkarten",
+     "definition": "ticket"
+    },
+    {
+     "term": "das Ticket, die Tickets (aus dem Englischen)",
+     "definition": "ticket"
+    },
+    {
+     "term": "Entschuldigung, wo kann ich eine Fahrkarte kaufen?",
+     "definition": "Excuse me, where can I buy a ticket?"
+    },
+    {
+     "term": "Entschuldigung, ich brauche ein Ticket nach Berlin.",
+     "definition": "Excuse me, I need a ticket to Berlin."
+    },
+    {
+     "term": "Entschuldigung, wie viel kostet eine Fahrkarte nach München?",
+     "definition": "Excuse me, how much is a ticket to Munich?"
+    },
+    {
+     "term": "einfache Fahrt",
+     "definition": "one-way"
+    },
+    {
+     "term": "hin und zurück",
+     "definition": "round trip"
+    },
+    {
+     "term": "Ich möchte bitte einen Sitzplatz reservieren.",
+     "definition": "I'd like to reserve a seat, please."
+    },
+    {
+     "term": "das Abteil, die Abteile",
+     "definition": "compartment"
+    },
+    {
+     "term": "der Großraumwagen, die Großraumwagen",
+     "definition": "open coach"
+    },
+    {
+     "term": "für die erste Klasse",
+     "definition": "for first class"
+    },
+    {
+     "term": "für die zweite Klasse",
+     "definition": "for second class"
+    },
+    {
+     "term": "am Fenster",
+     "definition": "at the window"
+    },
+    {
+     "term": "am Gang",
+     "definition": "on the aisle"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.23",
+   "title": "23 - In the city",
+   "cards": [
+    {
+     "term": "das Zentrum, die Zentren",
+     "definition": "city center"
+    },
+    {
+     "term": "der Marktplatz, die Marktplätze",
+     "definition": "market square"
+    },
+    {
+     "term": "das Rathaus, die Rathäuser",
+     "definition": "city hall"
+    },
+    {
+     "term": "die Post (nur Singular)",
+     "definition": "post office"
+    },
+    {
+     "term": "Entschuldigung, wo ist die Post?",
+     "definition": "Excuse me, where is the post office?"
+    },
+    {
+     "term": "die Schule, die Schulen",
+     "definition": "school"
+    },
+    {
+     "term": "der Supermarkt, die Supermärkte",
+     "definition": "supermarket"
+    },
+    {
+     "term": "Der Supermarkt ist in der Nähe.",
+     "definition": "The supermarket is nearby."
+    },
+    {
+     "term": "das Kino, die Kinos",
+     "definition": "movie theater"
+    },
+    {
+     "term": "die Bank, die Banken",
+     "definition": "bank"
+    },
+    {
+     "term": "Entschuldigung, gibt es hier eine Bank?",
+     "definition": "Excuse me, is there a bank around here?"
+    },
+    {
+     "term": "der Geldautomat, die Geldautomaten",
+     "definition": "ATM"
+    },
+    {
+     "term": "die Bushaltestelle, die Bushaltestellen",
+     "definition": "bus stop"
+    },
+    {
+     "term": "die öffentliche Toilette, die öffentlichen Toiletten",
+     "definition": "public restroom"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.24",
+   "title": "24 - Giving directions",
+   "cards": [
+    {
+     "term": "Entschuldigung, wie komme ich zum Hauptbahnhof?",
+     "definition": "Excuse me, how do I get to the main train station?"
+    },
+    {
+     "term": "Entschuldigung, kennen Sie diese Adresse?",
+     "definition": "Excuse me, do you know this address? (formal)"
+    },
+    {
+     "term": "geradeaus",
+     "definition": "straight ahead"
+    },
+    {
+     "term": "Gehen Sie geradeaus.",
+     "definition": "Walk straight ahead. (formal)"
+    },
+    {
+     "term": "rechts",
+     "definition": "right"
+    },
+    {
+     "term": "Biegen Sie rechts ab.",
+     "definition": "Turn right. (formal)"
+    },
+    {
+     "term": "links",
+     "definition": "left"
+    },
+    {
+     "term": "die Straße, die Straßen",
+     "definition": "street"
+    },
+    {
+     "term": "Nehmen Sie die nächste Straße links.",
+     "definition": "Take the next street on the left. (formal)"
+    },
+    {
+     "term": "an der Ampel",
+     "definition": "at the traffic light"
+    },
+    {
+     "term": "an der Kreuzung",
+     "definition": "at the intersection"
+    },
+    {
+     "term": "der Meter, die Meter",
+     "definition": "meter"
+    },
+    {
+     "term": "100 Meter",
+     "definition": "100 meters"
+    },
+    {
+     "term": "500 Meter",
+     "definition": "500 meters"
+    },
+    {
+     "term": "zu Fuß",
+     "definition": "on foot"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.25",
+   "title": "25 - Colors",
+   "cards": [
+    {
+     "term": "die Farbe, die Farben",
+     "definition": "color"
+    },
+    {
+     "term": "weiß",
+     "definition": "white"
+    },
+    {
+     "term": "Das ist weiß.",
+     "definition": "That's white."
+    },
+    {
+     "term": "gelb",
+     "definition": "yellow"
+    },
+    {
+     "term": "orange",
+     "definition": "orange"
+    },
+    {
+     "term": "rot",
+     "definition": "red"
+    },
+    {
+     "term": "rosa",
+     "definition": "pink"
+    },
+    {
+     "term": "lila",
+     "definition": "purple"
+    },
+    {
+     "term": "blau",
+     "definition": "blue"
+    },
+    {
+     "term": "hellblau",
+     "definition": "light blue"
+    },
+    {
+     "term": "dunkelblau",
+     "definition": "dark blue"
+    },
+    {
+     "term": "grün",
+     "definition": "green"
+    },
+    {
+     "term": "braun",
+     "definition": "brown"
+    },
+    {
+     "term": "grau",
+     "definition": "gray"
+    },
+    {
+     "term": "schwarz",
+     "definition": "black"
+    },
+    {
+     "term": "bunt (bunter, am buntesten)",
+     "definition": "colorful"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.26",
+   "title": "26 - Meals",
+   "cards": [
+    {
+     "term": "das Essen, die Essen",
+     "definition": "food / meal"
+    },
+    {
+     "term": "Das Essen ist fertig.",
+     "definition": "The food is ready."
+    },
+    {
+     "term": "Ich habe Hunger.",
+     "definition": "I'm hungry."
+    },
+    {
+     "term": "Guten Appetit!",
+     "definition": "Enjoy your meal!"
+    },
+    {
+     "term": "das Frühstück, die Frühstücke",
+     "definition": "breakfast"
+    },
+    {
+     "term": "Wir frühstücken um acht Uhr.",
+     "definition": "We have breakfast at 8:00 a.m."
+    },
+    {
+     "term": "das Mittagessen, die Mittagessen",
+     "definition": "lunch"
+    },
+    {
+     "term": "Um zwölf gibt es Mittagessen.",
+     "definition": "Lunch is at twelve o'clock."
+    },
+    {
+     "term": "das Abendessen, die Abendessen",
+     "definition": "dinner / supper"
+    },
+    {
+     "term": "Wir essen um 20 Uhr zu Abend.",
+     "definition": "We eat dinner at 8:00 p.m."
+    },
+    {
+     "term": "der Nachtisch, die Nachtische (Plural selten)",
+     "definition": "dessert"
+    },
+    {
+     "term": "Was gibt's zum Nachtisch?",
+     "definition": "What's for dessert?"
+    },
+    {
+     "term": "Ich bin satt.",
+     "definition": "I'm full."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.27",
+   "title": "27 - Buying and paying",
+   "cards": [
+    {
+     "term": "Entschuldigung, wo finde ich Waschmittel?",
+     "definition": "Excuse me, where can I find laundry detergent?"
+    },
+    {
+     "term": "Entschuldigung, was kostet das?",
+     "definition": "Excuse me, how much does that cost?"
+    },
+    {
+     "term": "Das kostet 99 Cent.",
+     "definition": "It costs 99 cents."
+    },
+    {
+     "term": "Das macht 10 Euro.",
+     "definition": "That'll be ten euros."
+    },
+    {
+     "term": "Wo ist bitte die Kasse?",
+     "definition": "Where's the checkout, please?"
+    },
+    {
+     "term": "Zahlen Sie bar?",
+     "definition": "Are you paying cash? (formal)"
+    },
+    {
+     "term": "Ich möchte mit Karte zahlen.",
+     "definition": "I would like to pay by card."
+    },
+    {
+     "term": "Wir akzeptieren keine Kreditkarten.",
+     "definition": "We don't accept credit cards."
+    },
+    {
+     "term": "Das ist ein Sonderangebot.",
+     "definition": "That's a special offer."
+    },
+    {
+     "term": "etwas kaufen (kauft, kaufte, hat gekauft)",
+     "definition": "to buy"
+    },
+    {
+     "term": "Ich kaufe Seife.",
+     "definition": "I'm buying soap."
+    },
+    {
+     "term": "Das ist zu teuer.",
+     "definition": "That's too expensive."
+    },
+    {
+     "term": "Möchten Sie eine Tüte?",
+     "definition": "Would you like a bag? (formal)"
+    },
+    {
+     "term": "Bitte sehr.",
+     "definition": "Here you go."
+    },
+    {
+     "term": "Danke schön.",
+     "definition": "Thank you very much."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.28",
+   "title": "28 - Buying groceries",
+   "cards": [
+    {
+     "term": "das Brot, die Brote",
+     "definition": "bread"
+    },
+    {
+     "term": "Ich hätte gerne ein Brot.",
+     "definition": "I would like a loaf of bread."
+    },
+    {
+     "term": "der Käse (nur Singular)",
+     "definition": "cheese"
+    },
+    {
+     "term": "Ich möchte Käse kaufen.",
+     "definition": "I would like to buy some cheese."
+    },
+    {
+     "term": "der Reis (nur Singular)",
+     "definition": "rice"
+    },
+    {
+     "term": "Haben Sie Reis?",
+     "definition": "Do you have rice? (formal)"
+    },
+    {
+     "term": "die Nudel, die Nudeln (meist im Plural)",
+     "definition": "pasta"
+    },
+    {
+     "term": "Wo finde ich Nudeln?",
+     "definition": "Where can I find the pasta?"
+    },
+    {
+     "term": "der Joghurt, die Joghurts",
+     "definition": "yogurt"
+    },
+    {
+     "term": "das Ei, die Eier",
+     "definition": "egg"
+    },
+    {
+     "term": "Ich möchte bitte sechs Eier.",
+     "definition": "I would like six eggs, please."
+    },
+    {
+     "term": "die Butter (nur Singular)",
+     "definition": "butter"
+    },
+    {
+     "term": "die Wurst, die Würste",
+     "definition": "cold cuts / sausage"
+    },
+    {
+     "term": "Ich hätte gerne 100 Gramm Wurst.",
+     "definition": "I would like 100 grams of cold cuts."
+    },
+    {
+     "term": "das Fleisch (nur Singular)",
+     "definition": "meat"
+    },
+    {
+     "term": "Ich möchte ein halbes Kilo Fleisch.",
+     "definition": "I would like half a kilo of meat."
+    },
+    {
+     "term": "das Rindfleisch (nur Singular)",
+     "definition": "beef"
+    },
+    {
+     "term": "das Schweinefleisch (nur Singular)",
+     "definition": "pork"
+    },
+    {
+     "term": "das Hähnchen, die Hähnchen",
+     "definition": "chicken"
+    },
+    {
+     "term": "der Fisch, die Fische",
+     "definition": "fish"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.29",
+   "title": "29 - Buying fruit",
+   "cards": [
+    {
+     "term": "das Obst (nur Singular)",
+     "definition": "fruit"
+    },
+    {
+     "term": "Ich möchte Obst kaufen.",
+     "definition": "I would like to buy some fruit."
+    },
+    {
+     "term": "der Apfel, die Äpfel",
+     "definition": "apple"
+    },
+    {
+     "term": "Ich möchte bitte ein Kilo Äpfel.",
+     "definition": "I would like a kilo of apples, please."
+    },
+    {
+     "term": "die Banane, die Bananen",
+     "definition": "banana"
+    },
+    {
+     "term": "Ein Kilo Bananen, bitte.",
+     "definition": "A kilo of bananas, please."
+    },
+    {
+     "term": "die Orange, die Orangen",
+     "definition": "orange"
+    },
+    {
+     "term": "Fünf Orangen, bitte.",
+     "definition": "Five oranges, please."
+    },
+    {
+     "term": "die Kirsche, die Kirschen",
+     "definition": "cherry"
+    },
+    {
+     "term": "die Pflaume, die Pflaumen",
+     "definition": "plum"
+    },
+    {
+     "term": "die Erdbeere, die Erdbeeren",
+     "definition": "strawberry"
+    },
+    {
+     "term": "die Weintraube, die Weintrauben",
+     "definition": "grape"
+    },
+    {
+     "term": "die Himbeere, die Himbeeren",
+     "definition": "raspberry"
+    },
+    {
+     "term": "die Zitrone, die Zitronen",
+     "definition": "lemon"
+    },
+    {
+     "term": "der Saft, die Säfte",
+     "definition": "juice"
+    },
+    {
+     "term": "der Obstsalat, die Obstsalate",
+     "definition": "fruit salad"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.30",
+   "title": "30 - Buying vegetables",
+   "cards": [
+    {
+     "term": "das Gemüse (nur Singular)",
+     "definition": "vegetables"
+    },
+    {
+     "term": "die Gurke, die Gurken",
+     "definition": "cucumber"
+    },
+    {
+     "term": "Ich möchte zwei Gurken kaufen.",
+     "definition": "I would like to buy two cucumbers."
+    },
+    {
+     "term": "die Tomate, die Tomaten",
+     "definition": "tomato"
+    },
+    {
+     "term": "die Zwiebel, die Zwiebeln",
+     "definition": "onion"
+    },
+    {
+     "term": "Ein Kilo Zwiebeln, bitte.",
+     "definition": "One kilo of onions, please."
+    },
+    {
+     "term": "die Paprika, die Paprika",
+     "definition": "bell pepper"
+    },
+    {
+     "term": "die Möhre, die Möhren",
+     "definition": "carrot"
+    },
+    {
+     "term": "der Kohl (nur Singular)",
+     "definition": "cabbage"
+    },
+    {
+     "term": "der Brokkoli, die Brokkolis (Plural selten)",
+     "definition": "broccoli"
+    },
+    {
+     "term": "der Salat, die Salate",
+     "definition": "lettuce / salad"
+    },
+    {
+     "term": "der Spinat (nur Singular)",
+     "definition": "spinach"
+    },
+    {
+     "term": "das Radieschen, die Radieschen",
+     "definition": "radish"
+    },
+    {
+     "term": "Ich hätte gerne ein Bund Radieschen.",
+     "definition": "I would like a bunch of radishes, please."
+    },
+    {
+     "term": "die Aubergine, die Auberginen",
+     "definition": "eggplant"
+    },
+    {
+     "term": "die Kartoffel, die Kartoffeln",
+     "definition": "potato"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.31",
+   "title": "31 - Beverages",
+   "cards": [
+    {
+     "term": "Was möchtest du trinken?",
+     "definition": "What would you like to drink? (informal)"
+    },
+    {
+     "term": "Was möchten Sie trinken?",
+     "definition": "What would you like to drink? (formal)"
+    },
+    {
+     "term": "der Tee, die Tees",
+     "definition": "tea"
+    },
+    {
+     "term": "Trinkst du Tee?",
+     "definition": "Do you drink tea? (informal)"
+    },
+    {
+     "term": "Trinken Sie Tee?",
+     "definition": "Do you drink tea? (formal)"
+    },
+    {
+     "term": "Ich trinke gerne Tee.",
+     "definition": "I like tea."
+    },
+    {
+     "term": "der Kaffee, die Kaffees",
+     "definition": "coffee"
+    },
+    {
+     "term": "Einen Kaffee, bitte!",
+     "definition": "A coffee, please!"
+    },
+    {
+     "term": "das Wasser (nur Singular)",
+     "definition": "water"
+    },
+    {
+     "term": "das stille Wasser (nur Singular)",
+     "definition": "still water"
+    },
+    {
+     "term": "der Sprudel (nur Singular)",
+     "definition": "sparkling water"
+    },
+    {
+     "term": "die Apfelschorle, die Apfelschorlen",
+     "definition": "apple juice spritzer"
+    },
+    {
+     "term": "Eine Cola, bitte!",
+     "definition": "A cola, please!"
+    },
+    {
+     "term": "das Bier, die Biere",
+     "definition": "beer"
+    },
+    {
+     "term": "der Wein, die Weine",
+     "definition": "wine"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.32",
+   "title": "32 - What I like to eat",
+   "cards": [
+    {
+     "term": "Was isst du gerne?",
+     "definition": "What do you like to eat? (informal)"
+    },
+    {
+     "term": "Ich esse gerne Reis.",
+     "definition": "I like to eat rice."
+    },
+    {
+     "term": "das Lieblingsessen, die Lieblingsessen",
+     "definition": "favorite food"
+    },
+    {
+     "term": "Mein Lieblingsessen ist Pizza.",
+     "definition": "My favorite food is pizza."
+    },
+    {
+     "term": "Ich bin Vegetarier.",
+     "definition": "I'm a vegetarian."
+    },
+    {
+     "term": "Isst du Fleisch?",
+     "definition": "Do you eat meat? (informal)"
+    },
+    {
+     "term": "Ich esse kein Schweinefleisch.",
+     "definition": "I don't eat pork."
+    },
+    {
+     "term": "Trinkst du Alkohol?",
+     "definition": "Do you drink alcohol? (informal)"
+    },
+    {
+     "term": "Nein, ich trinke keinen Alkohol.",
+     "definition": "No, I don't drink alcohol."
+    },
+    {
+     "term": "Ja, ich trinke Alkohol.",
+     "definition": "Yes, I drink alcohol."
+    },
+    {
+     "term": "Das ist süß.",
+     "definition": "It's sweet."
+    },
+    {
+     "term": "Das ist salzig.",
+     "definition": "It's salty."
+    },
+    {
+     "term": "Das ist sauer.",
+     "definition": "It's sour."
+    },
+    {
+     "term": "Schmeckt es dir?",
+     "definition": "Do you like it? (informal)"
+    },
+    {
+     "term": "Ja, sehr gut!",
+     "definition": "Yes, very good!"
+    },
+    {
+     "term": "Das ist lecker.",
+     "definition": "It's delicious."
+    },
+    {
+     "term": "Nein, das schmeckt mir nicht.",
+     "definition": "No, I don't like it."
+    },
+    {
+     "term": "Das schmeckt bitter.",
+     "definition": "It tastes bitter."
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.33",
+   "title": "33 - Clothing I",
+   "cards": [
+    {
+     "term": "die Bluse, die Blusen",
+     "definition": "blouse"
+    },
+    {
+     "term": "das Kleid, die Kleider",
+     "definition": "dress"
+    },
+    {
+     "term": "der Rock, die Röcke",
+     "definition": "skirt"
+    },
+    {
+     "term": "das T-Shirt, die T-Shirts",
+     "definition": "T-shirt"
+    },
+    {
+     "term": "das Hemd, die Hemden",
+     "definition": "shirt"
+    },
+    {
+     "term": "die Hose, die Hosen",
+     "definition": "pants / trousers"
+    },
+    {
+     "term": "der Gürtel, die Gürtel",
+     "definition": "belt"
+    },
+    {
+     "term": "der Pullover, die Pullover (Kurzform: der Pulli, die Pullis)",
+     "definition": "sweater"
+    },
+    {
+     "term": "die Jacke, die Jacken",
+     "definition": "jacket"
+    },
+    {
+     "term": "der Mantel, die Mäntel",
+     "definition": "coat"
+    },
+    {
+     "term": "der Hut, die Hüte",
+     "definition": "hat"
+    },
+    {
+     "term": "die Mütze, die Mützen",
+     "definition": "cap / beanie"
+    },
+    {
+     "term": "das Kopftuch, die Kopftücher",
+     "definition": "headscarf"
+    },
+    {
+     "term": "der Schal, die Schals",
+     "definition": "scarf"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.34",
+   "title": "34 - Clothing II",
+   "cards": [
+    {
+     "term": "der Schuh, die Schuhe",
+     "definition": "shoe"
+    },
+    {
+     "term": "der Stiefel, die Stiefel",
+     "definition": "boot"
+    },
+    {
+     "term": "der Hausschuh, die Hausschuhe",
+     "definition": "slipper"
+    },
+    {
+     "term": "die Socke, die Socken",
+     "definition": "sock"
+    },
+    {
+     "term": "die Strumpfhose, die Strumpfhosen",
+     "definition": "tights / pantyhose"
+    },
+    {
+     "term": "die Unterhose, die Unterhosen",
+     "definition": "underpants"
+    },
+    {
+     "term": "der BH, die BHs (Abkürzung für: Büstenhalter)",
+     "definition": "bra"
+    },
+    {
+     "term": "das Unterhemd, die Unterhemden",
+     "definition": "undershirt"
+    },
+    {
+     "term": "der Schlafanzug, die Schlafanzüge",
+     "definition": "pajamas"
+    },
+    {
+     "term": "Eine Nummer größer, bitte.",
+     "definition": "One size larger, please."
+    },
+    {
+     "term": "Eine Nummer kleiner, bitte.",
+     "definition": "One size smaller, please."
+    },
+    {
+     "term": "Das passt mir nicht.",
+     "definition": "It doesn't fit me."
+    },
+    {
+     "term": "Das ist zu klein.",
+     "definition": "That's too small."
+    },
+    {
+     "term": "Das ist zu groß.",
+     "definition": "That's too big."
+    },
+    {
+     "term": "Das ist zu lang.",
+     "definition": "That's too long."
+    },
+    {
+     "term": "Das ist zu kurz.",
+     "definition": "That's too short."
+    },
+    {
+     "term": "Das steht dir gut.",
+     "definition": "It suits you. (informal)"
+    }
+   ]
+  },
+  {
+   "identifier": "pack.deutschtrainer.35",
+   "title": "35 - At the doctor's",
+   "cards": [
+    {
+     "term": "der Arzt, die Ärzte",
+     "definition": "doctor (male)"
+    },
+    {
+     "term": "die Ärztin, die Ärztinnen",
+     "definition": "doctor (female)"
+    },
+    {
+     "term": "Ich möchte bitte einen Termin.",
+     "definition": "I would like an appointment, please."
+    },
+    {
+     "term": "Ich habe Fieber.",
+     "definition": "I have a fever."
+    },
+    {
+     "term": "Mir ist schwindelig.",
+     "definition": "I feel dizzy."
+    },
+    {
+     "term": "Ich habe Schmerzen.",
+     "definition": "I'm in pain."
+    },
+    {
+     "term": "Wo haben Sie Schmerzen?",
+     "definition": "Where does it hurt? (formal)"
+    },
+    {
+     "term": "Welche Tabletten nehmen Sie?",
+     "definition": "What medication do you take? (formal)"
+    },
+    {
+     "term": "Ich habe Durchfall.",
+     "definition": "I have diarrhea."
+    },
+    {
+     "term": "Ich habe Verstopfung.",
+     "definition": "I'm constipated."
+    },
+    {
+     "term": "Ich habe eine Allergie.",
+     "definition": "I have an allergy."
+    },
+    {
+     "term": "Ich habe Diabetes.",
+     "definition": "I have diabetes."
+    },
+    {
+     "term": "Tut das weh?",
+     "definition": "Does that hurt?"
+    },
+    {
+     "term": "Das tut weh.",
+     "definition": "It hurts."
+    },
+    {
+     "term": "die Blasenentzündung, die Blasenentzündungen",
+     "definition": "bladder infection"
+    },
+    {
+     "term": "Der Hals ist entzündet.",
+     "definition": "The throat is inflamed."
+    },
+    {
+     "term": "die Impfung, die Impfungen",
+     "definition": "vaccination"
+    },
+    {
+     "term": "das Rezept, die Rezepte",
+     "definition": "prescription"
+    },
+    {
+     "term": "die Apotheke, die Apotheken",
+     "definition": "pharmacy"
+    },
+    {
+     "term": "Gute Besserung!",
+     "definition": "Get well soon!"
+    }
+   ]
+  }
+ ]
+}

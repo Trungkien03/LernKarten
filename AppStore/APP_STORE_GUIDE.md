@@ -42,7 +42,7 @@ Bản trên App Store / TestFlight dùng môi trường **Production** của Clo
 1. https://appstoreconnect.apple.com → **Apps** → **+** → **New App**.
 2. Điền:
    - **Platforms:** iOS (thêm macOS sau cũng được — cùng một bản ghi app).
-   - **Name:** `LernKarten` (nếu bị trùng, thử `LernKarten – Từ vựng tiếng Đức`).
+   - **Name:** `LernKarten` (nếu bị trùng, thử `LernKarten – Thẻ ghi nhớ`).
    - **Primary Language:** Vietnamese.
    - **Bundle ID:** `com.trungkien.LernKarten`.
    - **SKU:** `lernkarten-ios-001` (mã nội bộ, tuỳ ý).
@@ -67,7 +67,7 @@ Chờ 5–30 phút để Apple xử lý build (có email báo).
 ## Bước 5 — Thông tin trang App Store
 
 ### App Information
-- **Subtitle:** `Học từ vựng tiếng Đức`
+- **Subtitle:** `Thẻ ghi nhớ học từ vựng`
 - **Category:** Primary **Education**, Secondary **Reference**.
 - **Content Rights:** xem lưu ý về bản quyền ở cuối tài liệu trước khi trả lời.
 - **Age Rating:** trả lời "None/No" cho tất cả → **4+**.
@@ -82,9 +82,9 @@ Chờ 5–30 phút để Apple xử lý build (có email báo).
 ### Trang phiên bản 1.0 (iOS App → 1.0 Prepare for Submission)
 - **Screenshots:** kéo toàn bộ ảnh trong `AppStore/iPhone-6.9/` vào ô **iPhone 6.9" Display** (hoặc `AppStore/iPhone-6.3/` vào ô **iPhone 6.1"/6.3"**), ảnh trong `AppStore/iPad/` vào ô **iPad 13" Display**. Kéo để sắp xếp thứ tự (3 ảnh đầu quan trọng nhất).
 - **Promotional Text** (170 ký tự, sửa được bất cứ lúc nào không cần duyệt):
-  > Học từ vựng tiếng Đức với thẻ ghi nhớ, trắc nghiệm, viết chính tả, ghép thẻ và kiểm tra. Có phát âm, thống kê tiến độ và đồng bộ iCloud.
+  > Học từ vựng của bất kỳ ngôn ngữ nào với thẻ ghi nhớ, trắc nghiệm, viết chính tả, ghép thẻ và kiểm tra. Có phát âm, thống kê tiến độ và đồng bộ iCloud.
 - **Description:**
-  > LernKarten giúp bạn học từ vựng tiếng Đức (và bất kỳ ngôn ngữ nào) bằng thẻ ghi nhớ — nhanh, gọn, không quảng cáo.
+  > LernKarten giúp bạn học từ vựng của bất kỳ ngôn ngữ nào bằng thẻ ghi nhớ. Bạn tự tạo hoặc nhập nội dung muốn học. Không tài khoản, không quảng cáo.
   >
   > 5 CHẾ ĐỘ HỌC
   > • Thẻ ghi nhớ: lật, vuốt, trộn thẻ; tự nhớ thẻ bạn đang xem dở.
@@ -110,9 +110,9 @@ Chờ 5–30 phút để Apple xử lý build (có email báo).
   > • Không tài khoản, không quảng cáo, không thu thập dữ liệu.
   > • Giao diện tiếng Việt và tiếng Anh, hỗ trợ Dark Mode.
   >
-  > Có sẵn bộ 1.192 từ vựng tiếng Đức kèm câu ví dụ để bắt đầu ngay.
+  > Có sẵn dữ liệu mẫu tiếng Đức (1.192 từ kèm câu ví dụ và 35 bài theo chủ đề) để thử ngay.
 - **Keywords** (≤ 100 ký tự, cách nhau bằng dấu phẩy, không cách):
-  `tiếng Đức,từ vựng,flashcard,thẻ ghi nhớ,học tiếng Đức,German,Deutsch,vocabulary,ngoại ngữ,A1,B1`
+  `từ vựng,flashcard,thẻ ghi nhớ,ngoại ngữ,học từ,vocabulary,tiếng Anh,tiếng Đức,German,ôn thi,quiz`
   > Không đưa tên app khác (ví dụ Quizlet) vào keywords — Apple sẽ từ chối.
 - **Support URL:** `https://trungkien03.github.io/LernKarten/support.html`
 - **Marketing URL:** `https://trungkien03.github.io/LernKarten/` (tuỳ chọn).
@@ -136,7 +136,8 @@ Bấm **Add for Review** → **Submit to App Review**. Thường duyệt trong 2
 
 ## Lưu ý quan trọng trước khi gửi
 
-1. **Bản quyền nội dung có sẵn (Guideline 5.2):** app đi kèm thư mục **"Deutschtrainer"** (15 bài) và bộ **1.192 từ Lektion 01–62**. Nếu các danh sách này chép từ ứng dụng/giáo trình của bên khác (ví dụ ứng dụng Deutschtrainer của Goethe-Institut, hoặc sách giáo khoa), Apple có thể từ chối vì nội dung/tên thương hiệu của bên thứ ba. An toàn nhất: chỉ giữ nội dung bạn tự soạn hoặc có quyền dùng, và đổi tên thư mục thành tên chung chung (ví dụ "Tiếng Đức giao tiếp A1"). Ở mục **Content Rights**, chỉ chọn "Yes, I have the rights" khi đúng là như vậy.
+1. **Dữ liệu mẫu (Guideline 5.2):** app đi kèm thư mục **"Tiếng Đức theo chủ đề"** (35 bài, 581 thẻ) và bộ **1.192 từ Lektion 01–62**. Từ build 2, thư mục này không còn dùng tên "Deutschtrainer"; máy đã cài bản cũ sẽ tự đổi tên và nhận thêm bài 16–35. Ở mục **Content Rights**, chỉ chọn "Yes, I have the rights" khi đúng là như vậy.
+   Nếu bị hỏi thêm thông tin (Guideline 2.1), dùng nội dung soạn sẵn trong [APP_REVIEW_REPLY.md](APP_REVIEW_REPLY.md).
 2. **Chữ "Quizlet" trong app:** màn Nhập dữ liệu có dòng gợi ý "Dán dữ liệu từ Quizlet, Word…" (thấy trong ảnh iPhone số 10 và ảnh iPad số 7). Thường không sao vì chỉ mô tả định dạng tương thích, nhưng nếu reviewer yêu cầu bỏ tên app khác, chỉ cần sửa dòng đó và bỏ ảnh nhập dữ liệu.
 3. **Ảnh chụp** dùng dữ liệu demo (tiến độ, biểu đồ) được tạo bởi chế độ chụp ảnh chỉ có trong bản Debug — hợp lệ vì đó là giao diện thật của app.
 4. **macOS:** nếu muốn phát hành bản Mac cùng lúc, thêm nền tảng macOS trong App Store Connect (**+** cạnh "iOS App" ở thanh bên), archive với đích **Any Mac (Apple Silicon, Intel)** và upload như Bước 3, rồi kéo ảnh trong `AppStore/Mac/` vào ô screenshots của trang macOS. Phần mô tả, từ khoá… có thể dán giống bản iOS.

@@ -6,9 +6,11 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case system
     case vietnamese = "vi"
     case english = "en"
+    case german = "de"
+    case japanese = "ja"
 
     /// Languages the app ships translations for, in the order used to match system preferences.
-    static let supportedLanguageCodes = ["vi", "en"]
+    static let supportedLanguageCodes = ["vi", "en", "de", "ja"]
 
     var id: String { rawValue }
 
@@ -18,6 +20,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .system: String(localized: "Theo hệ thống", bundle: .appLanguage)
         case .vietnamese: "Tiếng Việt"
         case .english: "English"
+        case .german: "Deutsch"
+        case .japanese: "日本語"
         }
     }
 

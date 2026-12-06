@@ -2,7 +2,8 @@ import SwiftUI
 
 struct TestSetupView: View {
     let availableCardCount: Int
-    let starredCardCount: Int
+    /// `nil` hides the "starred only" option (the Review list has only starred cards).
+    let starredCardCount: Int?
     @Binding var configuration: TestConfiguration
     let onStart: () -> Void
 
@@ -18,7 +19,9 @@ struct TestSetupView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                Toggle("Chỉ dùng thẻ gắn sao (\(starredCardCount))", isOn: $configuration.isStarredOnly)
+                if let starredCardCount {
+                    Toggle("Chỉ dùng thẻ gắn sao (\(starredCardCount))", isOn: $configuration.isStarredOnly)
+                }
             } header: {
                 Text("Cài đặt bài kiểm tra")
             }
@@ -66,7 +69,7 @@ struct TestSetupView: View {
     }
 
     private var maximumQuestionCount: Int {
-        configuration.isStarredOnly ? starredCardCount : availableCardCount
+        configuration.isStarredOnly ? (starredCardCount ?? availableCardCount) : availableCardCount
     }
 
     private func binding(for questionType: TestQuestionType) -> Binding<Bool> {

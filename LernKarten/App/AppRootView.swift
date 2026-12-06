@@ -5,7 +5,7 @@ import SwiftUI
 /// Sidebar (library) + detail (selected study set).
 /// Shows both columns on iPad, Mac and large foldable screens; collapses to a stack on iPhone.
 struct AppRootView: View {
-    @State private var selectedStudySet: StudySet?
+    @State private var selection: SidebarItem?
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \StudySet.updatedAt, order: .reverse) private var studySets: [StudySet]
@@ -19,15 +19,21 @@ struct AppRootView: View {
 
     var body: some View {
         NavigationSplitView {
-            LibraryView(selectedStudySet: $selectedStudySet)
+            LibraryView(selection: $selection)
                 .navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 380)
         } detail: {
-            if let selectedStudySet {
+            switch selection {
+            case .studySet(let selectedStudySet):
                 NavigationStack {
                     StudySetDetailView(studySet: selectedStudySet)
                 }
                 .id(selectedStudySet.persistentModelID)
-            } else {
+            case .review:
+                NavigationStack {
+                    ReviewListView()
+                }
+                .id("review")
+            case nil:
                 ContentUnavailableView(
                     String(localized: "Chọn một học phần", bundle: .appLanguage),
                     systemImage: "rectangle.on.rectangle.angled",
@@ -39,7 +45,7 @@ struct AppRootView: View {
         #if DEBUG
         .onAppear {
             if ScreenshotDemoData.screen?.needsStudySet == true {
-                selectedStudySet = ScreenshotDemoData.featuredStudySet(in: modelContext)
+                selection = ScreenshotDemoData.featuredStudySet(in: modelContext).map(SidebarItem.studySet)
             }
         }
         #endif
@@ -69,15 +75,15 @@ extension AppRootView {
     private func mergeSyncedDuplicates() {
         guard StudySetDeduplicator.mergeDuplicates(in: modelContext) > 0 else { return }
         // The selected set may have been the duplicate that was merged away.
-        if selectedStudySet?.modelContext == nil || selectedStudySet?.isDeleted == true {
-            selectedStudySet = nil
+        if let selectedStudySet = selection?.studySet, selectedStudySet.modelContext == nil || selectedStudySet.isDeleted {
+            selection = nil
         }
         selectMostRecentSetIfDetailIsEmpty()
     }
 
     private func selectMostRecentSetIfDetailIsEmpty() {
-        guard isShowingBothColumns, selectedStudySet == nil else { return }
-        selectedStudySet = studySets.first
+        guard isShowingBothColumns, selection == nil else { return }
+        selection = studySets.first.map(SidebarItem.studySet)
     }
 }
 

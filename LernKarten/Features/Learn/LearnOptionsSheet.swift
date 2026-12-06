@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LearnOptionsSheet: View {
     @State var options: LearnOptions
+    var offersStarredOnly = true
     let onApply: (LearnOptions) -> Void
     let onResetProgress: () -> Void
 
@@ -31,7 +32,9 @@ struct LearnOptionsSheet: View {
                 }
                 Section {
                     Stepper("Số thẻ mỗi vòng: \(options.roundSize)", value: $options.roundSize, in: LearnOptions.roundSizeRange)
-                    Toggle("Chỉ học thẻ gắn sao", isOn: $options.isStarredOnly)
+                    if offersStarredOnly {
+                        Toggle("Chỉ học thẻ gắn sao", isOn: $options.isStarredOnly)
+                    }
                 }
                 Section {
                     Button("Đặt lại tiến độ học", role: .destructive) {

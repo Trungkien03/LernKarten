@@ -139,10 +139,15 @@ struct SettingsView: View {
                 LabeledContent("Số thẻ mỗi vòng Học", value: "\(learnRoundSize)")
             }
             Toggle("Trộn thẻ mặc định", isOn: $isShuffleByDefaultEnabled)
+            NavigationLink {
+                StudyModeSettingsView()
+            } label: {
+                Label("Tùy chọn Học, Viết, Ghép thẻ, Kiểm tra", systemImage: "slider.horizontal.3")
+            }
         } header: {
             Text("Học tập")
         } footer: {
-            Text("Áp dụng khi bắt đầu một phiên học mới.")
+            Text("Áp dụng khi bắt đầu một phiên học mới. Phiên đang làm dở giữ nguyên tùy chọn cũ.")
         }
     }
 
@@ -225,6 +230,8 @@ struct SettingsView: View {
             studySet.resetLearningProgress()
             studySet.bestMatchDuration = nil
         }
+        StudyResumeStore.clearAll()
+        UserDefaults.standard.removeObject(forKey: StudySource.reviewBestMatchKey)
         dataActionMessage = String(localized: "Đã đặt lại tiến độ của \(allStudySets.count) học phần.", bundle: .appLanguage)
     }
 

@@ -1,15 +1,17 @@
 import SwiftUI
 
 struct MatchView: View {
-    @Bindable var studySet: StudySet
+    private let source: StudySource
     @State private var game: MatchGame
     @State private var isNewBestTime = false
+    @State private var bestMatchDuration: Double?
 
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: Spacing.small)]
 
-    init(studySet: StudySet) {
-        self.studySet = studySet
-        _game = State(initialValue: MatchGame(cards: studySet.orderedCards))
+    init(source: StudySource) {
+        self.source = source
+        _game = State(initialValue: MatchGame(source: source))
+        _bestMatchDuration = State(initialValue: source.bestMatchDuration)
     }
 
     var body: some View {
@@ -53,13 +55,14 @@ struct MatchView: View {
         StudyCompletionView(
             systemImage: "square.grid.3x2.fill",
             title: String(localized: "Sẵn sàng chơi?", bundle: .appLanguage),
-            message: game.hasEnoughCards
-                ? String(localized: "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể. Mỗi lần ghép sai bị cộng 1 giây.", bundle: .appLanguage)
-                : String(localized: "Cần ít nhất 2 thẻ để chơi Ghép thẻ.", bundle: .appLanguage)
+            message: readyMessage
         ) {
-            if let bestMatchDuration = studySet.bestMatchDuration {
+            if let bestMatchDuration {
                 Text("Kỷ lục: \(bestMatchDuration.stopwatchText)")
                     .font(.headline)
+            }
+            if game.hasEnoughCards, game.playedCardCount > 0 {
+                deckProgress
             }
             Button("Bắt đầu") { withMotionAwareAnimation { game.start() } }
                 .buttonStyle(.borderedProminent)
@@ -105,14 +108,53 @@ struct MatchView: View {
                 ? String(localized: "Kỷ lục mới! 🎉", bundle: .appLanguage)
                 : String(localized: "Kỷ lục của bạn: \(bestTimeText)", bundle: .appLanguage)
         ) {
-            Button("Chơi lại") { withMotionAwareAnimation { game.start() } }
-                .buttonStyle(.borderedProminent)
-                .keyboardShortcut(.defaultAction)
+            if game.totalCardCount > game.pairCount {
+                deckProgress
+            }
+            Button {
+                withMotionAwareAnimation { game.start() }
+            } label: {
+                if game.playedCardCount >= game.totalCardCount {
+                    Text("Chơi lại")
+                } else {
+                    Text("Ván tiếp theo")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .keyboardShortcut(.defaultAction)
+        }
+    }
+
+    private var readyMessage: String {
+        guard game.hasEnoughCards else {
+            return String(localized: "Cần ít nhất 2 thẻ để chơi Ghép thẻ.", bundle: .appLanguage)
+        }
+        return game.hasPenalty
+            ? String(localized: "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể. Mỗi lần ghép sai bị cộng 1 giây.", bundle: .appLanguage)
+            : String(localized: "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể.", bundle: .appLanguage)
+    }
+
+    /// How far the games have gone through the whole deck, e.g. "Đã ghép 12/40 thẻ".
+    private var deckProgress: some View {
+        VStack(spacing: Spacing.xSmall) {
+            Text("Đã ghép \(game.playedCardCount)/\(game.totalCardCount) thẻ")
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(.secondary)
+            StudyProgressBar(
+                segments: [.init(value: game.playedCardCount, color: .green)],
+                total: game.totalCardCount
+            )
+            .frame(maxWidth: 240)
+            if game.playedCardCount > 0, game.phase == .ready {
+                Button("Bắt đầu lại từ đầu bộ thẻ") { withMotionAwareAnimation { game.resetDeckProgress() } }
+                    .font(.subheadline)
+                    .buttonStyle(.borderless)
+            }
         }
     }
 
     private var bestTimeText: String {
-        studySet.bestMatchDuration?.stopwatchText ?? "—"
+        bestMatchDuration?.stopwatchText ?? "—"
     }
 
     private func displayState(for tile: MatchTile) -> MatchTileView.DisplayState {
@@ -124,10 +166,11 @@ struct MatchView: View {
 
     private func saveBestTime() {
         guard let finalDuration = game.finalDuration else { return }
-        if let bestMatchDuration = studySet.bestMatchDuration, bestMatchDuration <= finalDuration {
+        if let bestMatchDuration, bestMatchDuration <= finalDuration {
             isNewBestTime = false
         } else {
-            studySet.bestMatchDuration = finalDuration
+            source.bestMatchDuration = finalDuration
+            bestMatchDuration = finalDuration
             isNewBestTime = true
         }
     }

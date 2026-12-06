@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// A ready-made folder of study sets shipped inside the app (e.g. "Deutschtrainer").
+/// A ready-made folder of study sets shipped inside the app (e.g. "Tiếng Đức theo chủ đề").
 struct BundledVocabularyPack: Decodable {
     struct StudySetContent: Decodable {
         let identifier: String
@@ -11,6 +11,10 @@ struct BundledVocabularyPack: Decodable {
 
     let folderName: String
     let folderIdentifier: String
+    /// Raised when a pack gains sets or is renamed, so devices that installed an older version update it once.
+    let version: Int?
+    /// Names this pack's folder had in older versions; a folder still carrying one of them is renamed.
+    let previousFolderNames: [String]?
     let studySets: [StudySetContent]
 }
 
@@ -31,7 +35,7 @@ extension ParsedCard: Decodable {
 
 /// Installs bundled packs once per device and knows how many cards each bundled set should have.
 enum BundledContent {
-    private static let packResourceNames = ["Deutschtrainer"]
+    private static let packResourceNames = ["GermanByTopic"]
     private static let installedDefaultsKeyPrefix = "didInstallPack."
 
     static let packs: [BundledVocabularyPack] = packResourceNames.compactMap(loadPack)
@@ -48,12 +52,13 @@ enum BundledContent {
             .cards.count
     }
 
-    /// Adds each pack the first time this device runs a version that contains it.
+    /// Adds each pack (or a newer version of it) the first time this device runs an app version that contains it.
     /// Sets and folders already present (for example synced from another device) are reused, not duplicated.
     @MainActor
     static func installPacksIfNeeded(into context: ModelContext, defaults: UserDefaults = .standard) {
         for pack in packs {
-            let defaultsKey = installedDefaultsKeyPrefix + pack.folderIdentifier
+            let version = pack.version ?? 1
+            let defaultsKey = installedDefaultsKeyPrefix + pack.folderIdentifier + (version > 1 ? ".v\(version)" : "")
             guard !defaults.bool(forKey: defaultsKey) else { continue }
             install(pack, into: context)
             defaults.set(true, forKey: defaultsKey)
@@ -67,6 +72,10 @@ enum BundledContent {
         let existingFolder = try? context.fetch(FetchDescriptor<StudyFolder>(
             predicate: #Predicate { $0.sourceIdentifier == folderIdentifier }
         )).first
+        // Keep a name the user chose; only replace the pack's own old name.
+        if let existingFolder, pack.previousFolderNames?.contains(existingFolder.name) == true {
+            existingFolder.name = pack.folderName
+        }
         let folder = existingFolder ?? {
             let newFolder = LibraryOrganizer.createFolder(named: pack.folderName, in: nil, context: context)
             newFolder.sourceIdentifier = folderIdentifier
