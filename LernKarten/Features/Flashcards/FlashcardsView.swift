@@ -22,8 +22,10 @@ struct FlashcardsView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
 
-    init(source: StudySource) {
-        _deck = State(initialValue: FlashcardDeck(source: source))
+    /// The deck is created once when the screen opens (see `StudyModeDestination`):
+    /// creating it remembers the position on the study set, so it must not run on every redraw.
+    init(deck: FlashcardDeck) {
+        _deck = State(initialValue: deck)
     }
 
     /// Short screens (iPhone landscape, small cover displays) put the controls beside the card.

@@ -7,15 +7,20 @@ struct WriteView: View {
     @State private var hapticTrigger = HapticTrigger()
     private let offersStarredOnly: Bool
 
-    init(source: StudySource) {
+    /// `session` comes from `makeSession(for:)`, created once when the screen opens.
+    init(source: StudySource, session: WriteSession) {
         offersStarredOnly = source.offersStarredOnly
+        _session = State(initialValue: session)
+    }
+
+    static func makeSession(for source: StudySource) -> WriteSession {
         let session = WriteSession(source: source)
         #if DEBUG
         if ScreenshotDemoData.isShowing(.write), let card = session.currentCard {
             session.answerText = session.direction.answer(for: card)
         }
         #endif
-        _session = State(initialValue: session)
+        return session
     }
 
     var body: some View {

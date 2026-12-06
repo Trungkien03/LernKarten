@@ -8,9 +8,10 @@ struct MatchView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: Spacing.small)]
 
-    init(source: StudySource) {
+    /// `game` is created once when the screen opens (see `StudyModeDestination`).
+    init(source: StudySource, game: MatchGame) {
         self.source = source
-        _game = State(initialValue: MatchGame(source: source))
+        _game = State(initialValue: game)
         _bestMatchDuration = State(initialValue: source.bestMatchDuration)
     }
 

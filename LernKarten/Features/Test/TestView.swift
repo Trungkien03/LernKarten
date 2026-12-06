@@ -12,9 +12,8 @@ struct TestView: View {
 
     /// Opens an unfinished test of this source where it was left; otherwise shows the setup
     /// with the defaults from Settings.
-    init(source: StudySource) {
+    init(source: StudySource, resumedSession: TestSession?) {
         self.source = source
-        let resumedSession = TestSession.resumed(cards: source.cards, resumeKey: source.resumeKey)
         _configuration = State(initialValue: resumedSession?.configuration ?? StudyModeSettings.testConfiguration)
         _session = State(initialValue: resumedSession)
         _isShowingResumeNotice = State(initialValue: resumedSession != nil)

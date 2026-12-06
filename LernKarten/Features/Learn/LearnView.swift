@@ -8,8 +8,13 @@ struct LearnView: View {
     @State private var hapticTrigger = HapticTrigger()
     private let source: StudySource
 
-    init(source: StudySource) {
+    /// `session` comes from `makeSession(for:)`, created once when the screen opens.
+    init(source: StudySource, session: LearnSession) {
         self.source = source
+        _session = State(initialValue: session)
+    }
+
+    static func makeSession(for source: StudySource) -> LearnSession {
         let session = LearnSession(source: source)
         #if DEBUG
         if ScreenshotDemoData.isShowing(.learn) {
@@ -18,7 +23,7 @@ struct LearnView: View {
             session.update(options: multipleChoiceOnly)
         }
         #endif
-        _session = State(initialValue: session)
+        return session
     }
 
     var body: some View {
