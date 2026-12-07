@@ -349,13 +349,10 @@ struct LibraryView: View {
         ContentUnavailableView {
             Label("Chưa có học phần", systemImage: "books.vertical")
         } description: {
-            Text("Nhập từ vựng giống Quizlet hoặc tải bộ từ vựng mẫu.")
+            Text("Nhập từ vựng giống Quizlet hoặc tạo học phần mới.")
         } actions: {
             Button("Nhập dữ liệu") { activeSheet = .importStudySet(nil) }
                 .buttonStyle(.borderedProminent)
-            Button("Tải dữ liệu mẫu") {
-                selection = SampleDataSeeder.insertSampleSet(into: modelContext).map(SidebarItem.studySet)
-            }
         }
     }
 

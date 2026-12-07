@@ -20,7 +20,7 @@
   <img src="AppStore/Mac/01.png" width="860" alt="LernKarten trên Mac">
 </p>
 
-App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. Để thử ngay, app có sẵn dữ liệu mẫu tiếng Đức: bộ 1.192 từ có câu ví dụ và thư mục "Tiếng Đức theo chủ đề" gồm 35 bài (581 thẻ).
+App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. App khởi động với thư viện trống. Dữ liệu mẫu tiếng Đức nằm trong thư mục [`SampleData/`](SampleData/), dạng file nhập được ngay bằng **Nhập từ văn bản / tệp**: bộ 1.192 từ có câu ví dụ và "Tiếng Đức theo chủ đề" gồm 35 bài (581 thẻ).
 
 [Chính sách quyền riêng tư](https://trungkien03.github.io/LernKarten/privacy.html) · [Hỗ trợ](https://trungkien03.github.io/LernKarten/support.html)
 

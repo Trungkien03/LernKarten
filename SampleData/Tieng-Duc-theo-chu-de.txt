@@ -1,0 +1,650 @@
+# 1 - Introducing yourself
+der Name, die Namen	tên, họ tên (nói chung) — VD: Wie schreibt man Ihren Namen?
+der Vorname, die Vornamen	tên gọi (đứng trước họ) — VD: Mein Vorname ist Nico.
+der Nachname, die Nachnamen	họ (tên gia đình) — VD: Wie ist Ihr Nachname?
+Wie ist dein Name?	Tên của bạn là gì? (thân mật) — VD: Hallo, wie ist dein Name?
+Wie ist Ihr Name?	Tên của Ngài là gì? (trang trọng) — VD: Guten Tag, wie ist Ihr Name?
+Mein Name ist Philipp.	Tên của tôi là Philipp. — VD: Mein Name ist Philipp und ich komme aus Berlin.
+Wie heißen Sie?	Ngài tên là gì? (trang trọng) — VD: Wie heißen Sie bitte?
+Wie heißt du?	Bạn tên là gì? (thân mật) — VD: Hallo! Wie heißt du?
+Ich heiße Franziska.	Tôi tên là Franziska. — VD: Ich heiße Franziska und wohne hier.
+Wie ist dein Nachname?	Họ của bạn là gì? (thân mật) — VD: Wie ist dein Nachname? - Mein Nachname ist Müller.
+Wie ist Ihr Nachname?	Họ của Ngài là gì? (trang trọng) — VD: Wie ist Ihr Nachname? - Mein Nachname ist Neumann.
+Mein Nachname ist Neumann.	Họ của tôi là Neumann. — VD: Guten Tag, mein Nachname ist Neumann.
+Wer sind Sie?	Ngài là ai? (trang trọng) — VD: Guten Abend, wer sind Sie bitte?
+Wer bist du?	Bạn là ai? (thân mật) — VD: Wer bist du? - Ich bin ein Freund von Max.
+Ich bin Franziska.	Tôi là Franziska. — VD: Hallo, ich bin Franziska.
+
+# 2 - In a Conversation
+Ja.	Vâng, có, đúng vậy — VD: Ja, ich komme gerne mit.
+Nein.	Không, không phải — VD: Nein, ich trinke keinen Kaffee.
+Okay.	Được rồi, ổn (từ tiếng Anh) — VD: Treffen wir uns um 8 Uhr? - Okay!
+Entschuldigung!	Xin lỗi! — VD: Entschuldigung, wo ist der Bahnhof?
+Danke. (Danke schön. / Danke sehr.)	Cảm ơn bạn / Cảm ơn Ngài — VD: Danke für deine Hilfe!
+Vielen Dank.	Cảm ơn rất nhiều, xin chân thành cảm ơn — VD: Vielen Dank für das Geschenk!
+Bitte.	Không có chi / Xin mời / Làm ơn — VD: Danke schön! - Bitte!
+Gerne.	Rất sẵn lòng, vui lòng — VD: Möchtest du noch Kuchen? - Gerne!
+Gern geschehen.	Không có chi đâu (đáp lại lời cảm ơn) — VD: Vielen Dank für die Hilfe! - Gern geschehen!
+Kein Problem.	Không có vấn đề gì cả! — VD: Ich bin etwas spät. - Kein Problem!
+Das macht nichts!	Không sao đâu! / Không hề gì! — VD: Tut mir leid! - Das macht nichts!
+Herzlichen Glückwunsch!	Xin nhiệt liệt chúc mừng! — VD: Herzlichen Glückwunsch zum Geburtstag!
+Viel Glück!	Chúc may mắn! — VD: Viel Glück bei der Prüfung!
+Ich freue mich!	Tôi thấy rất vui / Tôi rất mừng! — VD: Du kommst morgen? Ich freue mich!
+Das ist toll!	Điều đó thật tuyệt vời! — VD: Wir haben Urlaub. - Das ist toll!
+Achtung!	Coi chừng! / Chú ý! / Cẩn thận! — VD: Achtung, der Zug fährt ein!
+Auf keinen Fall!	Tuyệt đối không! / Không đời nào! — VD: Gehst du bei Regen spazieren? - Auf keinen Fall!
+Das geht leider nicht.	Điều đó tiếc là không được / Không thể thực hiện được — VD: Das geht leider nicht, ich habe keine Zeit.
+
+# 3 - Greeting and Parting
+Hallo!	Xin chào! (thân mật) — VD: Hallo! Wie geht es dir?
+Hi!	Chào! (thân mật, từ mượn tiếng Anh) — VD: Hi! Schön, dich zu sehen!
+Guten Tag!	Xin chào! (trang trọng/ban ngày) — VD: Guten Tag! Kann ich Ihnen helfen?
+Hallo, Herr Richter!	Chào ông Richter! — VD: Hallo, Herr Richter! Einen schönen Tag noch.
+Hallo, Anna!	Chào Anna! — VD: Hallo, Anna! Gehen wir heute zusammen essen?
+Guten Morgen, Peter!	Chào buổi sáng, Peter! — VD: Guten Morgen, Peter! Hast du gut geschlafen?
+Guten Tag, Frau Steller!	Chào bà Steller! — VD: Guten Tag, Frau Steller! Haben Sie kurz Zeit?
+Guten Abend, Herr Richter!	Kính chào buổi tối, ông Richter! — VD: Guten Abend, Herr Richter! Herzlich willkommen.
+Gute Nacht, Anna!	Chúc ngủ ngon, Anna! — VD: Schlaf gut und gute Nacht, Anna!
+Bis morgen!	Hẹn gặp lại ngày mai! — VD: Ich gehe jetzt nach Hause. Bis morgen!
+Auf Wiedersehen!	Tạm biệt! (trang trọng, gặp trực tiếp) — VD: Vielen Dank und auf Wiedersehen!
+Bis bald!	Hẹn sớm gặp lại! — VD: Tschüss, bis bald!
+Tschüss!	Tạm biệt! (thân mật) — VD: Tschüss! Wir sehen uns am Wochenende.
+
+# 4 - How are you?
+Wie geht es dir?	How are you?
+Wie geht es Ihnen?	How are you? (formal)
+Mir geht es gut, danke.	I'm fine, thank you.
+Mir geht es nicht so gut.	I'm not so well.
+Mir geht es schlecht.	I'm not doing well.
+Ich bin glücklich.	I'm happy.
+Ich bin müde.	I'm tired.
+Ich bin krank.	I'm sick.
+Ich bin erkältet.	I have a cold.
+Ich bin gestresst.	I'm stressed out.
+Ich bin sauer.	I'm angry.
+Ich bin traurig.	I'm sad.
+Ich brauche Hilfe.	I need help.
+
+# 5 - Where are you from?
+Woher kommst du?	Where are you from?
+Woher kommen Sie?	Where are you from? (formal)
+Ich komme aus Russland.	I'm from Russia.
+Wir kommen aus der Türkei.	We're from Turkey.
+Ich komme aus der Nähe von Berlin.	I come from near Berlin.
+das Land, die Länder	country
+die Stadt, die Städte	city
+Wo ist das?	Where is that?
+Das ist eine Stadt in Deutschland.	It's a city in Germany.
+Herzlich willkommen!	Welcome!
+(das) Asien	Asia
+(das) Europa	Europe
+(das) Afrika	Africa
+(das) Nordamerika	North America
+(das) Südamerika	South America
+(das) Australien	Australia
+
+# 6 - Place of residence
+Wo wohnst du?	Where do you live?
+Wo wohnen Sie?	Where do you live? (formal)
+Ich wohne in Berlin.	I live in Berlin.
+Das liegt in Ostdeutschland.	That is in eastern Germany.
+Wir wohnen in einem Dorf.	We live in a village.
+Ich wohne auf dem Land.	I live in the country.
+Wo ist das?	Where is that?
+Das ist in Bayern.	It's in Bavaria.
+das Bundesland, die Bundesländer	German state
+Wie ist die Adresse?	What's the address?
+Die Adresse ist: …	The address is …
+Ich wohne in der Bahnhofstraße.	I live on Bahnhofstraße.
+Ich wohne bei Freunden.	I live with friends.
+
+# 7 - My family
+Wer ist das?	Who is that?
+die Familie, die Familien	family
+Das ist meine Familie.	That's my family.
+die Eltern	parents
+die Mutter, die Mütter	mother
+der Vater, die Väter	father
+das Kind, die Kinder	child
+Ich habe keine Kinder.	I don't have any children.
+die Tochter, die Töchter	daughter
+der Sohn, die Söhne	son
+Ich habe zwei Söhne.	I have two sons.
+die Schwester, die Schwestern	sister
+der Bruder, die Brüder	brother
+die Großmutter, die Großmütter	grandmother
+der Großvater, die Großväter	grandfather
+die Ehefrau, die Ehefrauen	wife
+der Ehemann, die Ehemänner	husband
+Ich bin verheiratet.	I'm married.
+Ich bin ledig.	I'm single.
+
+# 8 - Immigration
+Ich möchte Asyl beantragen.	I would like to apply for asylum.
+der Flüchtling, die Flüchtlinge	refugee
+befristet	temporary
+der befristete Aufenthalt (nur Singular)	temporary residence
+unbefristet	permanent
+die Duldung, die Duldungen (Plural selten)	temporary suspension of deportation
+die Aufenthaltserlaubnis, die Aufenthaltserlaubnisse (Plural selten)	residence permit
+Ich habe eine Aufenthaltserlaubnis.	I have a residence permit.
+Meine Aufenthaltserlaubnis ist abgelaufen.	My residence permit has expired.
+Ich möchte sie verlängern.	I would like to extend it.
+die Arbeitserlaubnis, die Arbeitserlaubnisse	work permit
+die Unterschrift, die Unterschriften	signature
+das Formular, die Formulare	form
+das Dokument, die Dokumente	document
+der Pass, die Pässe (Kurzform von: Reisepass)	passport
+das Visum, die Visa	visa
+die Staatsbürgerschaft, die Staatsbürgerschaften	citizenship
+
+# 9 - Asking for help
+Entschuldigung, kannst du mir helfen?	Excuse me, can you help me? (informal)
+Entschuldigung, können Sie mir helfen?	Excuse me, can you help me? (formal)
+Ja, natürlich.	Yes, of course.
+Vielen Dank.	Thank you very much.
+Ich habe eine Frage.	I have a question.
+Wissen Sie, wo das ist?	Do you know where it is? (formal)
+Leider nicht.	Unfortunately not.
+Ich spreche kein Deutsch.	I don't speak German.
+Ich verstehe das nicht.	I don't understand that.
+Was bedeutet das?	What does that mean?
+Wie bitte?	I beg your pardon?
+Können Sie das wiederholen bitte?	Could you please repeat that? (formal)
+Können Sie bitte langsamer sprechen?	Could you please speak more slowly? (formal)
+Entschuldigung, sprechen Sie Englisch?	Excuse me, do you speak English? (formal)
+Entschuldigung, wo ist die Information?	Excuse me, where is the information desk?
+
+# 10 - Learning German
+die deutsche Sprache (nur Singular)	German language
+die Grammatik, die Grammatiken (Plural selten)	grammar
+die Vokabel, die Vokabeln	vocabulary
+der Deutschkurs, die Deutschkurse	German course
+Ich möchte mich für einen Kurs anmelden.	I would like to sign up for a course.
+Ich möchte Deutsch lernen.	I would like to learn German.
+Ich spreche ein bisschen Deutsch.	I can speak some German.
+Ich spreche kein Deutsch.	I don't speak German.
+die Niveaustufe, die Niveaustufen	level
+Ich lerne Deutsch.	I'm learning German.
+der Lehrer, die Lehrer	teacher (male)
+die Lehrerin, die Lehrerinnen	teacher (female)
+die Prüfung, die Prüfungen	test
+die Fremdsprache, die Fremdsprachen	foreign language
+Ich spreche Englisch.	I speak English.
+Ich spreche Arabisch.	I speak Arabic.
+
+# 11 - Work and professions
+der Beruf, die Berufe	occupation
+Was machst du beruflich?	What's your job? (informal)
+Was machen Sie beruflich?	What do you do for a living? (formal)
+Was bist du von Beruf?	What do you do? (informal)
+Was sind Sie von Beruf?	What's your profession? (formal)
+Ich bin Bauarbeiter.	I'm a construction worker.
+Ich bin Polizistin.	I'm a policewoman.
+Ich bin arbeitslos.	I'm unemployed.
+Ich studiere.	I am a university student.
+Ich mache eine Ausbildung.	I do vocational training.
+arbeiten (arbeitet, arbeitete, hat gearbeitet)	to work
+die Arbeit (hier nur Singular)	job
+Ich suche Arbeit.	I'm looking for a job.
+
+# 12 - Professions
+der Arzt, die Ärzte	doctor (male)
+die Ärztin, die Ärztinnen	doctor (female)
+Ich bin Ärztin.	I'm a doctor.
+der Lehrer, die Lehrer	teacher (male)
+die Lehrerin, die Lehrerinnen	teacher (female)
+Ich möchte Lehrer werden.	I want to be a teacher.
+der Erzieher, die Erzieher	pre-school/day care teacher (male)
+die Erzieherin, die Erzieherinnen	pre-school/day care teacher (female)
+der Krankenpfleger, die Krankenpfleger	nurse (male)
+die Krankenschwester, die Krankenschwestern	nurse (female)
+der Journalist, die Journalisten	journalist (male)
+die Journalistin, die Journalistinnen	journalist (female)
+der Ingenieur, die Ingenieure	engineer (male)
+die Ingenieurin, die Ingenieurinnen	engineer (female)
+der Computerspezialist, die Computerspezialisten	computer specialist (male)
+die Computerspezialistin, die Computerspezialistinnen	computer specialist (female)
+der Architekt, die Architekten	architect (male)
+die Architektin, die Architektinnen	architect (female)
+der Taxifahrer, die Taxifahrer	taxi driver (male)
+die Taxifahrerin, die Taxifahrerinnen	taxi driver (female)
+der Busfahrer, die Busfahrer	bus driver (male)
+die Busfahrerin, die Busfahrerinnen	bus driver (female)
+der Friseur, die Friseure	hairdresser/hairstylist (male)
+die Friseurin, die Friseurinnen	hairdresser/hairstylist (female)
+der Koch, die Köche	cook (male)
+die Köchin, die Köchinnen	cook (female)
+der Verkäufer, die Verkäufer	salesman (male)
+die Verkäuferin, die Verkäuferinnen	saleswoman (female)
+der Kfz-Mechatroniker, die Kfz-Mechatroniker	mechatronics engineer (male)
+die Kfz-Mechatronikerin, die Kfz-Mechatronikerinnen	mechatronics engineer (female)
+der Handwerker, die Handwerker	handyman / craftsman (male)
+die Handwerkerin, die Handwerkerinnen	craftswoman (female)
+
+# 13 - Phone and email
+die Telefonnummer, die Telefonnummern	phone number
+Wie ist deine Telefonnummer?	What's your phone number? (informal)
+Wie ist Ihre Telefonnummer?	What's your phone number? (formal)
+Meine Telefonnummer ist 0735455577.	My phone number is 0735455577.
+die E-Mail-Adresse, die E-Mail-Adressen	email address
+Kannst du mir deine E-Mail-Adresse geben?	Can you give me your email address? (informal)
+Wie ist Ihre E-Mail-Adresse?	What's your email address? (formal)
+Meine E-Mail-Adresse ist hallo@example.com.	My email address is hallo@example.com.
+jemanden an|rufen (ruft an, rief an, hat angerufen)	to call
+Kann ich dich anrufen?	Can I call you? (informal)
+Kann ich Sie anrufen?	Can I call you? (formal)
+das Handy, die Handys	cell phone
+die Handy-Nummer, die Handy-Nummern	cell phone number
+Ich habe kein Handy.	I don't have a cell phone.
+Ich habe keine E-Mail-Adresse.	I don't have an email address.
+Bist du auf Facebook?	Are you on Facebook? (informal)
+Hast du WhatsApp?	Are you on WhatsApp? (informal)
+
+# 14 - Numbers
+die Zahl, die Zahlen	number
+null	zero
+eins	one
+zwei	two
+drei	three
+vier	four
+fünf	five
+sechs	six
+sieben	seven
+acht	eight
+neun	nine
+zehn	ten
+elf	eleven
+zwölf	twelve
+dreizehn	thirteen
+vierzehn	fourteen
+fünfzehn	fifteen
+sechzehn	sixteen
+siebzehn	seventeen
+achtzehn	eighteen
+neunzehn	nineteen
+zwanzig	twenty
+
+# 15 - Months of the year
+das Jahr, die Jahre	year
+der Monat, die Monate	month
+der Januar (nur Singular)	January
+Es ist Januar.	It's January.
+im Januar	in January
+der Februar (nur Singular)	February
+der März (nur Singular)	March
+der April (nur Singular)	April
+der Mai (nur Singular)	May
+der Juni (nur Singular)	June
+der Juli (nur Singular)	July
+der August (nur Singular)	August
+der September (nur Singular)	September
+der Oktober (nur Singular)	October
+der November (nur Singular)	November
+der Dezember (nur Singular)	December
+der Frühling, die Frühlinge (Plural selten)	spring
+der Sommer, die Sommer	summer
+der Herbst, die Herbste (Plural selten)	autumn
+der Winter, die Winter	winter
+
+# 16 - Days of the week
+der Tag, die Tage	day
+der Montag, die Montage	Monday
+am Montag	on Monday
+der Dienstag, die Dienstage	Tuesday
+der Mittwoch, die Mittwoche	Wednesday
+der Donnerstag, die Donnerstage	Thursday
+der Freitag, die Freitage	Friday
+der Samstag, die Samstage	Saturday
+der Sonntag, die Sonntage	Sunday
+die Woche, die Wochen	week
+diese Woche	this week
+nächste Woche	next week
+das Wochenende, die Wochenenden	weekend
+am Wochenende	on the weekend
+heute	today
+gestern	yesterday
+vorgestern	the day before yesterday
+morgen	tomorrow
+übermorgen	the day after tomorrow
+
+# 17 - Telling time
+die Uhr, die Uhren	clock
+Entschuldigung, wie viel Uhr ist es?	Excuse me, what time is it?
+Entschuldigung, wie spät ist es?	Excuse me, what time is it?
+Es ist zwei Uhr.	It's two o'clock.
+Es ist 14 Uhr.	It's two in the afternoon.
+Es ist Viertel nach acht.	It's quarter past eight.
+Es ist halb drei.	It's half past two.
+Es ist Viertel vor zwölf.	It's quarter to twelve.
+Es ist zwanzig vor zehn.	It's twenty to ten.
+Es ist zehn nach sieben.	It's ten past seven.
+Wir treffen uns um 15 Uhr.	We're meeting at 3:00 p.m.
+die Stunde, die Stunden	hour
+Das dauert eine halbe Stunde.	It takes half an hour.
+die Minute, die Minuten	minute
+Es dauert fünf Minuten.	It takes five minutes.
+Das geht von zwei bis drei Uhr.	It runs from 2:00 p.m. to 3:00 p.m.
+
+# 18 - Daily routine
+morgens	in the morning
+Ich stehe um acht Uhr auf.	I get up at 8:00 a.m.
+frühstücken (frühstückt, frühstückte, hat gefrühstückt)	to have breakfast
+Ich putze mir die Zähne.	I brush my teeth.
+Ich dusche täglich.	I shower every day.
+Ich wasche mir die Haare.	I wash my hair.
+Ich ziehe mich an.	I get dressed.
+Um neun Uhr fahre ich zur Arbeit.	I go to work at nine o'clock.
+mittags	at noon
+die Mittagspause, die Mittagspausen	lunch break
+Um eins esse ich zu Mittag.	I have lunch at one p.m.
+abends	in the evening
+Ich mache um 18:30 Uhr Feierabend.	I finish work at 6:30 p.m.
+Ich gehe nach Hause.	I go home.
+nachts	at night
+Ich gehe um 22 Uhr ins Bett.	I go to bed at 10:00 p.m.
+
+# 19 - Cancellations
+der Termin, die Termine	appointment
+Ich hatte einen Termin.	I had an appointment.
+Ich muss den Termin leider absagen.	Unfortunately, I have to cancel the appointment.
+Ich kann leider nicht kommen.	Unfortunately, I can't come.
+Ich schaffe es leider nicht.	Unfortunately, I can't make it.
+Mir ist etwas dazwischengekommen.	Something came up.
+Ich bin krank.	I'm sick.
+Ich habe einen wichtigen Termin.	I have an important appointment.
+Ich habe den Bus verpasst.	I missed the bus.
+Ich komme etwas später.	I'm coming a bit later.
+Es tut mir leid.	I'm sorry.
+Können wir das verschieben?	Can we postpone it?
+Das ist schade.	That's too bad.
+Das macht nichts.	It doesn't matter.
+Wir machen einen neuen Termin.	We'll arrange a new appointment.
+
+# 20 - Transportation
+der Nahverkehr (nur Singular)	public transportation
+der Bus, die Busse	bus
+Ich fahre mit dem Bus.	I take the bus.
+die U-Bahn, die U-Bahnen	subway / metro
+Ich nehme die U-Bahn.	I take the subway.
+die Straßenbahn, die Straßenbahnen	tram
+Die Straßenbahn fährt zum Hauptbahnhof.	The tram goes to the main train station.
+die Haltestelle, die Haltestellen	stop
+Sie müssen hier einsteigen.	You have to get on here. (formal)
+Sie müssen hier aussteigen.	You have to get off here. (formal)
+Sie müssen hier umsteigen.	You have to change here. (formal)
+das Fahrrad, die Fahrräder (Kurzform: das Rad, die Räder)	bike
+Ich fahre mit dem Fahrrad.	I ride a bike.
+das Auto, die Autos	car
+Ich fahre mit dem Auto.	I drive a car.
+das Taxi, die Taxis (alternativ: die Taxe, die Taxen)	taxi
+
+# 21 - Traveling
+Ich möchte verreisen.	I want to travel.
+Wohin fährst du?	Where are you traveling to?
+Ich möchte nach Berlin fahren.	I want to go to Berlin.
+Ich möchte Freunde besuchen.	I want to visit friends.
+der Hauptbahnhof, die Hauptbahnhöfe (Abkürzung: Hbf.)	main train station
+der Zug, die Züge	train
+Entschuldigung, fährt der Zug nach Berlin?	Excuse me, does the train go to Berlin?
+Entschuldigung, wann fährt der Zug?	Excuse me, when does the train leave?
+Der Zug fährt um 12:30 Uhr.	The train leaves at 12:30 p.m.
+Der Zug hat Verspätung.	The train is delayed.
+die Bahn, die Bahnen	train / railway
+Die Bahn fährt nach Potsdam.	The train goes to Potsdam.
+der ICE, die ICEs (Abkürzung für: Intercityexpress)	Intercity-Express
+Der ICE fährt nach München.	The ICE goes to Munich.
+das Flugzeug, die Flugzeuge	airplane
+Ich fliege nach Ägypten.	I'm flying to Egypt.
+die Fähre, die Fähren	ferry
+
+# 22 - A train ticket
+die Fahrkarte, die Fahrkarten	ticket
+das Ticket, die Tickets (aus dem Englischen)	ticket
+Entschuldigung, wo kann ich eine Fahrkarte kaufen?	Excuse me, where can I buy a ticket?
+Entschuldigung, ich brauche ein Ticket nach Berlin.	Excuse me, I need a ticket to Berlin.
+Entschuldigung, wie viel kostet eine Fahrkarte nach München?	Excuse me, how much is a ticket to Munich?
+einfache Fahrt	one-way
+hin und zurück	round trip
+Ich möchte bitte einen Sitzplatz reservieren.	I'd like to reserve a seat, please.
+das Abteil, die Abteile	compartment
+der Großraumwagen, die Großraumwagen	open coach
+für die erste Klasse	for first class
+für die zweite Klasse	for second class
+am Fenster	at the window
+am Gang	on the aisle
+
+# 23 - In the city
+das Zentrum, die Zentren	city center
+der Marktplatz, die Marktplätze	market square
+das Rathaus, die Rathäuser	city hall
+die Post (nur Singular)	post office
+Entschuldigung, wo ist die Post?	Excuse me, where is the post office?
+die Schule, die Schulen	school
+der Supermarkt, die Supermärkte	supermarket
+Der Supermarkt ist in der Nähe.	The supermarket is nearby.
+das Kino, die Kinos	movie theater
+die Bank, die Banken	bank
+Entschuldigung, gibt es hier eine Bank?	Excuse me, is there a bank around here?
+der Geldautomat, die Geldautomaten	ATM
+die Bushaltestelle, die Bushaltestellen	bus stop
+die öffentliche Toilette, die öffentlichen Toiletten	public restroom
+
+# 24 - Giving directions
+Entschuldigung, wie komme ich zum Hauptbahnhof?	Excuse me, how do I get to the main train station?
+Entschuldigung, kennen Sie diese Adresse?	Excuse me, do you know this address? (formal)
+geradeaus	straight ahead
+Gehen Sie geradeaus.	Walk straight ahead. (formal)
+rechts	right
+Biegen Sie rechts ab.	Turn right. (formal)
+links	left
+die Straße, die Straßen	street
+Nehmen Sie die nächste Straße links.	Take the next street on the left. (formal)
+an der Ampel	at the traffic light
+an der Kreuzung	at the intersection
+der Meter, die Meter	meter
+100 Meter	100 meters
+500 Meter	500 meters
+zu Fuß	on foot
+
+# 25 - Colors
+die Farbe, die Farben	color
+weiß	white
+Das ist weiß.	That's white.
+gelb	yellow
+orange	orange
+rot	red
+rosa	pink
+lila	purple
+blau	blue
+hellblau	light blue
+dunkelblau	dark blue
+grün	green
+braun	brown
+grau	gray
+schwarz	black
+bunt (bunter, am buntesten)	colorful
+
+# 26 - Meals
+das Essen, die Essen	food / meal
+Das Essen ist fertig.	The food is ready.
+Ich habe Hunger.	I'm hungry.
+Guten Appetit!	Enjoy your meal!
+das Frühstück, die Frühstücke	breakfast
+Wir frühstücken um acht Uhr.	We have breakfast at 8:00 a.m.
+das Mittagessen, die Mittagessen	lunch
+Um zwölf gibt es Mittagessen.	Lunch is at twelve o'clock.
+das Abendessen, die Abendessen	dinner / supper
+Wir essen um 20 Uhr zu Abend.	We eat dinner at 8:00 p.m.
+der Nachtisch, die Nachtische (Plural selten)	dessert
+Was gibt's zum Nachtisch?	What's for dessert?
+Ich bin satt.	I'm full.
+
+# 27 - Buying and paying
+Entschuldigung, wo finde ich Waschmittel?	Excuse me, where can I find laundry detergent?
+Entschuldigung, was kostet das?	Excuse me, how much does that cost?
+Das kostet 99 Cent.	It costs 99 cents.
+Das macht 10 Euro.	That'll be ten euros.
+Wo ist bitte die Kasse?	Where's the checkout, please?
+Zahlen Sie bar?	Are you paying cash? (formal)
+Ich möchte mit Karte zahlen.	I would like to pay by card.
+Wir akzeptieren keine Kreditkarten.	We don't accept credit cards.
+Das ist ein Sonderangebot.	That's a special offer.
+etwas kaufen (kauft, kaufte, hat gekauft)	to buy
+Ich kaufe Seife.	I'm buying soap.
+Das ist zu teuer.	That's too expensive.
+Möchten Sie eine Tüte?	Would you like a bag? (formal)
+Bitte sehr.	Here you go.
+Danke schön.	Thank you very much.
+
+# 28 - Buying groceries
+das Brot, die Brote	bread
+Ich hätte gerne ein Brot.	I would like a loaf of bread.
+der Käse (nur Singular)	cheese
+Ich möchte Käse kaufen.	I would like to buy some cheese.
+der Reis (nur Singular)	rice
+Haben Sie Reis?	Do you have rice? (formal)
+die Nudel, die Nudeln (meist im Plural)	pasta
+Wo finde ich Nudeln?	Where can I find the pasta?
+der Joghurt, die Joghurts	yogurt
+das Ei, die Eier	egg
+Ich möchte bitte sechs Eier.	I would like six eggs, please.
+die Butter (nur Singular)	butter
+die Wurst, die Würste	cold cuts / sausage
+Ich hätte gerne 100 Gramm Wurst.	I would like 100 grams of cold cuts.
+das Fleisch (nur Singular)	meat
+Ich möchte ein halbes Kilo Fleisch.	I would like half a kilo of meat.
+das Rindfleisch (nur Singular)	beef
+das Schweinefleisch (nur Singular)	pork
+das Hähnchen, die Hähnchen	chicken
+der Fisch, die Fische	fish
+
+# 29 - Buying fruit
+das Obst (nur Singular)	fruit
+Ich möchte Obst kaufen.	I would like to buy some fruit.
+der Apfel, die Äpfel	apple
+Ich möchte bitte ein Kilo Äpfel.	I would like a kilo of apples, please.
+die Banane, die Bananen	banana
+Ein Kilo Bananen, bitte.	A kilo of bananas, please.
+die Orange, die Orangen	orange
+Fünf Orangen, bitte.	Five oranges, please.
+die Kirsche, die Kirschen	cherry
+die Pflaume, die Pflaumen	plum
+die Erdbeere, die Erdbeeren	strawberry
+die Weintraube, die Weintrauben	grape
+die Himbeere, die Himbeeren	raspberry
+die Zitrone, die Zitronen	lemon
+der Saft, die Säfte	juice
+der Obstsalat, die Obstsalate	fruit salad
+
+# 30 - Buying vegetables
+das Gemüse (nur Singular)	vegetables
+die Gurke, die Gurken	cucumber
+Ich möchte zwei Gurken kaufen.	I would like to buy two cucumbers.
+die Tomate, die Tomaten	tomato
+die Zwiebel, die Zwiebeln	onion
+Ein Kilo Zwiebeln, bitte.	One kilo of onions, please.
+die Paprika, die Paprika	bell pepper
+die Möhre, die Möhren	carrot
+der Kohl (nur Singular)	cabbage
+der Brokkoli, die Brokkolis (Plural selten)	broccoli
+der Salat, die Salate	lettuce / salad
+der Spinat (nur Singular)	spinach
+das Radieschen, die Radieschen	radish
+Ich hätte gerne ein Bund Radieschen.	I would like a bunch of radishes, please.
+die Aubergine, die Auberginen	eggplant
+die Kartoffel, die Kartoffeln	potato
+
+# 31 - Beverages
+Was möchtest du trinken?	What would you like to drink? (informal)
+Was möchten Sie trinken?	What would you like to drink? (formal)
+der Tee, die Tees	tea
+Trinkst du Tee?	Do you drink tea? (informal)
+Trinken Sie Tee?	Do you drink tea? (formal)
+Ich trinke gerne Tee.	I like tea.
+der Kaffee, die Kaffees	coffee
+Einen Kaffee, bitte!	A coffee, please!
+das Wasser (nur Singular)	water
+das stille Wasser (nur Singular)	still water
+der Sprudel (nur Singular)	sparkling water
+die Apfelschorle, die Apfelschorlen	apple juice spritzer
+Eine Cola, bitte!	A cola, please!
+das Bier, die Biere	beer
+der Wein, die Weine	wine
+
+# 32 - What I like to eat
+Was isst du gerne?	What do you like to eat? (informal)
+Ich esse gerne Reis.	I like to eat rice.
+das Lieblingsessen, die Lieblingsessen	favorite food
+Mein Lieblingsessen ist Pizza.	My favorite food is pizza.
+Ich bin Vegetarier.	I'm a vegetarian.
+Isst du Fleisch?	Do you eat meat? (informal)
+Ich esse kein Schweinefleisch.	I don't eat pork.
+Trinkst du Alkohol?	Do you drink alcohol? (informal)
+Nein, ich trinke keinen Alkohol.	No, I don't drink alcohol.
+Ja, ich trinke Alkohol.	Yes, I drink alcohol.
+Das ist süß.	It's sweet.
+Das ist salzig.	It's salty.
+Das ist sauer.	It's sour.
+Schmeckt es dir?	Do you like it? (informal)
+Ja, sehr gut!	Yes, very good!
+Das ist lecker.	It's delicious.
+Nein, das schmeckt mir nicht.	No, I don't like it.
+Das schmeckt bitter.	It tastes bitter.
+
+# 33 - Clothing I
+die Bluse, die Blusen	blouse
+das Kleid, die Kleider	dress
+der Rock, die Röcke	skirt
+das T-Shirt, die T-Shirts	T-shirt
+das Hemd, die Hemden	shirt
+die Hose, die Hosen	pants / trousers
+der Gürtel, die Gürtel	belt
+der Pullover, die Pullover (Kurzform: der Pulli, die Pullis)	sweater
+die Jacke, die Jacken	jacket
+der Mantel, die Mäntel	coat
+der Hut, die Hüte	hat
+die Mütze, die Mützen	cap / beanie
+das Kopftuch, die Kopftücher	headscarf
+der Schal, die Schals	scarf
+
+# 34 - Clothing II
+der Schuh, die Schuhe	shoe
+der Stiefel, die Stiefel	boot
+der Hausschuh, die Hausschuhe	slipper
+die Socke, die Socken	sock
+die Strumpfhose, die Strumpfhosen	tights / pantyhose
+die Unterhose, die Unterhosen	underpants
+der BH, die BHs (Abkürzung für: Büstenhalter)	bra
+das Unterhemd, die Unterhemden	undershirt
+der Schlafanzug, die Schlafanzüge	pajamas
+Eine Nummer größer, bitte.	One size larger, please.
+Eine Nummer kleiner, bitte.	One size smaller, please.
+Das passt mir nicht.	It doesn't fit me.
+Das ist zu klein.	That's too small.
+Das ist zu groß.	That's too big.
+Das ist zu lang.	That's too long.
+Das ist zu kurz.	That's too short.
+Das steht dir gut.	It suits you. (informal)
+
+# 35 - At the doctor's
+der Arzt, die Ärzte	doctor (male)
+die Ärztin, die Ärztinnen	doctor (female)
+Ich möchte bitte einen Termin.	I would like an appointment, please.
+Ich habe Fieber.	I have a fever.
+Mir ist schwindelig.	I feel dizzy.
+Ich habe Schmerzen.	I'm in pain.
+Wo haben Sie Schmerzen?	Where does it hurt? (formal)
+Welche Tabletten nehmen Sie?	What medication do you take? (formal)
+Ich habe Durchfall.	I have diarrhea.
+Ich habe Verstopfung.	I'm constipated.
+Ich habe eine Allergie.	I have an allergy.
+Ich habe Diabetes.	I have diabetes.
+Tut das weh?	Does that hurt?
+Das tut weh.	It hurts.
+die Blasenentzündung, die Blasenentzündungen	bladder infection
+Der Hals ist entzündet.	The throat is inflamed.
+die Impfung, die Impfungen	vaccination
+das Rezept, die Rezepte	prescription
+die Apotheke, die Apotheken	pharmacy
+Gute Besserung!	Get well soon!

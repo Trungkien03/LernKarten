@@ -257,6 +257,7 @@
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readwrite;
+				EXCLUDED_SOURCE_FILE_NAMES = "SampleVocabulary.txt GermanByTopic.json";
 				GENERATE_INFOPLIST_FILE = YES;
 				"INFOPLIST_FILE[sdk=iphone*]" = "Config/LernKarten-iOS-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = LernKarten;

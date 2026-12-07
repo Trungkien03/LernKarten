@@ -21,10 +21,14 @@ struct LernKartenApp: App {
                 .appLanguage(languageController)
                 .preferredColorScheme(appearance.colorScheme)
                 .onAppear {
-                    SampleDataSeeder.seedIfNeeded(into: modelContainer.mainContext, defaults: seedDefaults)
-                    BundledContent.installPacksIfNeeded(into: modelContainer.mainContext, defaults: seedDefaults)
                     ProgressMigration.migrateIfNeeded(in: modelContainer.mainContext, defaults: seedDefaults)
                     #if DEBUG
+                    // The App Store build starts empty; the sample sets ship as import files in SampleData/.
+                    // Only screenshot mode fills its in-memory store with them.
+                    if ScreenshotDemoData.isEnabled {
+                        SampleDataSeeder.seedIfNeeded(into: modelContainer.mainContext, defaults: seedDefaults)
+                        BundledContent.installPacksIfNeeded(into: modelContainer.mainContext, defaults: seedDefaults)
+                    }
                     ScreenshotDemoData.applyIfRequested(in: modelContainer.mainContext)
                     #if os(macOS)
                     ScreenshotWindowCapture.scheduleIfRequested()

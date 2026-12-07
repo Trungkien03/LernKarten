@@ -195,11 +195,6 @@ struct SettingsView: View {
             } label: {
                 Label("Dung lượng & dữ liệu", systemImage: "internaldrive")
             }
-            Button("Thêm lại bộ từ vựng mẫu", systemImage: "tray.and.arrow.down") {
-                let sampleSet = SampleDataSeeder.insertSampleSet(into: modelContext)
-                dataActionMessage = sampleSet.map { String(localized: "Đã thêm \"\($0.title)\" với \($0.cardList.count) thẻ.", bundle: .appLanguage) }
-                    ?? String(localized: "Không tìm thấy dữ liệu mẫu.", bundle: .appLanguage)
-            }
             Button("Đặt lại tiến độ tất cả học phần", systemImage: "arrow.counterclockwise", role: .destructive) {
                 isShowingResetProgressConfirmation = true
             }

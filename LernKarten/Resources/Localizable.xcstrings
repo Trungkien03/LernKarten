@@ -5125,34 +5125,6 @@
         }
       }
     },
-    "Không tìm thấy dữ liệu mẫu.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sample data not found."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không tìm thấy dữ liệu mẫu."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beispieldaten nicht gefunden."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サンプルデータが見つかりません。"
-          }
-        }
-      }
-    },
     "Không đọc được nội dung tệp (bảng mã không được hỗ trợ).": {
       "localizations": {
         "en": {
@@ -6391,30 +6363,30 @@
         }
       }
     },
-    "Nhập từ vựng giống Quizlet hoặc tải bộ từ vựng mẫu.": {
+    "Nhập từ vựng giống Quizlet hoặc tạo học phần mới.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import vocabulary Quizlet-style or load the sample set."
+            "value": "Import vocabulary Quizlet-style or create a new study set."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhập từ vựng giống Quizlet hoặc tải bộ từ vựng mẫu."
+            "value": "Nhập từ vựng giống Quizlet hoặc tạo học phần mới."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importiere Vokabeln wie bei Quizlet oder lade das Beispielset."
+            "value": "Importiere Vokabeln wie bei Quizlet oder erstelle ein neues Lernset."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quizlet形式で単語を読み込むか、サンプルの単語帳を読み込みます。"
+            "value": "Quizlet形式で単語を読み込むか、新しい単語帳を作成しましょう。"
           }
         }
       }
@@ -7885,34 +7857,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld枚のカードを追加しました"
-          }
-        }
-      }
-    },
-    "Thêm lại bộ từ vựng mẫu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add Sample Set Again"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thêm lại bộ từ vựng mẫu"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beispielset erneut hinzufügen"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サンプルの単語帳を再追加"
           }
         }
       }
@@ -9597,34 +9541,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 個の単語帳を作成"
-          }
-        }
-      }
-    },
-    "Tải dữ liệu mẫu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Load Sample Set"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tải dữ liệu mẫu"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beispielset laden"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サンプルの単語帳を読み込む"
           }
         }
       }
@@ -12362,34 +12278,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld枚のカードをマスターしました。すばらしい!"
-          }
-        }
-      }
-    },
-    "Đã thêm \"%@\" với %lld thẻ.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Added \"%@\" with %lld cards."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã thêm \"%@\" với %lld thẻ."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„%@“ mit %lld Karten hinzugefügt."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%@」(%lld枚)を追加しました。"
           }
         }
       }
