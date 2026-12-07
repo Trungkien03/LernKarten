@@ -89,6 +89,7 @@ Chạm ngôi sao trên một thẻ (trong danh sách thẻ hoặc khi đang họ
 - **Tạo nhiều học phần một lần**: thêm dòng `# Tiêu đề` trước mỗi nhóm thẻ, hoặc chọn nhiều tệp cùng lúc (mỗi tệp thành một học phần). Có thể gom tất cả vào một thư mục mới.
 - **Thêm thẻ nhanh**: nút *Lưu & thêm tiếp* giữ cửa sổ mở để gõ liên tục nhiều thẻ.
 - **Xuất** ra clipboard, Share Sheet hoặc tệp.
+- **Sao lưu & khôi phục** cả thư viện ra một tệp `.json`: thư mục, thẻ, thẻ gắn sao, tiến độ từng thẻ, vị trí Thẻ ghi nhớ, lịch sử hoạt động và các phiên học dở. Khôi phục có thể thay toàn bộ thư viện hoặc thêm vào. Dùng để chuyển dữ liệu sang tài khoản iCloud khác hoặc từ bản build Development sang bản phát hành.
 - Màn **Dung lượng & dữ liệu** cho biết cơ sở dữ liệu, bộ nhớ đệm và RAM đang dùng bao nhiêu, và cho phép xoá bộ nhớ đệm, xoá lịch sử cũ, xoá thư mục trống hoặc xoá cả thư mục cùng học phần bên trong.
 
 ### Đồng bộ, ngôn ngữ, giao diện
@@ -114,7 +115,7 @@ flowchart LR
 - **Phiên dở** được lưu riêng trên từng máy (`StudyResumeStore`, một tệp JSON nhỏ cho mỗi chế độ và nguồn học), tham chiếu thẻ bằng định danh ổn định. Đề Kiểm tra được dựng lại y hệt từ seed ngẫu nhiên đã lưu. Danh sách Ôn tập dùng lại cờ gắn sao có sẵn nên không phải đổi schema CloudKit.
 - **Logic thuần** không phụ thuộc giao diện nên test được dễ: chấm đáp án, sinh câu hỏi, đọc văn bản nhập, tính thống kê.
 - **Dữ liệu** dùng SwiftData với bốn model. Tiến độ ghi trên từng `Flashcard`. Hoạt động theo ngày (số câu, thời gian học) ghi vào `StudyActivityLog`, mỗi ngày một dòng cho mỗi chế độ.
-- **Đồng bộ** dùng SwiftData + CloudKit. Vì CloudKit không hỗ trợ ràng buộc `unique`, mọi thuộc tính đều có giá trị mặc định, quan hệ đều optional, và `StudySetDeduplicator` gộp các bản trùng (ví dụ bộ từ mẫu được tạo trên hai máy), giữ tiến độ cao hơn của từng thẻ. Nếu iCloud không dùng được, app tự chuyển sang lưu cục bộ.
+- **Đồng bộ** dùng SwiftData + CloudKit. Vì CloudKit không hỗ trợ ràng buộc `unique`, mọi thuộc tính đều có giá trị mặc định, quan hệ đều optional, và `StudySetDeduplicator` gộp các bản trùng (ví dụ bộ từ mẫu được tạo trên hai máy), giữ tiến độ cao hơn của từng thẻ. Nếu một bộ có sẵn lại chứa hai bản của cùng một thẻ, nó giữ bản nằm đúng vị trí gốc, nên mọi thiết bị đều giữ cùng một thẻ. Nếu iCloud không dùng được, app tự chuyển sang lưu cục bộ.
 
 ### Thư mục
 
@@ -185,3 +186,5 @@ Chuỗi gốc viết bằng tiếng Việt trong code (`Text("…")` hoặc `Str
 ## Phát hành
 
 Các bước đưa app lên App Store, kích thước ảnh và cách tạo lại ảnh chụp nằm trong [AppStore/APP_STORE_GUIDE.md](AppStore/APP_STORE_GUIDE.md).
+
+Dữ liệu tạo bằng bản build Debug nằm trong môi trường CloudKit **Development** và không tự sang **Production**. Trước khi phát hành, vào CloudKit Console chọn *Deploy Schema Changes to Production*. Để mang dữ liệu sang, dùng *Cài đặt → Sao lưu & khôi phục*: sao lưu trên bản Debug, rồi khôi phục (chọn *Thay thế toàn bộ thư viện*) trên bản TestFlight hoặc App Store.

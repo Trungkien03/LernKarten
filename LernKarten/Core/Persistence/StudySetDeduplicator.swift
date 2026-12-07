@@ -31,10 +31,59 @@ enum StudySetDeduplicator {
                 removedSetCount += 1
             }
         }
-        if removedSetCount + removedFolderCount > 0 {
+        let removedCardCount = removeDuplicateCards(in: context)
+        if removedSetCount + removedFolderCount + removedCardCount > 0 {
             try? context.save()
         }
-        return removedSetCount + removedFolderCount
+        return removedSetCount + removedFolderCount + removedCardCount
+    }
+
+    /// Removes second copies of cards inside one bundled set, keeping the furthest progress of every copy.
+    ///
+    /// A bundled set can end up holding two full copies of its cards after copies from several devices
+    /// meet in iCloud. Only the copy whose `position` matches the card's place in the bundled content
+    /// is kept. That rule depends on nothing but synced values, so every device keeps the same card.
+    /// Returns the number of cards removed.
+    @MainActor
+    @discardableResult
+    static func removeDuplicateCards(in context: ModelContext) -> Int {
+        let identifiedSets = (try? context.fetch(FetchDescriptor<StudySet>(
+            predicate: #Predicate { $0.sourceIdentifier != nil }
+        ))) ?? []
+        var removedCardCount = 0
+        for studySet in identifiedSets {
+            guard
+                let sourceIdentifier = studySet.sourceIdentifier,
+                let bundledCards = BundledContent.cards(forSource: sourceIdentifier),
+                studySet.cardList.count > bundledCards.count
+            else { continue }
+
+            var bundledIndexByKey: [String: Int] = [:]
+            for (index, card) in bundledCards.enumerated() where bundledIndexByKey[cardKey(card.term, card.definition)] == nil {
+                bundledIndexByKey[cardKey(card.term, card.definition)] = index
+            }
+            let cardsByKey = Dictionary(grouping: studySet.cardList) { cardKey($0.term, $0.definition) }
+            for (key, copies) in cardsByKey where copies.count > 1 {
+                guard let bundledIndex = bundledIndexByKey[key] else { continue }
+                let correctlyPlaced = copies.filter { $0.position == bundledIndex }
+                // Without exactly one copy in the right place there is no choice every device would agree on.
+                guard correctlyPlaced.count == 1, let survivingCard = correctlyPlaced.first else { continue }
+                for duplicateCard in copies where duplicateCard !== survivingCard {
+                    mergeProgress(from: duplicateCard, into: survivingCard)
+                    context.delete(duplicateCard)
+                    removedCardCount += 1
+                }
+            }
+        }
+        if removedCardCount > 0 {
+            // Deleted cards stay in `cards` until the context is saved.
+            try? context.save()
+        }
+        return removedCardCount
+    }
+
+    private static func cardKey(_ term: String, _ definition: String) -> String {
+        normalizedTerm(term) + "\u{1}" + normalizedTerm(definition)
     }
 
     /// Bundled folders created on several devices become one; their content moves into the oldest.

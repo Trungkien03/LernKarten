@@ -195,6 +195,11 @@ struct SettingsView: View {
             } label: {
                 Label("Dung lượng & dữ liệu", systemImage: "internaldrive")
             }
+            NavigationLink {
+                LibraryBackupView()
+            } label: {
+                Label("Sao lưu & khôi phục", systemImage: "externaldrive.badge.timemachine")
+            }
             Button("Đặt lại tiến độ tất cả học phần", systemImage: "arrow.counterclockwise", role: .destructive) {
                 isShowingResetProgressConfirmation = true
             }

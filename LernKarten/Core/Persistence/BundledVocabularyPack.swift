@@ -42,14 +42,19 @@ enum BundledContent {
 
     /// Expected card count of a bundled set, used to tell whether an iCloud copy has finished downloading.
     static func expectedCardCount(forSource sourceIdentifier: String) -> Int? {
+        cards(forSource: sourceIdentifier)?.count
+    }
+
+    /// The cards of a bundled set in their original order, or `nil` for a set that was not bundled.
+    static func cards(forSource sourceIdentifier: String) -> [ParsedCard]? {
         if sourceIdentifier == SampleDataSeeder.sampleSourceIdentifier {
-            return SampleDataSeeder.sampleCardCount
+            return SampleDataSeeder.sampleCards
         }
         return packs
             .lazy
             .flatMap(\.studySets)
             .first { $0.identifier == sourceIdentifier }?
-            .cards.count
+            .cards
     }
 
     /// Adds each pack (or a newer version of it) the first time this device runs an app version that contains it.

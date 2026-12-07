@@ -23,7 +23,10 @@ enum SampleDataSeeder {
     }
 
     /// Number of cards in the bundled sample; a synced copy with fewer cards is still downloading.
-    static let sampleCardCount: Int = loadSampleCards().count
+    static var sampleCardCount: Int { sampleCards.count }
+
+    /// The bundled sample cards in their original order.
+    static let sampleCards: [ParsedCard] = loadSampleCards()
 
     private static func loadSampleCards() -> [ParsedCard] {
         guard

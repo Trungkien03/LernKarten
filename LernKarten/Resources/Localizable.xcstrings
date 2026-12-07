@@ -3421,6 +3421,34 @@
         }
       }
     },
+    "Dùng để chuyển thư viện sang tài khoản iCloud khác hoặc sang bản phát hành của ứng dụng. Dữ liệu khôi phục được đồng bộ qua iCloud như bình thường.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this to move your library to another iCloud account or to the release version of the app. Restored data syncs through iCloud as usual."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng để chuyển thư viện sang tài khoản iCloud khác hoặc sang bản phát hành của ứng dụng. Dữ liệu khôi phục được đồng bộ qua iCloud như bình thường."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit ziehst du deine Bibliothek in ein anderes iCloud-Konto oder in die veröffentlichte Version der App um. Wiederhergestellte Daten werden wie gewohnt über iCloud synchronisiert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリを別のiCloudアカウントやアプリのリリース版に移すときに使います。復元したデータは通常どおりiCloudで同期されます。"
+          }
+        }
+      }
+    },
     "Dấu phẩy": {
       "localizations": {
         "en": {
@@ -4829,6 +4857,34 @@
         }
       }
     },
+    "Khôi phục thư viện?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Library?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục thư viện?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliothek wiederherstellen?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリを復元しますか？"
+          }
+        }
+      }
+    },
     "Khôi phục tùy chọn mặc định?": {
       "localizations": {
         "en": {
@@ -4847,6 +4903,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "デフォルト設定に戻しますか？"
+          }
+        }
+      }
+    },
+    "Khôi phục từ tệp sao lưu…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from Backup…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục từ tệp sao lưu…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Sicherung wiederherstellen…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップから復元…"
           }
         }
       }
@@ -5093,6 +5177,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "移動できません"
+          }
+        }
+      }
+    },
+    "Không thể thực hiện": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't Complete"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể thực hiện"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht möglich"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行できません"
           }
         }
       }
@@ -5535,6 +5647,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "保存"
+          }
+        }
+      }
+    },
+    "Lưu %lld học phần và %lld thẻ vào một tệp, gồm thư mục, thẻ gắn sao, tiến độ từng thẻ, vị trí Thẻ ghi nhớ, lịch sử hoạt động và các phiên học dở trên thiết bị này.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves %lld study sets and %lld cards to one file, including folders, starred cards, each card's progress, Flashcards positions, activity history and unfinished sessions on this device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu %lld học phần và %lld thẻ vào một tệp, gồm thư mục, thẻ gắn sao, tiến độ từng thẻ, vị trí Thẻ ghi nhớ, lịch sử hoạt động và các phiên học dở trên thiết bị này."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert %lld Lernsets und %lld Karten in einer Datei – mit Ordnern, markierten Karten, dem Fortschritt jeder Karte, der Position in Karteikarten, dem Aktivitätsverlauf und offenen Lerneinheiten auf diesem Gerät."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld個の学習セットと%2$lld枚のカードを1つのファイルに保存します。フォルダ、スター付きカード、各カードの進捗、フラッシュカードの位置、学習履歴、この端末の途中の学習も含まれます。"
           }
         }
       }
@@ -7048,6 +7188,90 @@
         }
       }
     },
+    "Sao lưu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao lưu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップ"
+          }
+        }
+      }
+    },
+    "Sao lưu & khôi phục": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup & Restore"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao lưu & khôi phục"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern & Wiederherstellen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップと復元"
+          }
+        }
+      }
+    },
+    "Sao lưu thư viện…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back Up Library…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao lưu thư viện…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliothek sichern…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリをバックアップ…"
+          }
+        }
+      }
+    },
     "Space: lật thẻ · ← →: chuyển thẻ · L hoặc ⌘L: nghe · bấm vào từ để nghe riêng": {
       "localizations": {
         "en": {
@@ -7474,6 +7698,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべて置き換える"
+          }
+        }
+      }
+    },
+    "Thay thế toàn bộ thư viện": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace Entire Library"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thay thế toàn bộ thư viện"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamte Bibliothek ersetzen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブラリ全体を置き換える"
           }
         }
       }
@@ -7935,6 +8187,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "末尾に追加"
+          }
+        }
+      }
+    },
+    "Thêm vào thư viện hiện tại": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Current Library"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm vào thư viện hiện tại"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zur aktuellen Bibliothek hinzufügen"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のライブラリに追加"
           }
         }
       }
@@ -9597,6 +9877,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのカードが単語帳の末尾に追加されます。"
+          }
+        }
+      }
+    },
+    "Tệp này không phải tệp sao lưu LernKarten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file isn't a LernKarten backup."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp này không phải tệp sao lưu LernKarten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei ist keine LernKarten-Sicherung."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルはLernKartenのバックアップではありません。"
+          }
+        }
+      }
+    },
+    "Tệp sao lưu ngày %@ có %lld học phần và %lld thẻ. \"Thay thế\" xóa thư viện hiện tại trên mọi thiết bị dùng chung iCloud rồi khôi phục y như tệp sao lưu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup from %@ has %lld study sets and %lld cards. \"Replace\" deletes the current library on every device sharing iCloud, then restores it exactly as in the backup."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp sao lưu ngày %@ có %lld học phần và %lld thẻ. \"Thay thế\" xóa thư viện hiện tại trên mọi thiết bị dùng chung iCloud rồi khôi phục y như tệp sao lưu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung vom %@ enthält %lld Lernsets und %lld Karten. „Ersetzen“ löscht die aktuelle Bibliothek auf allen Geräten mit demselben iCloud und stellt sie genau wie in der Sicherung wieder her."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@のバックアップには%2$lld個の学習セットと%3$lld枚のカードがあります。「置き換える」を選ぶと、iCloudを共有するすべての端末で現在のライブラリが削除され、バックアップと同じ状態に復元されます。"
+          }
+        }
+      }
+    },
+    "Tệp sao lưu được tạo bởi phiên bản mới hơn (định dạng %lld). Hãy cập nhật ứng dụng.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup was made by a newer version (format %lld). Please update the app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tệp sao lưu được tạo bởi phiên bản mới hơn (định dạng %lld). Hãy cập nhật ứng dụng."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sicherung stammt aus einer neueren Version (Format %lld). Bitte aktualisiere die App."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このバックアップは新しいバージョンで作成されました（形式%lld）。アプリをアップデートしてください。"
           }
         }
       }
@@ -12114,6 +12478,62 @@
           "stringUnit": {
             "state": "translated",
             "value": "学習済み"
+          }
+        }
+      }
+    },
+    "Đã khôi phục %lld học phần và %lld thẻ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored %lld study sets and %lld cards."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã khôi phục %lld học phần và %lld thẻ."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Lernsets und %lld Karten wiederhergestellt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld個の学習セットと%2$lld枚のカードを復元しました。"
+          }
+        }
+      }
+    },
+    "Đã lưu tệp sao lưu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup saved."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu tệp sao lưu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung gespeichert."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを保存しました。"
           }
         }
       }
