@@ -1,0 +1,281 @@
+# 41 - Apartment search
+die Wohnung, die Wohnungen	apartment
+Ich suche eine Wohnung.	I'm looking for an apartment.
+das Zimmer, die Zimmer	room
+Wie viele Zimmer hat die Wohnung?	How many rooms does the apartment have?
+ein Zimmer	one room
+die Drei-Zimmer-Wohnung, die Drei-Zimmer-Wohnungen	three-room apartment
+die Küche, die Küchen	kitchen
+das Bad, die Bäder	bathroom
+das Schlafzimmer, die Schlafzimmer	bedroom
+das Wohnzimmer, die Wohnzimmer	living room
+der Flur, die Flure	hall
+der Keller, die Keller	cellar
+die Miete, die Mieten	rent
+Wie hoch ist die Miete?	How much is the rent?
+die Kaltmiete, die Kaltmieten	rent without utilities
+die Warmmiete, die Warmmieten	rent with utilities
+die Nebenkosten (nur Plural)	additional costs
+Wie hoch sind die Nebenkosten?	How much are the additional costs?
+der Mietvertrag, die Mietverträge	rental contract
+Sie müssen den Mietvertrag unterschreiben.	You have to sign the contract. (formal)
+
+# 42 - Apartment furnishing
+das Möbel, die Möbel (meist im Plural)	furniture
+das Bett, die Betten	bed
+Ich suche ein Bett.	I'm looking for a bed.
+der Stuhl, die Stühle	chair
+Wir brauchen vier Stühle.	We need four chairs.
+der Tisch, die Tische	table
+das Sofa, die Sofas	sofa/couch
+der Teppich, die Teppiche	carpet
+der Vorhang, die Vorhänge	curtain
+der Fernseher, die Fernseher	TV
+der Herd, die Herde	stove
+Ich möchte einen Herd kaufen.	I would like to buy a stove.
+der Kühlschrank, die Kühlschränke	refrigerator
+die Waschmaschine, die Waschmaschinen	washing machine
+der Staubsauger, die Staubsauger	vacuum cleaner
+
+# 43 - It's not working
+Das muss repariert werden.	It has to be repaired.
+Können Sie das bitte reparieren?	Can you please repair it? (formal)
+Das Licht geht nicht.	The light doesn't work.
+Das Licht geht wieder.	The light is working again.
+Die Heizung funktioniert nicht.	The heater is not working.
+Die Heizung ist wieder in Ordnung.	The heater is working again.
+Der Wasserhahn tropft.	The faucet is dripping.
+Das Wasser läuft nicht ab.	The water doesn't drain.
+Der Abfluss ist verstopft.	The drain is clogged.
+Die Waschmaschine ist kaputt.	The washing machine is broken.
+Das Fenster geht nicht zu.	The window doesn't close.
+Die Internetverbindung funktioniert nicht.	The internet connection is not working.
+das Rohr, die Rohre	pipe
+das Kabel, die Kabel	cable
+der Hausmeister, die Hausmeister	janitor (male)
+die Hausmeisterin, die Hausmeisterinnen	janitor (female)
+
+# 44 - Cleaning up
+Das ist sauber.	It's clean.
+Das ist schmutzig.	It's dirty.
+das Putzmittel, die Putzmittel	cleaning detergent
+der Putzlappen, die Putzlappen	cleaning rag
+Ich muss die Küche putzen.	I have to clean the kitchen.
+Du musst die Wohnung aufräumen.	You have to tidy up the apartment. (informal)
+(etwas) fegen (fegt, fegte, hat gefegt)	to sweep
+(etwas) wischen (wischt, wischte, hat gewischt)	to mop/to wipe something
+Kannst du bitte spülen?	Can you please wash the dishes? (informal)
+Ich muss staubsaugen.	I have to vacuum.
+Wo ist der Staubsauger?	Where is the vacuum cleaner?
+der Müll (nur Singular)	garbage
+Kannst du bitte den Müll rausbringen?	Can you take out the garbage, please? (informal)
+das Altglas weg|bringen (bringt weg, brachte weg, hat weggebracht)	to take the glass to the recycling container
+
+# 45 - At the bank
+die Bank, die Banken	bank
+Ich gehe zur Bank.	I'm going to the bank.
+das Bankkonto, die Bankkonten	bank account
+Ich möchte ein Konto eröffnen.	I would like to open a bank account.
+der Kontoauszug, die Kontoauszüge	bank statement
+die Überweisung, die Überweisungen	money transfer
+Ich möchte Geld überweisen.	I would like to transfer money.
+Ich muss Geld abheben.	I have to withdraw money.
+der Zins, die Zinsen (meist im Plural)	interest
+die EC-Karte, die EC-Karten	debit card
+die Kreditkarte, die Kreditkarten	credit card
+die Kontonummer, die Kontonummern	account number
+die IBAN, die IBANs (Abkürzung für: International Bank Account Number)	IBAN
+die Geheimzahl, die Geheimzahlen	PIN
+
+# 46 - Weather
+Wie ist das Wetter?	What's the weather like?
+Das Wetter ist gut.	The weather's nice.
+Die Sonne scheint.	The sun is shining.
+Das Wetter ist schlecht.	The weather is bad.
+Es regnet.	It's raining.
+Ich brauche einen Regenschirm.	I need an umbrella.
+Ich friere.	I'm freezing.
+Es schneit.	It's snowing.
+der Wind, die Winde (Plural selten)	wind
+Es ist windig.	It's windy.
+Mir ist kalt.	I'm cold.
+Mir ist heiß.	I'm hot.
+Morgen werden es 30 Grad.	It's going to be 30 degrees Celsius tomorrow.
+Heute sind es minus 5 Grad.	It's minus five degrees Celsius today.
+Zieh dich warm an.	Dress warmly. (informal)
+
+# 47 - Sports and leisure
+die Freizeit (nur Singular)	spare time
+Was machst du in deiner Freizeit?	What do you do in your spare time? (informal)
+Ich mache Sport.	I work out.
+Ich spiele Fußball.	I play soccer.
+Ich tanze gern.	I like dancing.
+Ich gehe spazieren.	I go for a walk.
+Ich gehe joggen.	I go jogging.
+Ich gehe schwimmen.	I go swimming.
+Ich gehe klettern.	I go climbing.
+Ich gehe wandern.	I go hiking.
+Ich fahre gern Fahrrad.	I like bike riding.
+Ich gehe ins Fitnessstudio.	I go to the gym.
+Ich schwimme gern.	I like swimming.
+Ich fahre gerne Ski.	I like skiing.
+Kommst du mit?	Do you want to come along? (informal)
+
+# 48 - Hobbies
+das Hobby, die Hobbys	hobby
+Was sind deine Hobbys?	What are your hobbies? (informal)
+Ich lese gern.	I like reading.
+Ich koche gern.	I like cooking.
+Ich höre gerne Musik.	I like listening to music.
+Ich singe gern.	I like singing.
+Ich gehe gern ins Kino.	I like going to the movies.
+Ich gehe gern ins Theater.	I like going to the theater.
+Ich fotografiere gern.	I like taking pictures.
+Ich male gern.	I like painting.
+Ich gehe gern ins Museum.	I like going to the museum.
+Ich surfe im Internet.	I surf the internet.
+Ich spiele Computerspiele.	I play computer games.
+Ich treffe mich mit Freunden.	I hang out with friends.
+Ich gehe gern shoppen.	I like going shopping.
+Ich höre lieber Musik.	I prefer listening to music.
+
+# 49 - Computers
+der Rechner, die Rechner	computer
+der Computer, die Computer (aus dem Englischen)	computer
+Kann ich deinen Rechner benutzen?	May I use your computer? (informal)
+das Tablet, die Tablets (aus dem Englischen)	tablet
+Ich habe ein Tablet.	I have a tablet.
+die Tastatur, die Tastaturen	keyboard
+die Maus, die Mäuse	mouse
+der Monitor, die Monitore	monitor
+Ich mache den Rechner an.	I'm turning on the computer.
+Ich fahre den Rechner runter.	I'm shutting down the computer.
+Ich speichere die Datei.	I'm saving the file.
+Ich lösche die Datei.	I'm deleting the file.
+Ich erstelle einen Ordner.	I'm creating a folder.
+die Datei, die Dateien	file
+der USB-Stick, die USB-Sticks	USB flash drive
+Ich habe die Datei auf einem Stick.	I have the file on a USB flash drive.
+die Festplatte, die Festplatten	hard disk
+der Drucker, die Drucker	printer
+Können Sie das für mich ausdrucken?	Can you print this for me? (formal)
+
+# 50 - On the internet
+Entschuldigung, gibt es hier WLAN?	Excuse me, do you have Wi-Fi here?
+Wie ist das Passwort?	What's the password?
+Ich habe kein Internet.	I don't have an internet connection.
+Ich habe kein Netz.	I don't have a network connection.
+Ich logge mich ein.	I'm logging in.
+Du musst dich anmelden.	You have to register. (informal)
+Du musst dich ausloggen.	You have to log out. (informal)
+Hast du dich abgemeldet?	Have you signed out? (informal)
+die Webseite, die Webseiten (alternativ: die Website, die Websites)	website
+die URL, die URLs	internet address
+die Internetadresse, die Internetadressen	internet address
+Das kannst du googeln.	You can google it. (informal)
+Ich muss eine Mail schicken.	I have to send an email.
+Ich kann die Datei nicht herunterladen.	I can't download the file.
+Ich möchte eine App installieren.	I would like to install an app.
+Kannst du den Link teilen?	Can you share the link? (informal)
+
+# 51 - Soccer
+(der) Fußball (hier nur Singular, selten mit Artikel)	soccer
+das Stadion, die Stadien	stadium
+Ich gehe ins Stadion.	I'm going to the stadium.
+das Spiel, die Spiele	game/match
+die Mannschaft, die Mannschaften	team
+der Torwart, die Torwarte	goalkeeper (male)
+die Torwartin, die Torwartinnen	goalkeeper (female)
+der Stürmer, die Stürmer	striker (male)
+die Stürmerin, die Stürmerinnen	striker (female)
+Er schießt ein Tor.	He scores a goal.
+Tor!	Goal!
+der Verteidiger, die Verteidiger	defender (male)
+die Verteidigerin, die Verteidigerinnen	defender (female)
+der Schiedsrichter, die Schiedsrichter	referee (male)
+die Schiedsrichterin, die Schiedsrichterinnen	referee (female)
+Es steht unentschieden.	It is a draw.
+Für wen bist du?	Who are you cheering for? (informal)
+Was ist deine Lieblingsmannschaft?	What is your favorite team? (informal)
+der Fan, die Fans (aus dem Englischen)	fan
+Wir haben gewonnen!	We won!
+
+# 52 - Partying
+Wir gehen feiern.	We're going out to party.
+Sollen wir ausgehen?	Should we go out?
+Ich treffe mich mit Freunden.	I'm meeting friends.
+das Wochenende, die Wochenenden	weekend
+die Kneipe, die Kneipen	pub
+Lass uns in die Kneipe gehen.	Let's go to the pub.
+Möchtest du tanzen?	Would you like to dance?
+der Club, die Clubs	club
+Wir gehen in den Club.	We're going to the club.
+der Cocktail, die Cocktails (aus dem Englischen)	cocktail
+das Bier, die Biere (nach Zahl: Bier)	beer
+Ich gebe dir einen aus.	This one's on me. (informal)
+Du bist betrunken.	You are drunk. (informal)
+
+# 53 - Where are you going?
+Wohin gehst du?	Where are you going? (informal)
+Ich gehe zum Supermarkt.	I'm going to the supermarket.
+Ich gehe zur Apotheke.	I'm going to the pharmacy.
+Ich gehe zur Bank.	I'm going to the bank.
+Ich gehe zu meinem Vater.	I'm going to my father's place.
+Ich gehe zum Arzt.	I'm going to the doctor.
+Ich gehe zum Auto.	I'm going to the car.
+Ich gehe in die Bibliothek.	I'm going to the library.
+Ich gehe in den Park.	I'm going to the park.
+Ich gehe ins Büro.	I'm going to the office.
+Ich gehe ins Kino.	I'm going to the movies.
+
+# 54 - In a restaurant
+das Restaurant, die Restaurants (aus dem Französischen)	restaurant
+Hier ist die Speisekarte.	Here is the menu.
+die Vorspeise, die Vorspeisen	appetizer
+die Hauptspeise, die Hauptspeisen	main course
+der Nachtisch, die Nachtische (Plural selten)	dessert
+Ich nehme eine Suppe.	I'd like a soup.
+Haben Sie Salat?	Do you have salads?
+Ich hätte gern ein Schnitzel.	I'd like a schnitzel.
+Wir haben kein Schnitzel.	We don't have schnitzel.
+Wir haben heute Spaghetti.	We have spaghetti today.
+Ich nehme das Menü 1.	I'd like menu 1.
+Die Rechnung bitte!	The bill, please!
+Ich möchte gerne zahlen.	I'd like to pay.
+Zusammen oder getrennt?	Will you pay together or separately?
+Wir möchten bitte getrennt zahlen.	We'd like to pay separately, please.
+
+# 55 - Sweets and snacks
+die Schokolade (nur Singular)	chocolate
+Ich esse gerne Schokolade.	I like to eat chocolate.
+die Praline, die Pralinen	chocolate truffle
+das Gummibärchen, die Gummibärchen	gummy bear
+das Eis (nur Singular)	ice cream
+Eine Kugel Eis bitte!	One scoop of ice cream, please!
+der Keks, die Kekse	cookie/biscuit
+der Kuchen, die Kuchen	cake
+das Bonbon, die Bonbons (aus dem Französischen)	candy
+das Kaugummi, die Kaugummis (alternativ: der Kaugummi, die Kaugummis)	chewing gum
+der Chip, die Chips (meist im Plural, aus dem Englischen)	chips
+Ich esse oft Chips.	I often eat chips.
+die Erdnuss, die Erdnüsse	peanut
+das Popcorn (nur Singular, aus dem Englischen)	popcorn
+
+# 56 - Cooking
+Wir kochen zusammen.	We cook together.
+Ich schneide die Zwiebeln.	I'll chop the onions.
+Du schälst die Kartoffeln.	You peel the potatoes.
+der Topf, die Töpfe	pot
+die Pfanne, die Pfannen	pan
+Ich brate die Kartoffeln.	I'll fry the potatoes.
+Alles gut umrühren.	Stir everything well!
+Mit Salz und Pfeffer würzen.	Season with salt and pepper!
+Wir backen einen Kuchen.	We're baking a cake.
+Wir fügen Mehl hinzu.	We add flour.
+der Liter, die Liter	liter
+ein Liter	one liter
+das Gramm, die Gramme (nach Zahl: Gramm)	gram
+100 Gramm	100 grams
+der Teelöffel, die Teelöffel	teaspoon
+ein Teelöffel	one teaspoon
+Wir müssen den Ofen vorheizen.	We have to preheat the oven.
