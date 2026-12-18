@@ -29,6 +29,10 @@ final class StudySet {
     @Relationship(deleteRule: .cascade, inverse: \Flashcard.studySet)
     var cards: [Flashcard]? = []
 
+    /// Pages of notes linked to this set.
+    @Relationship(deleteRule: .nullify, inverse: \NotePage.linkedStudySet)
+    var linkedPages: [NotePage]? = []
+
     init(title: String, summary: String = "", createdAt: Date = .now, sourceIdentifier: String? = nil) {
         self.title = title
         self.summary = summary
@@ -47,6 +51,21 @@ extension StudySet {
     /// Cards in the order the user created / imported them.
     var orderedCards: [Flashcard] {
         cardList.sorted { $0.position < $1.position }
+    }
+
+    /// Card counts for progress bars, in one pass over the cards.
+    var progressCounts: (total: Int, mastered: Int, learning: Int) {
+        var mastered = 0
+        var learning = 0
+        let cards = cardList
+        for card in cards {
+            switch card.learnStage {
+            case .mastered: mastered += 1
+            case .learning: learning += 1
+            default: break
+            }
+        }
+        return (cards.count, mastered, learning)
     }
 
     var masteredCardCount: Int {

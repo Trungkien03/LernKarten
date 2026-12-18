@@ -1,23 +1,58 @@
 import Foundation
 import SwiftData
 
-/// Creates, moves and deletes folders, and files study sets into them.
+/// Where an item of the library can be moved: the top level, a folder, or (for pages) under another page.
+enum LibraryDestination {
+    case top
+    case folder(StudyFolder)
+    case page(NotePage)
+
+    init(_ folder: StudyFolder?) {
+        self = folder.map(LibraryDestination.folder) ?? .top
+    }
+
+    /// The folder, or `nil` for the top level and for pages.
+    var folder: StudyFolder? {
+        if case .folder(let folder) = self { return folder }
+        return nil
+    }
+
+    func isSame(as other: LibraryDestination) -> Bool {
+        switch (self, other) {
+        case (.top, .top): true
+        case (.folder(let lhs), .folder(let rhs)): lhs === rhs
+        case (.page(let lhs), .page(let rhs)): lhs === rhs
+        default: false
+        }
+    }
+}
+
+/// Creates, moves and deletes folders, and files study sets and pages into them.
+/// Flashcard folders and page folders use the same rules.
 enum LibraryOrganizer {
     enum MoveError: LocalizedError, Equatable {
         case folderIntoItself
+        case pageIntoItself
+        case folderIntoPage
 
         var errorDescription: String? {
             switch self {
             case .folderIntoItself: String(localized: "Không thể chuyển thư mục vào chính nó hoặc thư mục con của nó.", bundle: .appLanguage)
+            case .pageIntoItself: String(localized: "Không thể chuyển trang vào chính nó hoặc trang con của nó.", bundle: .appLanguage)
+            case .folderIntoPage: String(localized: "Không thể chuyển thư mục vào một trang.", bundle: .appLanguage)
             }
         }
     }
 
+    /// The new folder gets the parent's kind; at the top level, `kind` decides.
     @MainActor
     @discardableResult
-    static func createFolder(named name: String, in parentFolder: StudyFolder?, context: ModelContext) -> StudyFolder {
+    static func createFolder(named name: String, in parentFolder: StudyFolder?, kind: FolderContentKind = .studySets, context: ModelContext) -> StudyFolder {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let folder = StudyFolder(name: trimmedName.isEmpty ? String(localized: "Thư mục mới", bundle: .appLanguage) : trimmedName)
+        let folder = StudyFolder(
+            name: trimmedName.isEmpty ? String(localized: "Thư mục mới", bundle: .appLanguage) : trimmedName,
+            contentKind: parentFolder?.contentKind ?? kind
+        )
         context.insert(folder)
         folder.parent = parentFolder
         parentFolder?.markAsUpdated()
@@ -54,6 +89,9 @@ enum LibraryOrganizer {
         for subfolder in folder.subfolderList where !subfolder.isDeleted {
             subfolder.parent = parentFolder
         }
+        for page in folder.pageList where !page.isDeleted {
+            page.folder = parentFolder
+        }
         parentFolder?.markAsUpdated()
         context.delete(folder)
     }
@@ -66,6 +104,7 @@ enum LibraryOrganizer {
             deleteFolderAndContents(subfolder, context: context)
         }
         folder.studySetList.forEach(context.delete)
+        folder.pageList.forEach { deletePage($0, context: context) }
         context.delete(folder)
     }
 
@@ -99,13 +138,18 @@ enum LibraryOrganizer {
         return (movedCount, skippedFolders)
     }
 
-    /// Deletes the selected study sets, then the selected folders (deepest first).
+    /// Deletes the selected study sets and pages, then the selected folders (deepest first).
     /// Like `deleteFolder`, a deleted folder's other contents move up to its parent.
     @MainActor
-    static func delete(folders: [StudyFolder], studySets: [StudySet], context: ModelContext) {
+    static func delete(folders: [StudyFolder], studySets: [StudySet], pages: [NotePage] = [], context: ModelContext) {
         for studySet in studySets {
             studySet.folder?.markAsUpdated()
             context.delete(studySet)
+        }
+        // A page inside another selected page goes with it.
+        let topPages = pages.filter { page in !pages.contains { $0 !== page && page.isWithin($0) } }
+        for page in topPages where !page.isDeleted {
+            deletePage(page, context: context)
         }
         let deepestFirst = folders.sorted { $0.ancestors.count > $1.ancestors.count }
         for folder in deepestFirst {
@@ -173,9 +217,10 @@ enum LibraryOrganizer {
     /// Folders a study set or folder can be moved into, depth-first with their nesting level.
     /// When moving a folder, that folder and everything inside it are left out.
     @MainActor
-    static func moveDestinations(excluding movingFolder: StudyFolder?, context: ModelContext) -> [(folder: StudyFolder, depth: Int)] {
+    static func moveDestinations(excluding movingFolder: StudyFolder?, kind: FolderContentKind = .studySets, context: ModelContext) -> [(folder: StudyFolder, depth: Int)] {
+        let kindRawValue = kind.rawValue
         let rootFolders = (try? context.fetch(FetchDescriptor<StudyFolder>(
-            predicate: #Predicate { $0.parent == nil },
+            predicate: #Predicate { $0.parent == nil && $0.contentKindRawValue == kindRawValue },
             sortBy: [SortDescriptor(\.name)]
         ))) ?? []
 
@@ -219,7 +264,7 @@ extension LibraryOrganizer {
         // Repeat so a folder that only contained empty folders goes too.
         while true {
             let emptyFolders = ((try? context.fetch(FetchDescriptor<StudyFolder>())) ?? [])
-                .filter { $0.subfolderList.isEmpty && $0.studySetList.isEmpty }
+                .filter(\.isEmpty)
             guard !emptyFolders.isEmpty else { break }
             emptyFolders.forEach(context.delete)
             try? context.save()

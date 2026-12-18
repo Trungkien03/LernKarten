@@ -69,7 +69,7 @@ struct LibraryBackupView: View {
             Button("Thay thế toàn bộ thư viện", role: .destructive) { restore(backup, replacingExisting: true) }
             Button("Thêm vào thư viện hiện tại") { restore(backup, replacingExisting: false) }
         } message: { backup in
-            Text("Tệp sao lưu ngày \(backup.exportedAt.formatted(date: .abbreviated, time: .shortened)) có \(backup.studySets.count) học phần và \(backup.cardCount) thẻ. \"Thay thế\" xóa thư viện hiện tại trên mọi thiết bị dùng chung iCloud rồi khôi phục y như tệp sao lưu.")
+            Text("Tệp sao lưu ngày \(backup.exportedAt.formatted(date: .abbreviated, time: .shortened)) có \(backup.studySets.count) học phần, \(backup.cardCount) thẻ và \(backup.pageCount) trang. \"Thay thế\" xóa thư viện hiện tại trên mọi thiết bị dùng chung iCloud rồi khôi phục y như tệp sao lưu.")
         }
         .alert("Hoàn tất", isPresented: isShowingResult) {
             Button("OK", role: .cancel) {}
@@ -111,7 +111,7 @@ struct LibraryBackupView: View {
         do {
             let summary = try LibraryBackupService.restore(backup, into: modelContext, replacingExisting: replacingExisting)
             hapticTrigger.fire(.success)
-            resultMessage = String(localized: "Đã khôi phục \(summary.studySetCount) học phần và \(summary.cardCount) thẻ.", bundle: .appLanguage)
+            resultMessage = String(localized: "Đã khôi phục \(summary.studySetCount) học phần, \(summary.cardCount) thẻ và \(summary.pageCount) trang.", bundle: .appLanguage)
         } catch {
             errorMessage = error.localizedDescription
         }

@@ -6,6 +6,8 @@ struct FolderEditorSheet: View {
     /// `nil` creates a new folder.
     let folder: StudyFolder?
     let parentFolder: StudyFolder?
+    /// The kind of a new top-level folder; subfolders take their parent's kind.
+    var kind: FolderContentKind = .studySets
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -52,7 +54,7 @@ struct FolderEditorSheet: View {
             folder.name = trimmedName
             folder.markAsUpdated()
         } else {
-            LibraryOrganizer.createFolder(named: trimmedName, in: parentFolder, context: modelContext)
+            LibraryOrganizer.createFolder(named: trimmedName, in: parentFolder, kind: kind, context: modelContext)
         }
         dismiss()
     }

@@ -6,11 +6,11 @@ struct LibraryView: View {
     @Binding var selection: SidebarItem?
 
     @Environment(\.modelContext) private var modelContext
-    @Query(filter: #Predicate<StudyFolder> { $0.parent == nil }) private var rootFolders: [StudyFolder]
+    // Only flashcard folders: page folders are shown by `PagesLibraryView`.
+    @Query(filter: #Predicate<StudyFolder> { $0.parent == nil && $0.contentKindRawValue == "" }) private var rootFolders: [StudyFolder]
     @Query(filter: #Predicate<StudySet> { $0.folder == nil }, sort: \StudySet.updatedAt, order: .reverse)
     private var rootStudySets: [StudySet]
-    @Query(filter: #Predicate<Flashcard> { $0.isStarred }) private var starredCards: [Flashcard]
-    @Query private var allFolders: [StudyFolder]
+    @Query(filter: #Predicate<StudyFolder> { $0.contentKindRawValue == "" }) private var allFolders: [StudyFolder]
     @Query(sort: \StudySet.title) private var allStudySets: [StudySet]
 
     @State private var activeSheet: LibrarySheet?
@@ -49,7 +49,7 @@ struct LibraryView: View {
         }
         // Dropping onto the list itself (outside any folder) moves the item to the top level.
         .dropDestination(for: LibraryItemTransfer.self) { droppedItems, _ in
-            handleDrop(droppedItems, into: nil)
+            handleDrop(droppedItems, into: .top)
         }
         .overlay {
             if sortedRootFolders.isEmpty && rootStudySets.isEmpty {
@@ -158,65 +158,18 @@ struct LibraryView: View {
     }
 
     private func selectableRow(id: PersistentIdentifier, title: String, subtitle: String?, systemImage: String) -> some View {
-        let isSelected = selectedItemIDs.contains(id)
-        return HStack(spacing: Spacing.small) {
-            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                .font(.title3)
-                .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
-                .symbolEffect(.bounce, value: isSelected)
-            Image(systemName: systemImage)
-                .foregroundStyle(.tint)
-                .frame(width: 24)
-            VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
-                Text(title)
-                    .lineLimit(2)
-                if let subtitle {
-                    Text(subtitle)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .frame(minHeight: HitTarget.minimum)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            if isSelected {
-                selectedItemIDs.remove(id)
-            } else {
-                selectedItemIDs.insert(id)
-            }
+        LibrarySelectableRow(id: id, title: title, subtitle: subtitle, systemImage: systemImage, selectedItemIDs: $selectedItemIDs) {
             hapticTrigger.fire(.selection)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .listRowBackground(isSelected ? Color.accentColor.opacity(0.1) : nil)
     }
 
     private var selectionActionBar: some View {
-        let hasSelection = !selectedItemIDs.isEmpty
-        return VStack(spacing: Spacing.xSmall) {
-            Text(hasSelection ? String(localized: "Đã chọn \(selectedItemIDs.count) mục", bundle: .appLanguage) : String(localized: "Chạm để chọn thư mục hoặc học phần", bundle: .appLanguage))
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .contentTransition(.numericText())
-            HStack(spacing: Spacing.small) {
-                SelectionActionButton("Di chuyển", systemImage: "folder") {
-                    activeSheet = .moveSelection
-                }
-                SelectionActionButton("Xóa", systemImage: "trash", role: .destructive) {
-                    isShowingDeleteSelectionConfirmation = true
-                }
-            }
-            .disabled(!hasSelection)
-        }
-        .padding(.horizontal, Spacing.medium)
-        .padding(.vertical, Spacing.small)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: CornerRadius.xLarge))
-        .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
-        .padding(.horizontal, Spacing.medium)
-        .padding(.bottom, Spacing.xSmall)
+        LibrarySelectionBar(
+            selectedCount: selectedItemIDs.count,
+            hint: String(localized: "Chạm để chọn thư mục hoặc học phần", bundle: .appLanguage),
+            onMove: { activeSheet = .moveSelection },
+            onDelete: { isShowingDeleteSelectionConfirmation = true }
+        )
     }
 
     private var selectedFolders: [StudyFolder] {
@@ -268,31 +221,8 @@ struct LibraryView: View {
     /// The Review list: every starred card from every study set.
     private var reviewRow: some View {
         NavigationLink(value: SidebarItem.review) {
-            HStack(spacing: Spacing.small) {
-                Image(systemName: "star.fill")
-                    .foregroundStyle(.yellow)
-                    .frame(width: 24)
-                VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
-                    Text("Ôn tập")
-                        .font(.headline)
-                    Text("Thẻ gắn sao từ mọi học phần")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: Spacing.xSmall)
-                Text("\(liveStarredCardCount)")
-                    .font(.callout.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
-            }
-            .padding(.vertical, Spacing.xxSmall)
+            ReviewRowLabel()
         }
-        .accessibilityLabel(String(localized: "Ôn tập, \(liveStarredCardCount) thẻ", bundle: .appLanguage))
-    }
-
-    /// Starred cards whose study set still exists.
-    private var liveStarredCardCount: Int {
-        starredCards.filter { $0.studySet != nil }.count
     }
 
     private var sortedRootFolders: [StudyFolder] {
@@ -418,7 +348,10 @@ struct LibraryView: View {
         )
     }
 
-    private func handleDrop(_ droppedItems: [LibraryItemTransfer], into destination: StudyFolder?) -> Bool {
+    private func handleDrop(_ droppedItems: [LibraryItemTransfer], into libraryDestination: LibraryDestination) -> Bool {
+        // Study sets and folders only go into folders (or the top level).
+        if case .page = libraryDestination { return false }
+        let destination = libraryDestination.folder
         var didMoveAnything = false
         for droppedItem in droppedItems {
             switch droppedItem.kind {
@@ -427,8 +360,11 @@ struct LibraryView: View {
                 withMotionAwareAnimation { LibraryOrganizer.move(studySet, to: destination) }
                 didMoveAnything = true
             case .folder:
-                guard let folder = modelContext.model(for: droppedItem.modelIdentifier) as? StudyFolder else { continue }
+                guard let folder = modelContext.model(for: droppedItem.modelIdentifier) as? StudyFolder,
+                      folder.contentKind == .studySets else { continue }
                 didMoveAnything = move(folder, to: destination) || didMoveAnything
+            case .page:
+                continue
             }
         }
         return didMoveAnything
@@ -493,5 +429,39 @@ private enum LibrarySheet: Identifiable {
         case .moveFolder(let folder): "moveFolder-\(folder.persistentModelID.hashValue)"
         case .moveSelection: "moveSelection"
         }
+    }
+}
+
+/// The Review row's label. It owns the starred-cards query, so saving a card refreshes only this
+/// row instead of the whole library tree.
+private struct ReviewRowLabel: View {
+    @Query(filter: #Predicate<Flashcard> { $0.isStarred }) private var starredCards: [Flashcard]
+
+    /// Starred cards whose study set still exists.
+    private var liveStarredCardCount: Int {
+        starredCards.filter { $0.studySet != nil }.count
+    }
+
+    var body: some View {
+        HStack(spacing: Spacing.small) {
+            Image(systemName: "star.fill")
+                .foregroundStyle(.yellow)
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
+                Text("Ôn tập")
+                    .font(.headline)
+                Text("Thẻ gắn sao từ mọi học phần")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: Spacing.xSmall)
+            Text("\(liveStarredCardCount)")
+                .font(.callout.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .contentTransition(.numericText())
+        }
+        .padding(.vertical, Spacing.xxSmall)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(String(localized: "Ôn tập, \(liveStarredCardCount) thẻ", bundle: .appLanguage))
     }
 }

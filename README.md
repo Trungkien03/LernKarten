@@ -89,12 +89,26 @@ Chạm ngôi sao trên một thẻ (trong danh sách thẻ hoặc khi đang họ
 - **Tạo nhiều học phần một lần**: thêm dòng `# Tiêu đề` trước mỗi nhóm thẻ, hoặc chọn nhiều tệp cùng lúc (mỗi tệp thành một học phần). Có thể gom tất cả vào một thư mục mới.
 - **Thêm thẻ nhanh**: nút *Lưu & thêm tiếp* giữ cửa sổ mở để gõ liên tục nhiều thẻ.
 - **Xuất** ra clipboard, Share Sheet hoặc tệp.
-- **Sao lưu & khôi phục** cả thư viện ra một tệp `.json`: thư mục, thẻ, thẻ gắn sao, tiến độ từng thẻ, vị trí Thẻ ghi nhớ, lịch sử hoạt động và các phiên học dở. Khôi phục có thể thay toàn bộ thư viện hoặc thêm vào. Dùng để chuyển dữ liệu sang tài khoản iCloud khác hoặc từ bản build Development sang bản phát hành.
+- **Sao lưu & khôi phục** cả thư viện ra một tệp `.json`: thư mục, thẻ, trang ghi chép, thẻ gắn sao, tiến độ từng thẻ, vị trí Thẻ ghi nhớ, lịch sử hoạt động và các phiên học dở. Khôi phục có thể thay toàn bộ thư viện hoặc thêm vào. Dùng để chuyển dữ liệu sang tài khoản iCloud khác hoặc từ bản build Development sang bản phát hành.
 - Màn **Dung lượng & dữ liệu** cho biết cơ sở dữ liệu, bộ nhớ đệm và RAM đang dùng bao nhiêu, và cho phép xoá bộ nhớ đệm, xoá lịch sử cũ, xoá thư mục trống hoặc xoá cả thư mục cùng học phần bên trong.
+
+### Trang ghi chép
+
+Tab **Trang** ở thanh dưới (thanh bên trên iPad và Mac) dùng để ghi chép kiểu Notion: ngữ pháp, bảng chia động từ, mẫu câu.
+
+- Trang lồng nhau không giới hạn, mỗi trang có tiêu đề và biểu tượng emoji. Trang con hiện ở cuối trang cha và trong cây thư mục.
+- **Thư mục trang** riêng, dùng y như thư mục học phần: lồng nhau, đổi tên, chuyển, xoá, kéo thả, chọn nhiều mục để chuyển hoặc xoá cùng lúc. Một trang cũng chuyển được vào trong trang khác.
+- **Các loại khối**: văn bản, tiêu đề 1–3, danh sách chấm, danh sách số, việc cần làm, khối thu gọn, trích dẫn, chú thích nổi bật, đường kẻ, mã và bảng.
+- **Định dạng trong dòng**: đậm, nghiêng, gạch chân, gạch ngang và mã.
+- **Thao tác khối**: thêm, xoá, nhân bản, đổi loại, thụt lề và kéo để sắp xếp (khối con đi cùng khối cha). Trên iPhone có thanh công cụ ngay trên bàn phím.
+- **Gõ tắt kiểu Markdown** ở đầu dòng: `# ` / `## ` / `### ` (tiêu đề), `- ` (danh sách chấm), `1. ` (danh sách số), `[] ` (việc cần làm), `> ` (khối thu gọn), `" ` (trích dẫn), `---` (đường kẻ), ```` ``` ```` (mã). Gõ `/` để chọn loại khối. Dán văn bản Markdown nhiều dòng (kể cả bảng `| a | b |`) sẽ thành nhiều khối.
+- Phím tắt trên Mac và iPad có bàn phím: ⌘B, ⌘I, ⌘U, ⌘⇧X (gạch ngang), ⌘E (mã), Tab / ⇧Tab (thụt lề), ⌘⌥↑ / ⌘⌥↓ (chuyển khối).
+- **Liên kết trang với một học phần**, và **tạo thẻ từ trang**: một bảng (cột 1 là thuật ngữ, các cột còn lại là định nghĩa) hoặc một danh sách dạng `Wort — nghĩa` thành thẻ trong học phần mới hoặc có sẵn.
+- Chia sẻ trang dưới dạng Markdown.
 
 ### Đồng bộ, ngôn ngữ, giao diện
 
-- Đồng bộ học phần, tiến độ, thẻ gắn sao và kỷ lục giữa iPhone, iPad và Mac qua iCloud (cùng Apple ID là được).
+- Đồng bộ học phần, trang ghi chép, tiến độ, thẻ gắn sao và kỷ lục giữa iPhone, iPad và Mac qua iCloud (cùng Apple ID là được).
 - Giao diện tiếng Việt, tiếng Anh, tiếng Đức và tiếng Nhật, đổi ngay trong Cài đặt mà không cần mở lại app.
 - Hỗ trợ Dark Mode, Dynamic Type và Reduce Motion. Có phản hồi rung khi trả lời đúng/sai, tắt được trong Cài đặt.
 
@@ -106,7 +120,7 @@ Toàn bộ app là **một target SwiftUI** chạy trên iOS, iPadOS và macOS. 
 flowchart LR
     V["Views (SwiftUI)"] --> S["Session / ViewModel<br/>@Observable"]
     S --> L["Logic thuần<br/>AnswerEvaluator, QuestionFactory,<br/>CardTextParser, StudyStatistics"]
-    S --> M["SwiftData models<br/>StudyFolder · StudySet · Flashcard · StudyActivityLog"]
+    S --> M["SwiftData models<br/>StudyFolder · StudySet · Flashcard ·<br/>NotePage · StudyActivityLog"]
     M <--> C["CloudKit<br/>private database"]
 ```
 
@@ -114,7 +128,8 @@ flowchart LR
 - **Nguồn học** (`StudySource`) là một học phần hoặc danh sách Ôn tập, nên cả năm chế độ dùng chung cho cả hai.
 - **Phiên dở** được lưu riêng trên từng máy (`StudyResumeStore`, một tệp JSON nhỏ cho mỗi chế độ và nguồn học), tham chiếu thẻ bằng định danh ổn định. Đề Kiểm tra được dựng lại y hệt từ seed ngẫu nhiên đã lưu. Danh sách Ôn tập dùng lại cờ gắn sao có sẵn nên không phải đổi schema CloudKit.
 - **Logic thuần** không phụ thuộc giao diện nên test được dễ: chấm đáp án, sinh câu hỏi, đọc văn bản nhập, tính thống kê.
-- **Dữ liệu** dùng SwiftData với bốn model. Tiến độ ghi trên từng `Flashcard`. Hoạt động theo ngày (số câu, thời gian học) ghi vào `StudyActivityLog`, mỗi ngày một dòng cho mỗi chế độ.
+- **Dữ liệu** dùng SwiftData với năm model. Tiến độ ghi trên từng `Flashcard`. Hoạt động theo ngày (số câu, thời gian học) ghi vào `StudyActivityLog`, mỗi ngày một dòng cho mỗi chế độ.
+- **Trang ghi chép** (`NotePage`) lưu toàn bộ khối của trang thành một khối JSON (`PageContent`) trong một thuộc tính `Data`, nên sửa một trang chỉ đổi một bản ghi CloudKit. Khối lồng nhau là danh sách phẳng có mức thụt lề. `PageDocument` chứa mọi thao tác trên khối (tách dòng, gộp, đổi loại, thụt lề, chuyển, dán Markdown) và được test riêng. Mỗi khối có chữ được sửa trong một `UITextView` / `NSTextView` riêng. Thư mục trang dùng chung model `StudyFolder` với thư mục học phần, phân biệt bằng `contentKindRawValue`.
 - **Đồng bộ** dùng SwiftData + CloudKit. Vì CloudKit không hỗ trợ ràng buộc `unique`, mọi thuộc tính đều có giá trị mặc định, quan hệ đều optional, và `StudySetDeduplicator` gộp các bản trùng (ví dụ bộ từ mẫu được tạo trên hai máy), giữ tiến độ cao hơn của từng thẻ. Nếu một bộ có sẵn lại chứa hai bản của cùng một thẻ, nó giữ bản nằm đúng vị trí gốc, nên mọi thiết bị đều giữ cùng một thẻ. Nếu iCloud không dùng được, app tự chuyển sang lưu cục bộ.
 
 ### Thư mục
@@ -134,7 +149,8 @@ LernKarten/
 │   └── Extensions/      Tiện ích dùng chung cho iOS và macOS
 ├── Features/            Mỗi màn một thư mục: View + session của màn đó
 │   ├── Library/  StudySetDetail/  Review/  Flashcards/  Learn/  Write/
-│   └── Match/    Test/  Statistics/  ImportExport/  Settings/
+│   ├── Match/    Test/  Statistics/  ImportExport/  Settings/
+│   └── Pages/           Thư viện trang và trình soạn khối (Editor/)
 ├── Shared/Components/   Thành phần giao diện dùng lại (nút đáp án, thanh tiến độ…)
 └── Resources/           Asset, String Catalog, dữ liệu từ vựng mẫu
 LernKartenTests/         Unit test (Swift Testing)

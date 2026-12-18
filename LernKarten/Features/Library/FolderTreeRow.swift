@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A folder that expands to show its subfolders and study sets, recursively.
-/// Study sets and folders can be dropped onto it.
+/// A folder that expands to show its subfolders and study sets (or pages), recursively.
+/// Items of the same kind and folders can be dropped onto it.
 struct FolderTreeRow: View {
     let folder: StudyFolder
     let actions: LibraryActions
@@ -18,11 +18,17 @@ struct FolderTreeRow: View {
             ForEach(folder.sortedSubfolders) { subfolder in
                 FolderTreeRow(folder: subfolder, actions: actions)
             }
-            ForEach(folder.sortedStudySets) { studySet in
-                LibraryStudySetRow(studySet: studySet, actions: actions)
+            if isPageFolder {
+                ForEach(folder.sortedPages) { page in
+                    PageTreeRow(page: page, actions: actions)
+                }
+            } else {
+                ForEach(folder.sortedStudySets) { studySet in
+                    LibraryStudySetRow(studySet: studySet, actions: actions)
+                }
             }
-            if folder.subfolderList.isEmpty && folder.studySetList.isEmpty {
-                Text("Thư mục trống — kéo học phần vào đây")
+            if folder.isEmpty {
+                Text(isPageFolder ? "Thư mục trống — kéo trang vào đây" : "Thư mục trống — kéo học phần vào đây")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -30,6 +36,8 @@ struct FolderTreeRow: View {
             folderLabel
         }
     }
+
+    private var isPageFolder: Bool { folder.contentKind == .pages }
 
     private var folderLabel: some View {
         HStack(spacing: Spacing.small) {
@@ -40,10 +48,12 @@ struct FolderTreeRow: View {
             Text(folder.name)
                 .lineLimit(1)
             Spacer(minLength: Spacing.xSmall)
-            Text("\(folder.totalStudySetCount)")
+            // Counted once per render: the count walks every subfolder.
+            let itemCount = folder.totalItemCount
+            Text("\(itemCount)")
                 .font(.callout.monospacedDigit())
                 .foregroundStyle(.secondary)
-                .accessibilityLabel("\(folder.totalStudySetCount) học phần")
+                .accessibilityLabel(isPageFolder ? String(localized: "\(itemCount) trang", bundle: .appLanguage) : String(localized: "\(itemCount) học phần", bundle: .appLanguage))
         }
         .padding(.vertical, Spacing.xxSmall)
         .contentShape(Rectangle())
@@ -64,7 +74,7 @@ struct FolderTreeRow: View {
                 .padding(Spacing.xSmall)
         }
         .dropDestination(for: LibraryItemTransfer.self) { droppedItems, _ in
-            let didMove = actions.dropItems(droppedItems, folder)
+            let didMove = actions.dropItems(droppedItems, .folder(folder))
             if didMove { withMotionAwareAnimation { isExpanded = true } }
             return didMove
         } isTargeted: { isTargeted in
@@ -83,8 +93,12 @@ struct FolderTreeRow: View {
                 .tint(.teal)
         }
         .contextMenu {
-            Button("Học phần mới ở đây", systemImage: "square.and.pencil") { actions.createStudySet(folder) }
-            Button("Nhập vào thư mục này", systemImage: "square.and.arrow.down") { actions.importStudySet(folder) }
+            if isPageFolder {
+                Button("Trang mới ở đây", systemImage: "doc.badge.plus") { actions.createPage(.folder(folder)) }
+            } else {
+                Button("Học phần mới ở đây", systemImage: "square.and.pencil") { actions.createStudySet(folder) }
+                Button("Nhập vào thư mục này", systemImage: "square.and.arrow.down") { actions.importStudySet(folder) }
+            }
             Button("Thư mục con mới", systemImage: "folder.badge.plus") { actions.createFolder(folder) }
             Divider()
             Button("Đổi tên", systemImage: "pencil") { actions.renameFolder(folder) }

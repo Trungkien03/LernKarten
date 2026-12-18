@@ -13,6 +13,8 @@ enum AppSettings {
         static let isCorrectAnswerSpeechEnabled = "settings.isCorrectAnswerSpeechEnabled"
         static let isShuffleByDefaultEnabled = "settings.isShuffleByDefaultEnabled"
         static let speechRate = "settings.speechRate"
+        /// Which library the sidebar shows: flashcards or pages.
+        static let sidebarSection = "settings.sidebarSection"
     }
 
     enum Defaults {

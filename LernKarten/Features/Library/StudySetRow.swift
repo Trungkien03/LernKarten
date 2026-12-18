@@ -5,22 +5,23 @@ struct StudySetRow: View {
     let studySet: StudySet
 
     var body: some View {
-        let cards = studySet.cardList
+        // One pass over the cards: rows are rebuilt often and a folder can hold many sets.
+        let counts = studySet.progressCounts
 
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Text(studySet.title)
                 .font(.headline)
                 .lineLimit(2)
-            Label("\(cards.count) thẻ", systemImage: "rectangle.stack")
+            Label("\(counts.total) thẻ", systemImage: "rectangle.stack")
                 .labelStyle(CompactLabelStyle())
                 .font(.caption)
                 .foregroundStyle(.secondary)
             StudyProgressBar(
                 segments: [
-                    .init(value: studySet.masteredCardCount, color: .green),
-                    .init(value: cards.filter { $0.learnStage == .learning }.count, color: .orange),
+                    .init(value: counts.mastered, color: .green),
+                    .init(value: counts.learning, color: .orange),
                 ],
-                total: cards.count
+                total: counts.total
             )
         }
         .padding(.vertical, Spacing.xxSmall)

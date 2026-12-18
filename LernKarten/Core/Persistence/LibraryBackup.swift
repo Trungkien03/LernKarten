@@ -2,7 +2,10 @@ import Foundation
 import SwiftData
 
 /// A full copy of the library: folders, study sets, cards with all their progress, study history,
-/// and the unfinished Learn / Spell / Match / Test sessions of this device.
+/// pages of notes, and the unfinished Learn / Spell / Match / Test sessions of this device.
+///
+/// Still format 1: pages and the folder kind were added as optional fields, so backups made before
+/// pages existed restore as before, and older app versions simply skip the pages.
 ///
 /// Used to move a library between iCloud environments or accounts, where sync cannot carry it.
 struct LibraryBackup: Codable, Equatable {
@@ -15,6 +18,8 @@ struct LibraryBackup: Codable, Equatable {
     var activityLogs: [ActivityLog]
     /// Files from `StudyResumeStore`; card and set identifiers inside are mapped to the new ones on restore.
     var resumeSnapshots: [ResumeSnapshot]
+    /// `nil` in backups made before pages existed.
+    var pages: [PageRecord]?
 
     struct Folder: Codable, Equatable {
         var id: String
@@ -23,6 +28,21 @@ struct LibraryBackup: Codable, Equatable {
         var updatedAt: Date
         var parentID: String?
         var sourceIdentifier: String?
+        /// `FolderContentKind` raw value; `nil` (older backups) means a flashcard folder.
+        var contentKind: String?
+    }
+
+    struct PageRecord: Codable, Equatable {
+        var id: String
+        var title: String
+        var icon: String
+        var createdAt: Date
+        var updatedAt: Date
+        var position: Double
+        var folderID: String?
+        var parentPageID: String?
+        var linkedStudySetID: String?
+        var content: PageContent
     }
 
     struct StudySetRecord: Codable, Equatable {
@@ -76,6 +96,7 @@ struct LibraryBackup: Codable, Equatable {
     }
 
     var cardCount: Int { studySets.reduce(0) { $0 + $1.cards.count } }
+    var pageCount: Int { pages?.count ?? 0 }
 }
 
 enum LibraryBackupError: LocalizedError {
@@ -122,6 +143,7 @@ enum LibraryBackupService {
         let folders = try context.fetch(FetchDescriptor<StudyFolder>())
         let studySets = try context.fetch(FetchDescriptor<StudySet>())
         let logs = try context.fetch(FetchDescriptor<StudyActivityLog>())
+        let pages = try context.fetch(FetchDescriptor<NotePage>())
 
         return LibraryBackup(
             formatVersion: LibraryBackup.currentFormatVersion,
@@ -133,7 +155,8 @@ enum LibraryBackupService {
                     createdAt: folder.createdAt,
                     updatedAt: folder.updatedAt,
                     parentID: folder.parent.map(id(of:)),
-                    sourceIdentifier: folder.sourceIdentifier
+                    sourceIdentifier: folder.sourceIdentifier,
+                    contentKind: folder.contentKind == .studySets ? nil : folder.contentKindRawValue
                 )
             }
             .sorted { $0.createdAt != $1.createdAt ? $0.createdAt < $1.createdAt : $0.name < $1.name },
@@ -150,7 +173,22 @@ enum LibraryBackupService {
                 )
             }
             .sorted { $0.day != $1.day ? $0.day < $1.day : $0.modeRawValue < $1.modeRawValue },
-            resumeSnapshots: resumeSnapshots(in: resumeDirectory)
+            resumeSnapshots: resumeSnapshots(in: resumeDirectory),
+            pages: pages.map { page in
+                LibraryBackup.PageRecord(
+                    id: id(of: page),
+                    title: page.title,
+                    icon: page.icon,
+                    createdAt: page.createdAt,
+                    updatedAt: page.updatedAt,
+                    position: page.position,
+                    folderID: page.folder.map(id(of:)),
+                    parentPageID: page.parentPage.map(id(of:)),
+                    linkedStudySetID: page.linkedStudySet.map(id(of:)),
+                    content: page.content
+                )
+            }
+            .sorted { $0.createdAt != $1.createdAt ? $0.createdAt < $1.createdAt : $0.title < $1.title }
         )
     }
 
@@ -209,6 +247,7 @@ enum LibraryBackupService {
         var folderCount: Int
         var studySetCount: Int
         var cardCount: Int
+        var pageCount = 0
     }
 
     /// Adds the backup to the library. With `replacingExisting`, everything already in the library
@@ -225,6 +264,7 @@ enum LibraryBackupService {
             try context.fetch(FetchDescriptor<StudySet>()).forEach(context.delete)
             try context.fetch(FetchDescriptor<StudyFolder>()).forEach(context.delete)
             try context.fetch(FetchDescriptor<StudyActivityLog>()).forEach(context.delete)
+            try context.fetch(FetchDescriptor<NotePage>()).forEach(context.delete)
             try? FileManager.default.removeItem(at: resumeDirectory)
         }
 
@@ -234,6 +274,7 @@ enum LibraryBackupService {
             folder.createdAt = record.createdAt
             folder.updatedAt = record.updatedAt
             folder.sourceIdentifier = record.sourceIdentifier
+            folder.contentKindRawValue = record.contentKind ?? FolderContentKind.studySets.rawValue
             context.insert(folder)
             foldersByID[record.id] = folder
         }
@@ -242,6 +283,7 @@ enum LibraryBackupService {
         }
 
         var restoredModels: [(oldID: String, model: any PersistentModel)] = []
+        var studySetsByID: [String: StudySet] = [:]
         for record in backup.studySets {
             let studySet = StudySet(title: record.title, summary: record.summary, createdAt: record.createdAt, sourceIdentifier: record.sourceIdentifier)
             studySet.updatedAt = record.updatedAt
@@ -252,6 +294,7 @@ enum LibraryBackupService {
             studySet.flashcardLastStudiedAt = record.flashcardLastStudiedAt
             context.insert(studySet)
             restoredModels.append((record.id, studySet))
+            studySetsByID[record.id] = studySet
 
             for cardRecord in record.cards {
                 let card = Flashcard(term: cardRecord.term, definition: cardRecord.definition, position: cardRecord.position, isStarred: cardRecord.isStarred)
@@ -284,6 +327,21 @@ enum LibraryBackupService {
             context.insert(log)
         }
 
+        var pagesByID: [String: NotePage] = [:]
+        for record in backup.pages ?? [] {
+            let page = NotePage(title: record.title, icon: record.icon, createdAt: record.createdAt)
+            context.insert(page)
+            page.content = record.content
+            page.updatedAt = record.updatedAt
+            page.position = record.position
+            page.folder = record.folderID.flatMap { foldersByID[$0] }
+            page.linkedStudySet = record.linkedStudySetID.flatMap { studySetsByID[$0] }
+            pagesByID[record.id] = page
+        }
+        for record in backup.pages ?? [] {
+            pagesByID[record.id]?.parentPage = record.parentPageID.flatMap { pagesByID[$0] }
+        }
+
         // Saving gives the new models their permanent identifiers.
         try context.save()
 
@@ -293,7 +351,7 @@ enum LibraryBackupService {
         }
         restoreResumeSnapshots(backup.resumeSnapshots, newIDsByOldID: newIDsByOldID, into: resumeDirectory)
 
-        return RestoreSummary(folderCount: backup.folders.count, studySetCount: backup.studySets.count, cardCount: backup.cardCount)
+        return RestoreSummary(folderCount: backup.folders.count, studySetCount: backup.studySets.count, cardCount: backup.cardCount, pageCount: backup.pageCount)
     }
 
     private static func restoreResumeSnapshots(_ snapshots: [LibraryBackup.ResumeSnapshot], newIDsByOldID: [String: String], into directory: URL) {
