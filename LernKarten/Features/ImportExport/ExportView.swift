@@ -16,8 +16,8 @@ struct ExportView: View {
             Form {
                 SeparatorPickerSection(
                     separators: $separators,
-                    termTitle: String(localized: "Giữa thuật ngữ và định nghĩa", bundle: .appLanguage),
-                    cardTitle: String(localized: "Giữa các thẻ", bundle: .appLanguage)
+                    termTitle: String(localized: "import.separator.betweenTermAndDefinition", bundle: .appLanguage),
+                    cardTitle: String(localized: "import.separator.betweenCards", bundle: .appLanguage)
                 )
 
                 Section {
@@ -29,28 +29,28 @@ struct ExportView: View {
                     }
                     .frame(minHeight: 200, maxHeight: 320)
                 } header: {
-                    Text("\(studySet.cardList.count) thẻ")
+                    Text("common.cardCount \(studySet.cardList.count)")
                 }
 
                 Section {
-                    Button(didCopy ? String(localized: "Đã sao chép!", bundle: .appLanguage) : String(localized: "Sao chép văn bản", bundle: .appLanguage), systemImage: didCopy ? "checkmark" : "doc.on.doc") {
+                    Button(didCopy ? String(localized: "export.copied", bundle: .appLanguage) : String(localized: "export.action.copyText", bundle: .appLanguage), systemImage: didCopy ? "checkmark" : "doc.on.doc") {
                         Clipboard.copy(exportedText)
                         withMotionAwareAnimation { didCopy = true }
                     }
                     ShareLink(item: exportedText) {
-                        Label("Chia sẻ…", systemImage: "square.and.arrow.up")
+                        Label("export.action.share", systemImage: "square.and.arrow.up")
                     }
-                    Button("Lưu thành tệp…", systemImage: "square.and.arrow.down.on.square") {
+                    Button("export.action.saveAsFile", systemImage: "square.and.arrow.down.on.square") {
                         isShowingFileExporter = true
                     }
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Xuất học phần")
+            .navigationTitle("export.title")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Xong") { dismiss() }
+                    Button("common.done") { dismiss() }
                 }
             }
             .onChange(of: separators) { didCopy = false }

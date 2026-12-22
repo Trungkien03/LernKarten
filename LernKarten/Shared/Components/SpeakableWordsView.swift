@@ -46,7 +46,7 @@ struct SpeakableWordsView: View {
             }
             .buttonStyle(.plain)
             .motionAwareAnimation(AppAnimation.quick, value: isHighlighted)
-            .accessibilityHint("Chạm để nghe phát âm")
+            .accessibilityHint("speech.wordHint")
         } else {
             Text(word.text)
                 .font(font)

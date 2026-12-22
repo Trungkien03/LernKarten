@@ -13,17 +13,17 @@ enum ImportStrategy: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .append: String(localized: "Thêm vào cuối", bundle: .appLanguage)
-        case .merge: String(localized: "Cập nhật & thêm mới", bundle: .appLanguage)
-        case .replaceAll: String(localized: "Thay thế toàn bộ", bundle: .appLanguage)
+        case .append: String(localized: "import.strategy.append.title", bundle: .appLanguage)
+        case .merge: String(localized: "import.strategy.merge.title", bundle: .appLanguage)
+        case .replaceAll: String(localized: "import.strategy.replace.title", bundle: .appLanguage)
         }
     }
 
     var explanation: String {
         switch self {
-        case .append: String(localized: "Tất cả thẻ được thêm vào cuối học phần.", bundle: .appLanguage)
-        case .merge: String(localized: "Thẻ trùng thuật ngữ sẽ được cập nhật định nghĩa (giữ tiến độ học), thẻ mới được thêm vào.", bundle: .appLanguage)
-        case .replaceAll: String(localized: "Xóa toàn bộ thẻ hiện có rồi thay bằng dữ liệu mới.", bundle: .appLanguage)
+        case .append: String(localized: "import.strategy.append.description", bundle: .appLanguage)
+        case .merge: String(localized: "import.strategy.merge.description", bundle: .appLanguage)
+        case .replaceAll: String(localized: "import.strategy.replace.description", bundle: .appLanguage)
         }
     }
 }
@@ -37,11 +37,11 @@ struct ImportSummary: Equatable {
 
     var description: String {
         if createdSetCount > 1 {
-            return String(localized: "Đã tạo \(createdSetCount) học phần với \(addedCount) thẻ.", bundle: .appLanguage)
+            return String(localized: "import.summary.setsCreated \(createdSetCount) \(addedCount)", bundle: .appLanguage)
         }
-        var parts = [String(localized: "Thêm \(addedCount) thẻ", bundle: .appLanguage)]
-        if updatedCount > 0 { parts.append(String(localized: "cập nhật \(updatedCount) thẻ", bundle: .appLanguage)) }
-        if removedCount > 0 { parts.append(String(localized: "xóa \(removedCount) thẻ", bundle: .appLanguage)) }
+        var parts = [String(localized: "import.summary.added \(addedCount)", bundle: .appLanguage)]
+        if updatedCount > 0 { parts.append(String(localized: "import.summary.updated \(updatedCount)", bundle: .appLanguage)) }
+        if removedCount > 0 { parts.append(String(localized: "import.summary.deleted \(removedCount)", bundle: .appLanguage)) }
         return parts.joined(separator: ", ")
     }
 }

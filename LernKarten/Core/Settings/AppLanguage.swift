@@ -17,7 +17,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     /// Language names are written in their own language, as Apple does in Settings.
     var displayName: String {
         switch self {
-        case .system: String(localized: "Theo hệ thống", bundle: .appLanguage)
+        case .system: String(localized: "common.systemDefault", bundle: .appLanguage)
         case .vietnamese: "Tiếng Việt"
         case .english: "English"
         case .german: "Deutsch"

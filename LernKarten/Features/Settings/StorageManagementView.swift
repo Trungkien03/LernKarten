@@ -29,7 +29,7 @@ struct StorageManagementView: View {
             largestStudySetsSection
         }
         .formStyle(.grouped)
-        .navigationTitle("Dung lượng & dữ liệu")
+        .navigationTitle("storage.title")
         .inlineNavigationTitleDisplay()
         .task { await refreshUsage() }
         .refreshable { await refreshUsage() }
@@ -45,28 +45,28 @@ struct StorageManagementView: View {
             Text(action.confirmationMessage)
         }
         .confirmationDialog(
-            String(localized: "Xóa học phần \"\(studySetPendingDeletion?.title ?? "")\"?", bundle: .appLanguage),
+            String(localized: "storage.deleteStudySet.title \(studySetPendingDeletion?.title ?? "")", bundle: .appLanguage),
             isPresented: isShowingStudySetDeletion,
             titleVisibility: .visible,
             presenting: studySetPendingDeletion
         ) { studySet in
-            Button("Xóa học phần", role: .destructive) { delete(studySet) }
+            Button("studySet.action.delete", role: .destructive) { delete(studySet) }
         } message: { studySet in
-            Text("\(studySet.cardList.count) thẻ và tiến độ học sẽ bị xóa trên mọi thiết bị dùng chung iCloud.")
+            Text("storage.deleteStudySet.message \(studySet.cardList.count)")
         }
         .confirmationDialog(
-            String(localized: "Xóa thư mục \"\(folderPendingDeletion?.name ?? "")\"?", bundle: .appLanguage),
+            String(localized: "storage.deleteFolder.title \(folderPendingDeletion?.name ?? "")", bundle: .appLanguage),
             isPresented: isShowingFolderDeletion,
             titleVisibility: .visible,
             presenting: folderPendingDeletion
         ) { folder in
-            Button("Chỉ xóa thư mục, giữ học phần") { delete(folder, includingContents: false) }
-            Button("Xóa thư mục và \(folder.totalStudySetCount) học phần", role: .destructive) { delete(folder, includingContents: true) }
+            Button("storage.deleteFolder.keepStudySets") { delete(folder, includingContents: false) }
+            Button("storage.deleteFolder.withStudySets \(folder.totalStudySetCount)", role: .destructive) { delete(folder, includingContents: true) }
         } message: { _ in
-            Text("Nếu giữ học phần, chúng sẽ được chuyển ra thư mục cha. Thay đổi được đồng bộ qua iCloud.")
+            Text("storage.deleteFolder.message")
         }
-        .alert("Hoàn tất", isPresented: isShowingResult) {
-            Button("OK", role: .cancel) {}
+        .alert("common.finished", isPresented: isShowingResult) {
+            Button("common.ok", role: .cancel) {}
         } message: {
             Text(resultMessage ?? "")
         }
@@ -79,60 +79,60 @@ struct StorageManagementView: View {
             if let usage {
                 StorageUsageBar(usage: usage)
                     .padding(.vertical, Spacing.xxSmall)
-                LabeledContent("Cơ sở dữ liệu", value: byteText(usage.databaseBytes))
-                LabeledContent("Bộ nhớ đệm", value: byteText(usage.cacheBytes))
-                LabeledContent("Tệp tạm", value: byteText(usage.temporaryBytes))
-                LabeledContent("Tổng cộng") {
+                LabeledContent("storage.usage.database", value: byteText(usage.databaseBytes))
+                LabeledContent("storage.usage.cache", value: byteText(usage.cacheBytes))
+                LabeledContent("storage.usage.temporaryFiles", value: byteText(usage.temporaryBytes))
+                LabeledContent("storage.usage.total") {
                     Text(byteText(usage.totalBytes)).fontWeight(.semibold)
                 }
                 if let memoryFootprint {
-                    LabeledContent("RAM đang dùng", value: byteText(memoryFootprint))
+                    LabeledContent("storage.usage.memory", value: byteText(memoryFootprint))
                 }
             } else {
                 HStack {
                     ProgressView()
-                    Text("Đang tính dung lượng…").foregroundStyle(.secondary)
+                    Text("storage.usage.calculating").foregroundStyle(.secondary)
                 }
             }
         } header: {
-            Text("Dung lượng trên thiết bị này")
+            Text("storage.usage.section")
         } footer: {
-            Text("Cơ sở dữ liệu chứa học phần, thẻ và tiến độ học. Bộ nhớ đệm và tệp tạm có thể xóa an toàn bất cứ lúc nào. RAM do hệ điều hành quản lý và được giải phóng khi bạn đóng các màn hình học.")
+            Text("storage.usage.footer")
         }
     }
 
     private var contentSection: some View {
-        Section("Dữ liệu đã lưu") {
-            LabeledContent("Thư mục", value: "\(folders.count)")
-            LabeledContent("Học phần", value: "\(studySets.count)")
-            LabeledContent("Thẻ", value: "\(cards.count)")
-            LabeledContent("Ngày có lịch sử hoạt động", value: "\(Set(activityLogs.map(\.day)).count)")
+        Section("storage.data.section") {
+            LabeledContent("library.folders", value: "\(folders.count)")
+            LabeledContent("library.studySets", value: "\(studySets.count)")
+            LabeledContent("storage.data.cards", value: "\(cards.count)")
+            LabeledContent("storage.data.activityDays", value: "\(Set(activityLogs.map(\.day)).count)")
         }
     }
 
     private var cleanupSection: some View {
         Section {
-            Button("Xóa bộ nhớ đệm", systemImage: "sparkles") { clearCaches() }
+            Button("storage.clearCache.action", systemImage: "sparkles") { clearCaches() }
                 .disabled((usage?.disposableBytes ?? 0) == 0)
-            Button("Xóa lịch sử hoạt động cũ hơn \(Self.trimmableHistoryDays) ngày", systemImage: "calendar.badge.minus") {
+            Button("storage.deleteOldHistory.action \(Self.trimmableHistoryDays)", systemImage: "calendar.badge.minus") {
                 pendingAction = .trimHistory(days: Self.trimmableHistoryDays)
             }
-            Button("Xóa học phần và thư mục trống", systemImage: "tray") {
+            Button("storage.deleteEmpty.action", systemImage: "tray") {
                 pendingAction = .deleteEmptyItems
             }
-            Button("Quên vị trí đã lưu của Thẻ ghi nhớ", systemImage: "bookmark.slash") {
+            Button("storage.forgetPositions.action", systemImage: "bookmark.slash") {
                 pendingAction = .forgetFlashcardPositions
             }
-            Button("Quên các phiên học dở", systemImage: "arrow.uturn.backward.circle") {
+            Button("storage.forgetSessions.action", systemImage: "arrow.uturn.backward.circle") {
                 pendingAction = .forgetUnfinishedSessions
             }
-            Button("Xóa toàn bộ lịch sử hoạt động", systemImage: "chart.bar.xaxis", role: .destructive) {
+            Button("storage.deleteHistory.action", systemImage: "chart.bar.xaxis", role: .destructive) {
                 pendingAction = .deleteAllHistory
             }
         } header: {
-            Text("Dọn dẹp")
+            Text("storage.cleanup.section")
         } footer: {
-            Text("Lịch sử hoạt động chỉ dùng cho biểu đồ Thống kê; số liệu lưu trên từng thẻ không bị ảnh hưởng. Thay đổi được đồng bộ qua iCloud.")
+            Text("storage.cleanup.footer")
         }
     }
 
@@ -149,7 +149,7 @@ struct StorageManagementView: View {
                     Label {
                         VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
                             Text(folder.name).lineLimit(1)
-                            Text("\(folderSets.count) học phần · \(folderSets.map(\.cardList.count).reduce(0, +)) thẻ · ≈ \(byteText(folderSets.map(Self.estimatedSize(of:)).reduce(0, +)))")
+                            Text("storage.folder.summary \(folderSets.count) \(folderSets.map(\.cardList.count).reduce(0, +)) \(byteText(folderSets.map(Self.estimatedSize(of:)).reduce(0, +)))")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -157,7 +157,7 @@ struct StorageManagementView: View {
                         Image(systemName: "folder.fill").foregroundStyle(.tint)
                     }
                     Spacer(minLength: Spacing.xSmall)
-                    Button("Xóa", systemImage: "trash", role: .destructive) {
+                    Button("common.delete", systemImage: "trash", role: .destructive) {
                         folderPendingDeletion = folder
                     }
                     .labelStyle(.iconOnly)
@@ -168,8 +168,8 @@ struct StorageManagementView: View {
             if !looseSets.isEmpty {
                 Label {
                     VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
-                        Text("Không thuộc thư mục nào")
-                        Text("\(looseSets.count) học phần · \(looseSets.map(\.cardList.count).reduce(0, +)) thẻ · ≈ \(byteText(looseSets.map(Self.estimatedSize(of:)).reduce(0, +)))")
+                        Text("storage.folder.none")
+                        Text("storage.folder.summary \(looseSets.count) \(looseSets.map(\.cardList.count).reduce(0, +)) \(byteText(looseSets.map(Self.estimatedSize(of:)).reduce(0, +)))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -178,7 +178,7 @@ struct StorageManagementView: View {
                 }
             }
         } header: {
-            Text("Theo thư mục")
+            Text("storage.folders.section")
         }
     }
 
@@ -188,12 +188,12 @@ struct StorageManagementView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
                         Text(studySet.title).lineLimit(1)
-                        Text("\(studySet.cardList.count) thẻ · ≈ \(byteText(Self.estimatedSize(of: studySet)))")
+                        Text("storage.studySet.summary \(studySet.cardList.count) \(byteText(Self.estimatedSize(of: studySet)))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: Spacing.xSmall)
-                    Button("Xóa", systemImage: "trash", role: .destructive) {
+                    Button("common.delete", systemImage: "trash", role: .destructive) {
                         studySetPendingDeletion = studySet
                     }
                     .labelStyle(.iconOnly)
@@ -201,9 +201,9 @@ struct StorageManagementView: View {
                 }
             }
         } header: {
-            Text("Học phần lớn nhất")
+            Text("storage.largestSets.section")
         } footer: {
-            Text("Dung lượng ước tính dựa trên nội dung thẻ.")
+            Text("storage.sizes.footer")
         }
     }
 
@@ -217,7 +217,7 @@ struct StorageManagementView: View {
         Task {
             let freedBytes = await StorageInspector.clearCaches()
             hapticTrigger.fire(.success)
-            resultMessage = String(localized: "Đã giải phóng \(byteText(freedBytes)).", bundle: .appLanguage)
+            resultMessage = String(localized: "storage.clearCache.finished \(byteText(freedBytes))", bundle: .appLanguage)
             await refreshUsage()
         }
     }
@@ -226,19 +226,19 @@ struct StorageManagementView: View {
         switch action {
         case .trimHistory(let days):
             let removedCount = LibraryOrganizer.deleteActivityHistory(olderThanDays: days, in: modelContext)
-            resultMessage = String(localized: "Đã xóa \(removedCount) mục lịch sử.", bundle: .appLanguage)
+            resultMessage = String(localized: "storage.deleteHistory.finished \(removedCount)", bundle: .appLanguage)
         case .deleteAllHistory:
             let removedCount = LibraryOrganizer.deleteActivityHistory(olderThanDays: nil, in: modelContext)
-            resultMessage = String(localized: "Đã xóa \(removedCount) mục lịch sử.", bundle: .appLanguage)
+            resultMessage = String(localized: "storage.deleteHistory.finished \(removedCount)", bundle: .appLanguage)
         case .deleteEmptyItems:
             let removedCount = LibraryOrganizer.deleteEmptyItems(in: modelContext)
-            resultMessage = String(localized: "Đã xóa \(removedCount) mục trống.", bundle: .appLanguage)
+            resultMessage = String(localized: "storage.deleteEmpty.finished \(removedCount)", bundle: .appLanguage)
         case .forgetFlashcardPositions:
             studySets.forEach { $0.resetFlashcardMemory() }
-            resultMessage = String(localized: "Thẻ ghi nhớ của mọi học phần sẽ bắt đầu lại từ thẻ đầu tiên.", bundle: .appLanguage)
+            resultMessage = String(localized: "storage.forgetPositions.finished", bundle: .appLanguage)
         case .forgetUnfinishedSessions:
             StudyResumeStore.clearAll()
-            resultMessage = String(localized: "Học, Viết chính tả, Ghép thẻ và Kiểm tra sẽ bắt đầu phiên mới ở lần tới.", bundle: .appLanguage)
+            resultMessage = String(localized: "storage.forgetSessions.finished", bundle: .appLanguage)
         }
         try? modelContext.save()
         hapticTrigger.fire(.success)
@@ -310,31 +310,31 @@ private enum StorageAction: Identifiable {
 
     var confirmationTitle: String {
         switch self {
-        case .trimHistory(let days): String(localized: "Xóa lịch sử cũ hơn \(days) ngày?", bundle: .appLanguage)
-        case .deleteAllHistory: String(localized: "Xóa toàn bộ lịch sử hoạt động?", bundle: .appLanguage)
-        case .deleteEmptyItems: String(localized: "Xóa học phần và thư mục trống?", bundle: .appLanguage)
-        case .forgetFlashcardPositions: String(localized: "Quên vị trí đã lưu của Thẻ ghi nhớ?", bundle: .appLanguage)
-        case .forgetUnfinishedSessions: String(localized: "Quên các phiên học dở?", bundle: .appLanguage)
+        case .trimHistory(let days): String(localized: "storage.deleteOldHistory.title \(days)", bundle: .appLanguage)
+        case .deleteAllHistory: String(localized: "storage.deleteHistory.title", bundle: .appLanguage)
+        case .deleteEmptyItems: String(localized: "storage.deleteEmpty.title", bundle: .appLanguage)
+        case .forgetFlashcardPositions: String(localized: "storage.forgetPositions.title", bundle: .appLanguage)
+        case .forgetUnfinishedSessions: String(localized: "storage.forgetSessions.title", bundle: .appLanguage)
         }
     }
 
     var confirmationButtonTitle: String {
         switch self {
-        case .forgetFlashcardPositions, .forgetUnfinishedSessions: String(localized: "Quên vị trí", bundle: .appLanguage)
-        default: String(localized: "Xóa", bundle: .appLanguage)
+        case .forgetFlashcardPositions, .forgetUnfinishedSessions: String(localized: "storage.forgetPositions.confirm", bundle: .appLanguage)
+        default: String(localized: "common.delete", bundle: .appLanguage)
         }
     }
 
     var confirmationMessage: String {
         switch self {
         case .trimHistory, .deleteAllHistory:
-            String(localized: "Biểu đồ hoạt động và chuỗi ngày học sẽ mất dữ liệu của những ngày này. Không thể hoàn tác.", bundle: .appLanguage)
+            String(localized: "storage.deleteHistory.message", bundle: .appLanguage)
         case .deleteEmptyItems:
-            String(localized: "Chỉ xóa học phần không có thẻ nào và thư mục không chứa gì.", bundle: .appLanguage)
+            String(localized: "storage.deleteEmpty.message", bundle: .appLanguage)
         case .forgetFlashcardPositions:
-            String(localized: "Lần tới, Thẻ ghi nhớ của mọi học phần sẽ bắt đầu từ thẻ đầu tiên. Tiến độ học không bị ảnh hưởng.", bundle: .appLanguage)
+            String(localized: "storage.forgetPositions.message", bundle: .appLanguage)
         case .forgetUnfinishedSessions:
-            String(localized: "Vòng Học, lượt Viết chính tả, lượt Ghép thẻ và bài Kiểm tra đang làm dở trên thiết bị này sẽ bị bỏ. Tiến độ từng thẻ không bị ảnh hưởng.", bundle: .appLanguage)
+            String(localized: "storage.forgetSessions.message", bundle: .appLanguage)
         }
     }
 }

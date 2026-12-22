@@ -28,18 +28,18 @@ struct CardDestinationSheet: View {
                         Image(systemName: "plus.rectangle.on.rectangle")
                             .foregroundStyle(.tint)
                             .frame(width: 24)
-                        TextField("Tên học phần mới", text: $newStudySetTitle)
+                        TextField("cardDestination.newSet.name", text: $newStudySetTitle)
                             .onSubmit(createAndSelect)
-                        Button("Tạo", action: createAndSelect)
+                        Button("common.create", action: createAndSelect)
                             .buttonStyle(.borderless)
                             .disabled(newStudySetTitle.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                     .frame(minHeight: HitTarget.minimum)
                 } header: {
-                    Text("Học phần mới")
+                    Text("library.newStudySet")
                 } footer: {
                     if let folder = sourceStudySet?.folder {
-                        Text("Học phần mới được tạo trong \(folder.path).")
+                        Text("cardDestination.newSet.footer \(folder.path)")
                     }
                 }
 
@@ -53,15 +53,15 @@ struct CardDestinationSheet: View {
                         .buttonStyle(.plain)
                     }
                 } header: {
-                    Text("Học phần có sẵn")
+                    Text("library.existingStudySets")
                 }
             }
-            .searchable(text: $searchText, prompt: String(localized: "Tìm học phần", bundle: .appLanguage))
+            .searchable(text: $searchText, prompt: String(localized: "cardDestination.search.prompt", bundle: .appLanguage))
             .navigationTitle(title)
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
             }
         }
@@ -70,8 +70,8 @@ struct CardDestinationSheet: View {
 
     private var title: String {
         switch operation {
-        case .move: String(localized: "Di chuyển \(cardCount) thẻ", bundle: .appLanguage)
-        case .copy: String(localized: "Sao chép \(cardCount) thẻ", bundle: .appLanguage)
+        case .move: String(localized: "cardDestination.title.move \(cardCount)", bundle: .appLanguage)
+        case .copy: String(localized: "cardDestination.title.copy \(cardCount)", bundle: .appLanguage)
         }
     }
 

@@ -31,7 +31,7 @@ struct WriteView: View {
                     if let currentCard = session.currentCard {
                         if let resumedCardNumber = session.resumedCardNumber {
                             ResumeNoticeBanner(
-                                message: String(localized: "Đang tiếp tục ở thẻ \(resumedCardNumber)/\(session.roundCards.count) từ lần trước", bundle: .appLanguage),
+                                message: String(localized: "write.resume.message \(resumedCardNumber) \(session.roundCards.count)", bundle: .appLanguage),
                                 onStartOver: { withMotionAwareAnimation { session.restart() } },
                                 onDismiss: { withMotionAwareAnimation { session.dismissResumeNotice() } }
                             )
@@ -115,7 +115,7 @@ struct WriteView: View {
             if session.phase == .answering {
                 WrittenAnswerInput(
                     answerText: $session.answerText,
-                    placeholder: session.direction.isPromptTerm ? String(localized: "Gõ định nghĩa", bundle: .appLanguage) : String(localized: "Gõ thuật ngữ tiếng Đức", bundle: .appLanguage),
+                    placeholder: session.direction.isPromptTerm ? String(localized: "study.answer.typeDefinition", bundle: .appLanguage) : String(localized: "study.answer.typeTerm", bundle: .appLanguage),
                     onSubmit: { withMotionAwareAnimation { session.submitAnswer() } },
                     onSkip: { withMotionAwareAnimation { session.skipCurrentCard() } }
                 )
@@ -134,18 +134,18 @@ struct WriteView: View {
     private var summaryView: some View {
         StudyCompletionView(
             systemImage: session.incorrectCards.isEmpty ? "checkmark.seal.fill" : "pencil.and.list.clipboard",
-            title: session.roundCards.isEmpty ? String(localized: "Không có thẻ", bundle: .appLanguage) : String(localized: "Kết quả: \(session.scorePercent)%", bundle: .appLanguage),
+            title: session.roundCards.isEmpty ? String(localized: "study.empty.noCards", bundle: .appLanguage) : String(localized: "write.finished.score \(session.scorePercent)", bundle: .appLanguage),
             message: session.roundCards.isEmpty
-                ? String(localized: "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao.", bundle: .appLanguage)
-                : String(localized: "Đúng \(session.correctCards.count) · Sai \(session.incorrectCards.count) trên \(session.roundCards.count) thẻ", bundle: .appLanguage)
+                ? String(localized: "study.empty.starredOnlyHint", bundle: .appLanguage)
+                : String(localized: "write.finished.summary \(session.correctCards.count) \(session.incorrectCards.count) \(session.roundCards.count)", bundle: .appLanguage)
         ) {
             if !session.incorrectCards.isEmpty {
-                Button("Viết lại \(session.incorrectCards.count) thẻ sai") {
+                Button("write.finished.retryWrong \(session.incorrectCards.count)") {
                     withMotionAwareAnimation { session.retryIncorrectCards() }
                 }
                 .buttonStyle(.borderedProminent)
             }
-            Button("Bắt đầu lại") { withMotionAwareAnimation { session.restart() } }
+            Button("study.action.restart") { withMotionAwareAnimation { session.restart() } }
                 .buttonStyle(.bordered)
         }
     }
@@ -154,17 +154,17 @@ struct WriteView: View {
     private var optionsMenu: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Picker("Hướng học", selection: $session.direction) {
+                Picker("study.options.direction", selection: $session.direction) {
                     ForEach(StudyDirection.allCases) { direction in
                         Text(direction.title).tag(direction)
                     }
                 }
-                Toggle("Trộn thẻ", systemImage: "shuffle", isOn: $session.isShuffled)
+                Toggle("study.options.shuffle", systemImage: "shuffle", isOn: $session.isShuffled)
                 if offersStarredOnly {
-                    Toggle("Chỉ học thẻ gắn sao", systemImage: "star", isOn: $session.isStarredOnly)
+                    Toggle("study.options.starredOnly", systemImage: "star", isOn: $session.isStarredOnly)
                 }
             } label: {
-                Label("Tùy chọn", systemImage: "slider.horizontal.3")
+                Label("common.options", systemImage: "slider.horizontal.3")
             }
         }
     }

@@ -28,7 +28,7 @@ struct FolderTreeRow: View {
                 }
             }
             if folder.isEmpty {
-                Text(isPageFolder ? "Thư mục trống — kéo trang vào đây" : "Thư mục trống — kéo học phần vào đây")
+                Text(isPageFolder ? "folder.empty.pages" : "folder.empty.studySets")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -53,7 +53,7 @@ struct FolderTreeRow: View {
             Text("\(itemCount)")
                 .font(.callout.monospacedDigit())
                 .foregroundStyle(.secondary)
-                .accessibilityLabel(isPageFolder ? String(localized: "\(itemCount) trang", bundle: .appLanguage) : String(localized: "\(itemCount) học phần", bundle: .appLanguage))
+                .accessibilityLabel(isPageFolder ? String(localized: "folder.pageCount \(itemCount)", bundle: .appLanguage) : String(localized: "folder.studySetCount \(itemCount)", bundle: .appLanguage))
         }
         .padding(.vertical, Spacing.xxSmall)
         .contentShape(Rectangle())
@@ -62,7 +62,7 @@ struct FolderTreeRow: View {
             withMotionAwareAnimation { isExpanded.toggle() }
         }
         .accessibilityAddTraits(.isButton)
-        .accessibilityHint(isExpanded ? String(localized: "Thu gọn thư mục", bundle: .appLanguage) : String(localized: "Mở thư mục", bundle: .appLanguage))
+        .accessibilityHint(isExpanded ? String(localized: "folder.accessibility.collapse", bundle: .appLanguage) : String(localized: "folder.accessibility.expand", bundle: .appLanguage))
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.small)
                 .fill(Color.accentColor.opacity(isDropTargeted ? 0.15 : 0))
@@ -82,29 +82,29 @@ struct FolderTreeRow: View {
         }
         // Swipe left: delete / rename / move. Swipe right: new subfolder.
         .swipeActions(edge: .trailing) {
-            Button("Xóa", systemImage: "trash", role: .destructive) { actions.deleteFolder(folder) }
-            Button("Đổi tên", systemImage: "pencil") { actions.renameFolder(folder) }
+            Button("common.delete", systemImage: "trash", role: .destructive) { actions.deleteFolder(folder) }
+            Button("common.rename", systemImage: "pencil") { actions.renameFolder(folder) }
                 .tint(.orange)
-            Button("Di chuyển", systemImage: "folder") { actions.moveFolder(folder) }
+            Button("common.move", systemImage: "folder") { actions.moveFolder(folder) }
                 .tint(.indigo)
         }
         .swipeActions(edge: .leading) {
-            Button("Thư mục con mới", systemImage: "folder.badge.plus") { actions.createFolder(folder) }
+            Button("folder.action.newSubfolder", systemImage: "folder.badge.plus") { actions.createFolder(folder) }
                 .tint(.teal)
         }
         .contextMenu {
             if isPageFolder {
-                Button("Trang mới ở đây", systemImage: "doc.badge.plus") { actions.createPage(.folder(folder)) }
+                Button("folder.action.newPage", systemImage: "doc.badge.plus") { actions.createPage(.folder(folder)) }
             } else {
-                Button("Học phần mới ở đây", systemImage: "square.and.pencil") { actions.createStudySet(folder) }
-                Button("Nhập vào thư mục này", systemImage: "square.and.arrow.down") { actions.importStudySet(folder) }
+                Button("folder.action.newStudySet", systemImage: "square.and.pencil") { actions.createStudySet(folder) }
+                Button("folder.action.import", systemImage: "square.and.arrow.down") { actions.importStudySet(folder) }
             }
-            Button("Thư mục con mới", systemImage: "folder.badge.plus") { actions.createFolder(folder) }
+            Button("folder.action.newSubfolder", systemImage: "folder.badge.plus") { actions.createFolder(folder) }
             Divider()
-            Button("Đổi tên", systemImage: "pencil") { actions.renameFolder(folder) }
-            Button("Di chuyển tới…", systemImage: "folder") { actions.moveFolder(folder) }
+            Button("common.rename", systemImage: "pencil") { actions.renameFolder(folder) }
+            Button("common.moveTo", systemImage: "folder") { actions.moveFolder(folder) }
             Divider()
-            Button("Xóa thư mục", systemImage: "trash", role: .destructive) { actions.deleteFolder(folder) }
+            Button("folder.action.delete", systemImage: "trash", role: .destructive) { actions.deleteFolder(folder) }
         }
     }
 }

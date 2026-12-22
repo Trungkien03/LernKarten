@@ -37,26 +37,26 @@ struct SettingsView: View {
                 aboutSection
             }
             .formStyle(.grouped)
-            .navigationTitle("Cài đặt")
+            .navigationTitle("settings.title")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 if showsDoneButton {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Xong") { dismiss() }
+                        Button("common.done") { dismiss() }
                     }
                 }
             }
             .confirmationDialog(
-                String(localized: "Đặt lại tiến độ của tất cả học phần?", bundle: .appLanguage),
+                String(localized: "settings.resetProgress.title", bundle: .appLanguage),
                 isPresented: $isShowingResetProgressConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("Đặt lại tất cả", role: .destructive, action: resetAllProgress)
+                Button("settings.resetProgress.confirm", role: .destructive, action: resetAllProgress)
             } message: {
-                Text("Mọi thẻ sẽ trở về \"Chưa học\" và kỷ lục Ghép thẻ bị xóa. Không thể hoàn tác.")
+                Text("settings.resetProgress.message")
             }
-            .alert("Hoàn tất", isPresented: isShowingDataActionMessage) {
-                Button("OK", role: .cancel) {}
+            .alert("common.finished", isPresented: isShowingDataActionMessage) {
+                Button("common.ok", role: .cancel) {}
             } message: {
                 Text(dataActionMessage ?? "")
             }
@@ -75,15 +75,15 @@ struct SettingsView: View {
 
     private var languageSection: some View {
         Section {
-            Picker("Ngôn ngữ ứng dụng", selection: languageSelection) {
+            Picker("settings.language.app", selection: languageSelection) {
                 ForEach(AppLanguage.allCases) { language in
                     Text(verbatim: language.displayName).tag(language)
                 }
             }
         } header: {
-            Text("Ngôn ngữ")
+            Text("settings.language.section")
         } footer: {
-            Text("Áp dụng ngay. Nội dung thẻ học không bị dịch, chỉ giao diện thay đổi.")
+            Text("settings.language.footer")
         }
     }
 
@@ -98,8 +98,8 @@ struct SettingsView: View {
     }
 
     private var appearanceSection: some View {
-        Section("Giao diện") {
-            Picker("Chế độ hiển thị", selection: $appearance) {
+        Section("settings.appearance.section") {
+            Picker("settings.appearance.mode", selection: $appearance) {
                 ForEach(AppearanceMode.allCases) { mode in
                     Text(mode.title).tag(mode)
                 }
@@ -109,107 +109,107 @@ struct SettingsView: View {
 
     private var syncSection: some View {
         Section {
-            LabeledContent("Đồng bộ iCloud") {
+            LabeledContent("settings.sync.iCloud") {
                 Label(iCloudStatus.title, systemImage: iCloudStatus.systemImage)
                     .foregroundStyle(iCloudStatus.tintColor)
                     .lineLimit(1)
             }
         } header: {
-            Text("Đồng bộ")
+            Text("settings.sync.section")
         } footer: {
             Text(iCloudStatus == .signedOut
-                 ? String(localized: "Đăng nhập cùng một Apple ID và bật iCloud trên iPhone, iPad và Mac để đồng bộ học phần và tiến độ học.", bundle: .appLanguage)
-                 : String(localized: "Học phần, tiến độ từng thẻ, thẻ gắn sao và kỷ lục Ghép thẻ tự đồng bộ giữa các thiết bị dùng chung Apple ID. Cài đặt trong màn hình này được lưu riêng trên từng thiết bị.", bundle: .appLanguage))
+                 ? String(localized: "settings.sync.footer.signedOut", bundle: .appLanguage)
+                 : String(localized: "settings.sync.footer.available", bundle: .appLanguage))
         }
     }
 
     private var studySection: some View {
         Section {
-            Picker("Trả lời bằng", selection: $defaultStudyDirection) {
+            Picker("settings.study.answerWith", selection: $defaultStudyDirection) {
                 ForEach(StudyDirection.allCases) { direction in
                     Text(direction.answerSideTitle).tag(direction)
                 }
             }
-            Picker("Mặt trước thẻ ghi nhớ", selection: $flashcardFrontSide) {
+            Picker("settings.study.flashcardFrontSide", selection: $flashcardFrontSide) {
                 ForEach(FlashcardFrontSide.allCases) { side in
                     Text(side.title).tag(side)
                 }
             }
             Stepper(value: $learnRoundSize, in: LearnOptions.roundSizeRange) {
-                LabeledContent("Số thẻ mỗi vòng Học", value: "\(learnRoundSize)")
+                LabeledContent("settings.study.cardsPerRound", value: "\(learnRoundSize)")
             }
-            Toggle("Trộn thẻ mặc định", isOn: $isShuffleByDefaultEnabled)
+            Toggle("settings.study.shuffleByDefault", isOn: $isShuffleByDefaultEnabled)
             NavigationLink {
                 StudyModeSettingsView()
             } label: {
-                Label("Tùy chọn Học, Viết, Ghép thẻ, Kiểm tra", systemImage: "slider.horizontal.3")
+                Label("settings.study.modeOptions", systemImage: "slider.horizontal.3")
             }
         } header: {
-            Text("Học tập")
+            Text("study.menu.title")
         } footer: {
-            Text("Áp dụng khi bắt đầu một phiên học mới. Phiên đang làm dở giữ nguyên tùy chọn cũ.")
+            Text("settings.study.footer")
         }
     }
 
     private var speechSection: some View {
         Section {
-            Toggle("Tự động đọc thuật ngữ khi lật thẻ", isOn: $isFlashcardAutoSpeakEnabled)
-            Toggle("Đọc từ vựng khi trả lời đúng", isOn: $isCorrectAnswerSpeechEnabled)
+            Toggle("settings.speech.autoRead", isOn: $isFlashcardAutoSpeakEnabled)
+            Toggle("settings.speech.readCorrectAnswer", isOn: $isCorrectAnswerSpeechEnabled)
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
-                LabeledContent("Tốc độ đọc", value: speechRate.formatted(.percent.precision(.fractionLength(0))))
+                LabeledContent("settings.speech.rate", value: speechRate.formatted(.percent.precision(.fractionLength(0))))
                 Slider(value: $speechRate, in: AppSettings.Defaults.speechRateRange) {
-                    Text("Tốc độ đọc")
+                    Text("settings.speech.rate")
                 } minimumValueLabel: {
                     Image(systemName: "tortoise")
                 } maximumValueLabel: {
                     Image(systemName: "hare")
                 }
             }
-            Button("Nghe thử", systemImage: "speaker.wave.2") {
+            Button("settings.speech.preview", systemImage: "speaker.wave.2") {
                 SpeechService.shared.speak("Guten Morgen! Wie geht es dir?")
             }
         } header: {
-            Text("Phát âm")
+            Text("speech.title")
         } footer: {
-            Text("Khi trả lời đúng trong Học, Viết chính tả và Ghép thẻ, app đọc to thuật ngữ tiếng Đức. Kiểm tra không đọc để không lộ đáp án.")
+            Text("settings.speech.footer")
         }
     }
 
     private var feedbackSection: some View {
         Section {
-            Toggle("Rung phản hồi (Haptics)", isOn: $isHapticsEnabled)
+            Toggle("settings.feedback.haptics", isOn: $isHapticsEnabled)
                 .onChange(of: isHapticsEnabled) { _, isEnabled in
                     if isEnabled { hapticPreviewTrigger.fire(.success) }
                 }
         } header: {
-            Text("Phản hồi")
+            Text("settings.feedback.section")
         } footer: {
-            Text("Rung nhẹ khi trả lời đúng/sai, lật thẻ, ghép cặp và hoàn thành phiên học. Trên Mac cần trackpad Force Touch.")
+            Text("settings.feedback.footer")
         }
     }
 
     private var dataSection: some View {
-        Section("Dữ liệu") {
+        Section("common.data") {
             NavigationLink {
                 StorageManagementView()
             } label: {
-                Label("Dung lượng & dữ liệu", systemImage: "internaldrive")
+                Label("storage.title", systemImage: "internaldrive")
             }
             NavigationLink {
                 LibraryBackupView()
             } label: {
-                Label("Sao lưu & khôi phục", systemImage: "externaldrive.badge.timemachine")
+                Label("backup.title", systemImage: "externaldrive.badge.timemachine")
             }
-            Button("Đặt lại tiến độ tất cả học phần", systemImage: "arrow.counterclockwise", role: .destructive) {
+            Button("settings.resetProgress.action", systemImage: "arrow.counterclockwise", role: .destructive) {
                 isShowingResetProgressConfirmation = true
             }
         }
     }
 
     private var aboutSection: some View {
-        Section("Thông tin") {
-            LabeledContent("Phiên bản", value: Self.appVersion)
-            LabeledContent("Định dạng nhập/xuất", value: String(localized: "Tương thích Quizlet", bundle: .appLanguage))
+        Section("settings.about.section") {
+            LabeledContent("settings.about.version", value: Self.appVersion)
+            LabeledContent("settings.about.importExportFormat", value: String(localized: "settings.about.quizletCompatible", bundle: .appLanguage))
         }
     }
 
@@ -232,7 +232,7 @@ struct SettingsView: View {
         }
         StudyResumeStore.clearAll()
         UserDefaults.standard.removeObject(forKey: StudySource.reviewBestMatchKey)
-        dataActionMessage = String(localized: "Đã đặt lại tiến độ của \(allStudySets.count) học phần.", bundle: .appLanguage)
+        dataActionMessage = String(localized: "settings.resetProgress.finished \(allStudySets.count)", bundle: .appLanguage)
     }
 
     private static var appVersion: String {

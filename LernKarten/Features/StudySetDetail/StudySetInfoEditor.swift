@@ -17,19 +17,19 @@ struct StudySetInfoEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Tiêu đề", text: $title)
-                TextField("Mô tả (không bắt buộc)", text: $summary, axis: .vertical)
+                TextField("studySetEditor.name", text: $title)
+                TextField("studySetEditor.description", text: $summary, axis: .vertical)
                     .lineLimit(2...5)
             }
             .formStyle(.grouped)
-            .navigationTitle(studySet == nil ? String(localized: "Học phần mới", bundle: .appLanguage) : String(localized: "Sửa học phần", bundle: .appLanguage))
+            .navigationTitle(studySet == nil ? String(localized: "library.newStudySet", bundle: .appLanguage) : String(localized: "studySetEditor.title.edit", bundle: .appLanguage))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Lưu", action: save)
+                    Button("common.save", action: save)
                         .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }

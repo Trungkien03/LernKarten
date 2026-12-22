@@ -20,24 +20,24 @@ struct LibraryBackupView: View {
     var body: some View {
         Form {
             Section {
-                Button("Sao lưu thư viện…", systemImage: "square.and.arrow.up") { exportLibrary() }
+                Button("backup.export.action", systemImage: "square.and.arrow.up") { exportLibrary() }
                     .disabled(studySets.isEmpty)
             } header: {
-                Text("Sao lưu")
+                Text("backup.export.section")
             } footer: {
-                Text("Lưu \(studySets.count) học phần và \(cards.count) thẻ vào một tệp, gồm thư mục, thẻ gắn sao, tiến độ từng thẻ, vị trí Thẻ ghi nhớ, lịch sử hoạt động và các phiên học dở trên thiết bị này.")
+                Text("backup.export.footer \(studySets.count) \(cards.count)")
             }
 
             Section {
-                Button("Khôi phục từ tệp sao lưu…", systemImage: "square.and.arrow.down") { isShowingImporter = true }
+                Button("backup.restore.action", systemImage: "square.and.arrow.down") { isShowingImporter = true }
             } header: {
-                Text("Khôi phục")
+                Text("common.restore")
             } footer: {
-                Text("Dùng để chuyển thư viện sang tài khoản iCloud khác hoặc sang bản phát hành của ứng dụng. Dữ liệu khôi phục được đồng bộ qua iCloud như bình thường.")
+                Text("backup.restore.footer")
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Sao lưu & khôi phục")
+        .navigationTitle("backup.title")
         .inlineNavigationTitleDisplay()
         .hapticFeedback(hapticTrigger)
         .fileExporter(
@@ -49,7 +49,7 @@ struct LibraryBackupView: View {
             switch result {
             case .success:
                 hapticTrigger.fire(.success)
-                resultMessage = String(localized: "Đã lưu tệp sao lưu.", bundle: .appLanguage)
+                resultMessage = String(localized: "backup.export.finished", bundle: .appLanguage)
             case .failure(let error):
                 errorMessage = error.localizedDescription
             }
@@ -61,23 +61,23 @@ struct LibraryBackupView: View {
             }
         }
         .confirmationDialog(
-            "Khôi phục thư viện?",
+            "backup.restore.confirmTitle",
             isPresented: isShowingRestoreConfirmation,
             titleVisibility: .visible,
             presenting: pendingRestore
         ) { backup in
-            Button("Thay thế toàn bộ thư viện", role: .destructive) { restore(backup, replacingExisting: true) }
-            Button("Thêm vào thư viện hiện tại") { restore(backup, replacingExisting: false) }
+            Button("backup.restore.replaceAll", role: .destructive) { restore(backup, replacingExisting: true) }
+            Button("backup.restore.addToLibrary") { restore(backup, replacingExisting: false) }
         } message: { backup in
-            Text("Tệp sao lưu ngày \(backup.exportedAt.formatted(date: .abbreviated, time: .shortened)) có \(backup.studySets.count) học phần, \(backup.cardCount) thẻ và \(backup.pageCount) trang. \"Thay thế\" xóa thư viện hiện tại trên mọi thiết bị dùng chung iCloud rồi khôi phục y như tệp sao lưu.")
+            Text("backup.restore.confirmMessage \(backup.exportedAt.formatted(date: .abbreviated, time: .shortened)) \(backup.studySets.count) \(backup.cardCount) \(backup.pageCount)")
         }
-        .alert("Hoàn tất", isPresented: isShowingResult) {
-            Button("OK", role: .cancel) {}
+        .alert("common.finished", isPresented: isShowingResult) {
+            Button("common.ok", role: .cancel) {}
         } message: {
             Text(resultMessage ?? "")
         }
-        .alert("Không thể thực hiện", isPresented: isShowingError) {
-            Button("OK", role: .cancel) {}
+        .alert("backup.error.title", isPresented: isShowingError) {
+            Button("common.ok", role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
         }
@@ -103,7 +103,7 @@ struct LibraryBackupView: View {
         } catch let error as LibraryBackupError {
             errorMessage = error.localizedDescription
         } catch {
-            errorMessage = String(localized: "Tệp này không phải tệp sao lưu LernKarten.", bundle: .appLanguage)
+            errorMessage = String(localized: "backup.error.invalidFile", bundle: .appLanguage)
         }
     }
 
@@ -111,7 +111,7 @@ struct LibraryBackupView: View {
         do {
             let summary = try LibraryBackupService.restore(backup, into: modelContext, replacingExisting: replacingExisting)
             hapticTrigger.fire(.success)
-            resultMessage = String(localized: "Đã khôi phục \(summary.studySetCount) học phần, \(summary.cardCount) thẻ và \(summary.pageCount) trang.", bundle: .appLanguage)
+            resultMessage = String(localized: "backup.restore.finished \(summary.studySetCount) \(summary.cardCount) \(summary.pageCount)", bundle: .appLanguage)
         } catch {
             errorMessage = error.localizedDescription
         }

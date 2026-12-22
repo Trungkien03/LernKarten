@@ -32,7 +32,7 @@ struct StudySetDetailView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             } header: {
-                Text("Chế độ học")
+                Text("studyMode.section")
             }
 
             Section {
@@ -45,7 +45,7 @@ struct StudySetDetailView: View {
         }
         .navigationTitle(studySet.title)
         .inlineNavigationTitleDisplay()
-        .searchable(text: $searchText, prompt: String(localized: "Tìm thuật ngữ hoặc định nghĩa", bundle: .appLanguage))
+        .searchable(text: $searchText, prompt: String(localized: "studySet.search.prompt", bundle: .appLanguage))
         .navigationDestination(item: $selectedStudyMode) { mode in
             StudyModeDestination(mode: mode, source: .studySet(studySet))
         }
@@ -65,18 +65,18 @@ struct StudySetDetailView: View {
         .task { await openScreenshotScreen() }
         #endif
         .confirmationDialog(
-            "Xóa \(selectedCardIDs.count) thẻ đã chọn?",
+            "studySet.deleteCards.title \(selectedCardIDs.count)",
             isPresented: $isShowingDeleteSelectionConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Xóa", role: .destructive, action: deleteSelectedCards)
+            Button("common.delete", role: .destructive, action: deleteSelectedCards)
         } message: {
-            Text("Thẻ và tiến độ học của chúng sẽ bị xóa vĩnh viễn.")
+            Text("studySet.deleteCards.message")
         }
-        .confirmationDialog("Đặt lại tiến độ học?", isPresented: $isShowingResetConfirmation, titleVisibility: .visible) {
-            Button("Đặt lại", role: .destructive) { studySet.resetLearningProgress() }
+        .confirmationDialog("studySet.resetProgress.title", isPresented: $isShowingResetConfirmation, titleVisibility: .visible) {
+            Button("common.reset", role: .destructive) { studySet.resetLearningProgress() }
         } message: {
-            Text("Mọi thẻ sẽ trở về trạng thái \"Chưa học\".")
+            Text("studySet.resetProgress.message")
         }
     }
 
@@ -128,7 +128,7 @@ struct StudySetDetailView: View {
             Button {
                 activeSheet = .statistics
             } label: {
-                Label("Xem thống kê chi tiết", systemImage: "chart.bar.xaxis")
+                Label("studySet.action.cardStatistics", systemImage: "chart.bar.xaxis")
                     .font(.subheadline.weight(.medium))
             }
             .buttonStyle(.borderless)
@@ -140,10 +140,10 @@ struct StudySetDetailView: View {
 
     private func cardListHeader(visibleCardCount: Int) -> some View {
         HStack(spacing: Spacing.xSmall) {
-            Text("Thuật ngữ trong học phần (\(visibleCardCount))")
+            Text("studySet.terms.section \(visibleCardCount)")
                 .contentTransition(.numericText())
             Spacer(minLength: Spacing.xSmall)
-            Picker("Lọc", selection: $cardFilter) {
+            Picker("studySet.filter.label", selection: $cardFilter) {
                 ForEach(CardFilter.allCases) { filter in
                     Text(filter.title).tag(filter)
                 }
@@ -166,7 +166,7 @@ struct StudySetDetailView: View {
                     .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
                     .symbolEffect(.bounce, value: isSelected)
                     .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel(isSelected ? String(localized: "Đã chọn", bundle: .appLanguage) : String(localized: "Chưa chọn", bundle: .appLanguage))
+                    .accessibilityLabel(isSelected ? String(localized: "common.selected", bundle: .appLanguage) : String(localized: "common.notSelected", bundle: .appLanguage))
             }
             CardRow(card: card)
         }
@@ -190,17 +190,17 @@ struct StudySetDetailView: View {
 
     @ViewBuilder
     private func cardSwipeActions(for card: Flashcard) -> some View {
-        Button("Xóa", systemImage: "trash", role: .destructive) {
+        Button("common.delete", systemImage: "trash", role: .destructive) {
             withMotionAwareAnimation {
                 modelContext.delete(card)
                 studySet.markAsUpdated()
             }
         }
-        Button("Di chuyển", systemImage: "arrow.right.doc.on.clipboard") {
+        Button("common.move", systemImage: "arrow.right.doc.on.clipboard") {
             activeSheet = .cardDestination(.move, [card])
         }
         .tint(.indigo)
-        Button("Sửa", systemImage: "pencil") {
+        Button("common.edit", systemImage: "pencil") {
             activeSheet = .editCard(card)
         }
         .tint(.blue)
@@ -208,27 +208,27 @@ struct StudySetDetailView: View {
 
     @ViewBuilder
     private func cardContextActions(for card: Flashcard) -> some View {
-        Button("Thống kê thẻ", systemImage: "chart.bar.xaxis") { activeSheet = .cardStatistics(card) }
-        Button("Sửa", systemImage: "pencil") { activeSheet = .editCard(card) }
-        Button(card.isStarred ? String(localized: "Bỏ khỏi Ôn tập", bundle: .appLanguage) : String(localized: "Thêm vào Ôn tập", bundle: .appLanguage),
+        Button("cardStatistics.title", systemImage: "chart.bar.xaxis") { activeSheet = .cardStatistics(card) }
+        Button("common.edit", systemImage: "pencil") { activeSheet = .editCard(card) }
+        Button(card.isStarred ? String(localized: "card.action.removeFromReview", bundle: .appLanguage) : String(localized: "card.action.addToReview", bundle: .appLanguage),
                systemImage: card.isStarred ? "star.slash" : "star") {
             card.isStarred.toggle()
         }
         Divider()
-        Button("Di chuyển tới học phần…", systemImage: "arrow.right.doc.on.clipboard") {
+        Button("card.action.moveToStudySet", systemImage: "arrow.right.doc.on.clipboard") {
             activeSheet = .cardDestination(.move, [card])
         }
-        Button("Sao chép tới học phần…", systemImage: "doc.on.doc") {
+        Button("card.action.copyToStudySet", systemImage: "doc.on.doc") {
             activeSheet = .cardDestination(.copy, [card])
         }
-        Button("Chọn nhiều thẻ", systemImage: "checkmark.circle") {
+        Button("cardSelection.action.selectMultiple", systemImage: "checkmark.circle") {
             withMotionAwareAnimation {
                 isSelectingCards = true
                 selectedCardIDs = [card.persistentModelID]
             }
         }
         Divider()
-        Button("Xóa", systemImage: "trash", role: .destructive) {
+        Button("common.delete", systemImage: "trash", role: .destructive) {
             withMotionAwareAnimation {
                 modelContext.delete(card)
                 studySet.markAsUpdated()
@@ -239,21 +239,21 @@ struct StudySetDetailView: View {
     private var selectionActionBar: some View {
         let hasSelection = !selectedCardIDs.isEmpty
         return VStack(spacing: Spacing.xSmall) {
-            Text(hasSelection ? String(localized: "Đã chọn \(selectedCardIDs.count) thẻ", bundle: .appLanguage) : String(localized: "Chạm vào thẻ để chọn", bundle: .appLanguage))
+            Text(hasSelection ? String(localized: "cardSelection.count \(selectedCardIDs.count)", bundle: .appLanguage) : String(localized: "cardSelection.hint", bundle: .appLanguage))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .contentTransition(.numericText())
             HStack(spacing: Spacing.small) {
-                selectionActionButton("Di chuyển", systemImage: "arrow.right.doc.on.clipboard") {
+                selectionActionButton("common.move", systemImage: "arrow.right.doc.on.clipboard") {
                     activeSheet = .cardDestination(.move, selectedCards)
                 }
-                selectionActionButton("Sao chép", systemImage: "doc.on.doc") {
+                selectionActionButton("common.copy", systemImage: "doc.on.doc") {
                     activeSheet = .cardDestination(.copy, selectedCards)
                 }
-                selectionActionButton(areAllSelectedStarred ? "Bỏ Ôn tập" : "Ôn tập", systemImage: areAllSelectedStarred ? "star.slash" : "star") {
+                selectionActionButton(areAllSelectedStarred ? "studySet.selection.unstar" : "review.title", systemImage: areAllSelectedStarred ? "star.slash" : "star") {
                     toggleStarOnSelection()
                 }
-                selectionActionButton("Xóa", systemImage: "trash", role: .destructive) {
+                selectionActionButton("common.delete", systemImage: "trash", role: .destructive) {
                     isShowingDeleteSelectionConfirmation = true
                 }
             }
@@ -344,7 +344,7 @@ struct StudySetDetailView: View {
     private var toolbarContent: some ToolbarContent {
         if isSelectingCards {
             ToolbarItem(placement: .primaryAction) {
-                Button(selectedCardIDs.count == filteredCards.count ? String(localized: "Bỏ chọn tất cả", bundle: .appLanguage) : String(localized: "Chọn tất cả", bundle: .appLanguage)) {
+                Button(selectedCardIDs.count == filteredCards.count ? String(localized: "common.deselectAll", bundle: .appLanguage) : String(localized: "common.selectAll", bundle: .appLanguage)) {
                     withMotionAwareAnimation {
                         if selectedCardIDs.count == filteredCards.count {
                             selectedCardIDs = []
@@ -355,36 +355,36 @@ struct StudySetDetailView: View {
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Xong", action: endSelection)
+                Button("common.done", action: endSelection)
             }
         } else {
             ToolbarItem(placement: .primaryAction) {
-                Button("Chọn", systemImage: "checkmark.circle") {
+                Button("common.select", systemImage: "checkmark.circle") {
                     withMotionAwareAnimation { isSelectingCards = true }
                 }
-                .help("Chọn nhiều thẻ để di chuyển, sao chép hoặc xóa")
+                .help("studySet.selection.description")
             }
             ToolbarItem(placement: .primaryAction) {
-                Button("Thêm thẻ", systemImage: "plus") {
+                Button("card.action.add", systemImage: "plus") {
                     activeSheet = .newCard
                 }
             }
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button("Thống kê học phần", systemImage: "chart.bar.xaxis") { activeSheet = .statistics }
+                    Button("studySet.action.statistics", systemImage: "chart.bar.xaxis") { activeSheet = .statistics }
                     Divider()
-                    Button("Sửa thông tin học phần", systemImage: "pencil") { activeSheet = .editInfo }
-                    Button("Di chuyển tới thư mục…", systemImage: "folder") { activeSheet = .moveToFolder }
-                    Button("Nhân bản học phần", systemImage: "plus.square.on.square") { duplicateStudySet() }
+                    Button("studySet.action.editInfo", systemImage: "pencil") { activeSheet = .editInfo }
+                    Button("studySet.action.moveToFolder", systemImage: "folder") { activeSheet = .moveToFolder }
+                    Button("studySet.action.duplicate", systemImage: "plus.square.on.square") { duplicateStudySet() }
                     Divider()
-                    Button("Cập nhật bằng cách nhập", systemImage: "square.and.arrow.down") { activeSheet = .updateImport }
-                    Button("Xuất", systemImage: "square.and.arrow.up") { activeSheet = .export }
+                    Button("studySet.action.updateByImport", systemImage: "square.and.arrow.down") { activeSheet = .updateImport }
+                    Button("studySet.action.export", systemImage: "square.and.arrow.up") { activeSheet = .export }
                     Divider()
-                    Button("Đặt lại tiến độ học", systemImage: "arrow.counterclockwise", role: .destructive) {
+                    Button("studySet.action.resetProgress", systemImage: "arrow.counterclockwise", role: .destructive) {
                         isShowingResetConfirmation = true
                     }
                 } label: {
-                    Label("Tùy chọn", systemImage: "ellipsis.circle")
+                    Label("common.options", systemImage: "ellipsis.circle")
                 }
             }
         }
@@ -419,7 +419,7 @@ struct StudySetDetailView: View {
     private var studyModeSubtitles: [StudyMode: String] {
         var subtitles = StudyModeResumeSummary.subtitles(for: .studySet(studySet))
         if let resumePoint = FlashcardResumePoint(studySet: studySet) {
-            subtitles[.flashcards] = String(localized: "Tiếp tục ở thẻ \(resumePoint.cardNumber.formatted(.number.locale(.appLanguage)))/\(resumePoint.totalCardCount.formatted(.number.locale(.appLanguage))) · đã xem \(studySet.flashcardViewedCount.formatted(.number.locale(.appLanguage)))", bundle: .appLanguage)
+            subtitles[.flashcards] = String(localized: "studySet.resume.flashcards \(resumePoint.cardNumber.formatted(.number.locale(.appLanguage))) \(resumePoint.totalCardCount.formatted(.number.locale(.appLanguage))) \(studySet.flashcardViewedCount.formatted(.number.locale(.appLanguage)))", bundle: .appLanguage)
         }
         return subtitles
     }

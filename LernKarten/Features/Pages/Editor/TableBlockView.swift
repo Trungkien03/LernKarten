@@ -24,23 +24,23 @@ struct TableBlockView: View {
                 .padding(1)
             }
             HStack(spacing: Spacing.medium) {
-                Button("Thêm hàng", systemImage: "plus") {
+                Button("table.action.addRow", systemImage: "plus") {
                     update { $0.insertRow(at: $0.rowCount) }
                 }
-                Button("Thêm cột", systemImage: "plus") {
+                Button("table.action.addColumn", systemImage: "plus") {
                     update { $0.insertColumn(at: $0.columnCount) }
                 }
                 Menu {
-                    Toggle("Hàng tiêu đề", isOn: Binding(
+                    Toggle("table.options.headerRow", isOn: Binding(
                         get: { table.hasHeaderRow },
                         set: { value in update { $0.hasHeaderRow = value } }
                     ))
-                    Toggle("Cột tiêu đề", isOn: Binding(
+                    Toggle("table.options.headerColumn", isOn: Binding(
                         get: { table.hasHeaderColumn },
                         set: { value in update { $0.hasHeaderColumn = value } }
                     ))
                 } label: {
-                    Label("Tùy chọn bảng", systemImage: "tablecells")
+                    Label("table.options", systemImage: "tablecells")
                 }
                 .menuStyle(.borderlessButton)
                 .fixedSize()
@@ -66,14 +66,14 @@ struct TableBlockView: View {
         .background(isHeader(row: row, column: column) ? Color.secondary.opacity(0.1) : Color.clear)
         .overlay(Rectangle().stroke(Color.secondary.opacity(0.25), lineWidth: 0.5))
         .contextMenu {
-            Button("Chèn hàng phía trên", systemImage: "arrow.up") { update { $0.insertRow(at: row) } }
-            Button("Chèn hàng phía dưới", systemImage: "arrow.down") { update { $0.insertRow(at: row + 1) } }
-            Button("Chèn cột bên trái", systemImage: "arrow.left") { update { $0.insertColumn(at: column) } }
-            Button("Chèn cột bên phải", systemImage: "arrow.right") { update { $0.insertColumn(at: column + 1) } }
+            Button("table.action.insertRowAbove", systemImage: "arrow.up") { update { $0.insertRow(at: row) } }
+            Button("table.action.insertRowBelow", systemImage: "arrow.down") { update { $0.insertRow(at: row + 1) } }
+            Button("table.action.insertColumnLeft", systemImage: "arrow.left") { update { $0.insertColumn(at: column) } }
+            Button("table.action.insertColumnRight", systemImage: "arrow.right") { update { $0.insertColumn(at: column + 1) } }
             Divider()
-            Button("Xóa hàng", systemImage: "trash", role: .destructive) { update { $0.removeRow(at: row) } }
+            Button("table.action.deleteRow", systemImage: "trash", role: .destructive) { update { $0.removeRow(at: row) } }
                 .disabled(table.rowCount <= 1)
-            Button("Xóa cột", systemImage: "trash", role: .destructive) { update { $0.removeColumn(at: column) } }
+            Button("table.action.deleteColumn", systemImage: "trash", role: .destructive) { update { $0.removeColumn(at: column) } }
                 .disabled(table.columnCount <= 1)
         }
     }
@@ -86,30 +86,44 @@ struct TableBlockView: View {
     }
 }
 
-/// One table cell. It keeps its own text while it is being edited, so fast typing isn't
-/// overwritten by an older copy of the table before the page redraws.
+/// One table cell. It shows plain text and becomes a text field only while it is being edited:
+/// a page can hold hundreds of cells, and a text field for each makes scrolling stutter.
+/// While editing it keeps its own text, so fast typing isn't overwritten by an older copy of the table.
 private struct TableCellField: View {
     let value: String
     let onChange: (String) -> Void
 
+    @State private var isEditing = false
     @State private var text = ""
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        TextField(text: $text, axis: .vertical) {
-            EmptyView()
-        }
-        .textFieldStyle(.plain)
-        .focused($isFocused)
-        .onAppear { text = value }
-        .onChange(of: value) { _, newValue in
-            if !isFocused, newValue != text { text = newValue }
-        }
-        .onChange(of: text) { _, newText in
-            if newText != value { onChange(newText) }
-        }
-        .onChange(of: isFocused) { _, focused in
-            if !focused, text != value { text = value }
+        if isEditing {
+            TextField(text: $text, axis: .vertical) {
+                EmptyView()
+            }
+            .textFieldStyle(.plain)
+            .focused($isFocused)
+            .onAppear {
+                text = value
+                Task { @MainActor in isFocused = true }
+            }
+            .onChange(of: value) { _, newValue in
+                if !isFocused, newValue != text { text = newValue }
+            }
+            .onChange(of: text) { _, newText in
+                if newText != value { onChange(newText) }
+            }
+            .onChange(of: isFocused) { _, focused in
+                if !focused { isEditing = false }
+            }
+        } else {
+            Text(value)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture { isEditing = true }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint(Text("table.cell.editHint"))
         }
     }
 }

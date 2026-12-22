@@ -28,7 +28,7 @@ enum ModelContainerFactory {
         do {
             return try ModelContainer(for: schema, configurations: [configuration])
         } catch {
-            fatalError("Không thể khởi tạo cơ sở dữ liệu: \(error)")
+            fatalError("Could not open the database: \(error)")
         }
     }
 

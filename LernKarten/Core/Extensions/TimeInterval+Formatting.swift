@@ -10,7 +10,7 @@ extension TimeInterval {
         if minutes > 0 {
             return String(format: "%d:%02d.%d", minutes, seconds, tenths)
         }
-        return String(format: String(localized: "%d.%d giây", bundle: .appLanguage), seconds, tenths)
+        return String(format: String(localized: "duration.stopwatchSeconds", bundle: .appLanguage), seconds, tenths)
     }
 }
 

@@ -7,7 +7,7 @@ enum StatisticsScope {
 
     var title: String {
         switch self {
-        case .library: String(localized: "Thống kê", bundle: .appLanguage)
+        case .library: String(localized: "statistics.title", bundle: .appLanguage)
         case .studySet(let studySet): studySet.title
         }
     }
@@ -22,8 +22,8 @@ enum StatisticsRange: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .week: String(localized: "7 ngày", bundle: .appLanguage)
-        case .month: String(localized: "30 ngày", bundle: .appLanguage)
+        case .week: String(localized: "statistics.range.week", bundle: .appLanguage)
+        case .month: String(localized: "statistics.range.month", bundle: .appLanguage)
         }
     }
 }
@@ -37,8 +37,8 @@ enum ActivityMetric: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .answers: String(localized: "Câu trả lời", bundle: .appLanguage)
-        case .studyTime: String(localized: "Thời gian", bundle: .appLanguage)
+        case .answers: String(localized: "statistics.metric.answers", bundle: .appLanguage)
+        case .studyTime: String(localized: "statistics.time", bundle: .appLanguage)
         }
     }
 }

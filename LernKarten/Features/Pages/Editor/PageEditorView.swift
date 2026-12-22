@@ -19,7 +19,7 @@ struct PageEditorView: View {
     var body: some View {
         Group {
             if page.modelContext == nil || page.isDeleted {
-                ContentUnavailableView("Trang đã bị xóa", systemImage: "doc.text")
+                ContentUnavailableView("page.deleted.title", systemImage: "doc.text")
             } else if let controller {
                 editor(controller)
             } else {
@@ -80,7 +80,7 @@ struct PageEditorView: View {
                 isShowingIconPicker = true
             } label: {
                 if page.icon.isEmpty {
-                    Label("Thêm biểu tượng", systemImage: "face.smiling")
+                    Label("page.action.addIcon", systemImage: "face.smiling")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 } else {
@@ -92,7 +92,7 @@ struct PageEditorView: View {
             .popover(isPresented: $isShowingIconPicker) {
                 PageIconPicker(icon: $page.icon)
             }
-            TextField("Không có tiêu đề", text: $page.title, axis: .vertical)
+            TextField("page.untitled", text: $page.title, axis: .vertical)
                 .font(.largeTitle.bold())
                 .textFieldStyle(.plain)
                 .focused($isTitleFocused)
@@ -122,7 +122,7 @@ struct PageEditorView: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.tint)
-                .accessibilityHint(Text("Mở học phần liên kết"))
+                .accessibilityHint(Text("page.action.openLinkedStudySet"))
             }
         }
         .padding(.bottom, Spacing.medium)
@@ -161,7 +161,7 @@ struct PageEditorView: View {
             .contentShape(Rectangle())
             .onTapGesture { controller.focusEndOfPage() }
             .accessibilityElement()
-            .accessibilityLabel(Text("Thêm khối"))
+            .accessibilityLabel(Text("page.action.addBlock"))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { controller.focusEndOfPage() }
     }
@@ -171,7 +171,7 @@ struct PageEditorView: View {
         let children = page.sortedChildPages
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             if !children.isEmpty {
-                Text("Trang con")
+                Text("page.subpages")
                     .font(.headline)
                     .foregroundStyle(.secondary)
                 ForEach(children) { child in
@@ -184,7 +184,7 @@ struct PageEditorView: View {
                     .buttonStyle(.plain)
                 }
             }
-            Button("Trang con mới", systemImage: "doc.badge.plus", action: createSubpage)
+            Button("page.action.newSubpage", systemImage: "doc.badge.plus", action: createSubpage)
                 .buttonStyle(.borderless)
                 .font(.callout)
         }
@@ -206,7 +206,7 @@ struct PageEditorView: View {
         ToolbarItemGroup(placement: .primaryAction) {
             if let id = controller.focusedBlockID {
                 BlockKindMenu(controller: controller, blockID: id) {
-                    Label("Chuyển thành", systemImage: "textformat")
+                    Label("block.action.turnInto", systemImage: "textformat")
                 }
             }
             ControlGroup {
@@ -219,22 +219,22 @@ struct PageEditorView: View {
         #endif
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Button("Trang con mới", systemImage: "doc.badge.plus", action: createSubpage)
-                Button(page.linkedStudySet == nil ? String(localized: "Liên kết học phần…", bundle: .appLanguage) : String(localized: "Đổi học phần liên kết…", bundle: .appLanguage), systemImage: "link") {
+                Button("page.action.newSubpage", systemImage: "doc.badge.plus", action: createSubpage)
+                Button(page.linkedStudySet == nil ? String(localized: "page.action.linkStudySet", bundle: .appLanguage) : String(localized: "page.action.changeLinkedStudySet", bundle: .appLanguage), systemImage: "link") {
                     activeSheet = .linkStudySet
                 }
-                Button("Tạo thẻ từ trang…", systemImage: "rectangle.stack.badge.plus") {
+                Button("page.action.makeCards", systemImage: "rectangle.stack.badge.plus") {
                     controller.save()
                     activeSheet = .makeCards(controller.document.blocks)
                 }
-                Button("Sắp xếp khối", systemImage: "arrow.up.arrow.down") {
+                Button("editor.reorderBlocks", systemImage: "arrow.up.arrow.down") {
                     activeSheet = .reorder
                 }
                 ShareLink(item: "# \(page.displayTitle)\n\n" + controller.document.markdown) {
-                    Label("Chia sẻ dạng Markdown", systemImage: "square.and.arrow.up")
+                    Label("page.action.shareMarkdown", systemImage: "square.and.arrow.up")
                 }
             } label: {
-                Label("Tùy chọn trang", systemImage: "ellipsis.circle")
+                Label("page.options", systemImage: "ellipsis.circle")
             }
         }
     }

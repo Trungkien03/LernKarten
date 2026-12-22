@@ -42,18 +42,18 @@ struct TestResultHeader: View {
         }
         .frame(width: 96, height: 96)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Điểm \(result.percent) phần trăm")
+        .accessibilityLabel("test.result.accessibilityScore \(result.percent)")
     }
 
     private var summary: some View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Text(headline).font(.title3.bold())
-            Text("Đúng \(result.correctCount) · Sai \(result.totalCount - result.correctCount)")
+            Text("test.result.correctAndWrong \(result.correctCount) \(result.totalCount - result.correctCount)")
                 .foregroundStyle(.secondary)
             HStack(spacing: Spacing.small) {
-                Button("Làm bài mới", action: onRetake)
+                Button("test.result.newTest", action: onRetake)
                     .buttonStyle(.borderedProminent)
-                Button("Đổi cài đặt", action: onChangeSettings)
+                Button("test.result.changeOptions", action: onChangeSettings)
                     .buttonStyle(.bordered)
             }
             .padding(.top, Spacing.xxSmall)
@@ -70,10 +70,10 @@ struct TestResultHeader: View {
 
     private var headline: String {
         switch result.percent {
-        case 90...: String(localized: "Xuất sắc! 🎉", bundle: .appLanguage)
-        case 70..<90: String(localized: "Làm tốt lắm!", bundle: .appLanguage)
-        case 50..<70: String(localized: "Khá ổn, ôn thêm nhé.", bundle: .appLanguage)
-        default: String(localized: "Cần luyện tập thêm.", bundle: .appLanguage)
+        case 90...: String(localized: "test.result.excellent", bundle: .appLanguage)
+        case 70..<90: String(localized: "test.result.good", bundle: .appLanguage)
+        case 50..<70: String(localized: "test.result.fair", bundle: .appLanguage)
+        default: String(localized: "test.result.keepPracticing", bundle: .appLanguage)
         }
     }
 }

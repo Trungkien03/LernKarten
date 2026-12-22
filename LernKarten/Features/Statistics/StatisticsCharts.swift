@@ -9,7 +9,7 @@ struct StageDistributionChart: View {
         HStack(spacing: Spacing.large) {
             Chart(LearnStage.allCases, id: \.self) { stage in
                 SectorMark(
-                    angle: .value(Text("Số thẻ"), statistics.count(of: stage)),
+                    angle: .value(Text("statistics.chart.cardCount"), statistics.count(of: stage)),
                     innerRadius: .ratio(0.62),
                     angularInset: 1.5
                 )
@@ -20,7 +20,7 @@ struct StageDistributionChart: View {
                 VStack(spacing: 0) {
                     Text(statistics.masteredFraction.formatted(.percent.precision(.fractionLength(0)).locale(.appLanguage)))
                         .font(.title2.bold().monospacedDigit())
-                    Text("đã thuộc")
+                    Text("statistics.chart.mastered")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -54,10 +54,10 @@ struct ActivityChartSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             HStack {
-                Picker("Khoảng thời gian", selection: $range) {
+                Picker("statistics.range.label", selection: $range) {
                     ForEach(StatisticsRange.allCases) { Text($0.title).tag($0) }
                 }
-                Picker("Số liệu", selection: $metric) {
+                Picker("statistics.metric.label", selection: $metric) {
                     ForEach(ActivityMetric.allCases) { Text($0.title).tag($0) }
                 }
             }
@@ -81,9 +81,9 @@ struct ActivityChartSection: View {
         switch metric {
         case .answers:
             let answers = statistics.dailyActivity.map(\.answers).reduce(0, +)
-            return String(localized: "\(answers) câu trả lời · học \(activeDayCount)/\(range.rawValue) ngày", bundle: .appLanguage)
+            return String(localized: "statistics.activity.answersSummary \(answers) \(activeDayCount) \(range.rawValue)", bundle: .appLanguage)
         case .studyTime:
-            return String(localized: "Tổng \(statistics.rangeStudySeconds.studyDurationText) · học \(activeDayCount)/\(range.rawValue) ngày", bundle: .appLanguage)
+            return String(localized: "statistics.activity.timeSummary \(statistics.rangeStudySeconds.studyDurationText) \(activeDayCount) \(range.rawValue)", bundle: .appLanguage)
         }
     }
 
@@ -93,24 +93,24 @@ struct ActivityChartSection: View {
         case .answers:
             Chart {
                 ForEach(statistics.dailyActivity) { day in
-                    BarMark(x: .value(Text("Ngày"), day.day, unit: .day), y: .value(Text("Đúng"), day.correctAnswers))
-                        .foregroundStyle(by: .value(Text("Kết quả"), String(localized: "Đúng", bundle: .appLanguage)))
-                    BarMark(x: .value(Text("Ngày"), day.day, unit: .day), y: .value(Text("Sai"), day.incorrectAnswers))
-                        .foregroundStyle(by: .value(Text("Kết quả"), String(localized: "Sai", bundle: .appLanguage)))
+                    BarMark(x: .value(Text("statistics.chart.day"), day.day, unit: .day), y: .value(Text("statistics.chart.correct"), day.correctAnswers))
+                        .foregroundStyle(by: .value(Text("statistics.results"), String(localized: "statistics.chart.correct", bundle: .appLanguage)))
+                    BarMark(x: .value(Text("statistics.chart.day"), day.day, unit: .day), y: .value(Text("statistics.chart.wrong"), day.incorrectAnswers))
+                        .foregroundStyle(by: .value(Text("statistics.results"), String(localized: "statistics.chart.wrong", bundle: .appLanguage)))
                 }
             }
             .chartForegroundStyleScale([
-                String(localized: "Đúng", bundle: .appLanguage): Color.green,
-                String(localized: "Sai", bundle: .appLanguage): Color.red.opacity(0.75),
+                String(localized: "statistics.chart.correct", bundle: .appLanguage): Color.green,
+                String(localized: "statistics.chart.wrong", bundle: .appLanguage): Color.red.opacity(0.75),
             ])
             .chartXAxis { dayAxis }
         case .studyTime:
             Chart(statistics.dailyActivity) { day in
-                BarMark(x: .value(Text("Ngày"), day.day, unit: .day), y: .value(Text("Phút"), day.studySeconds / 60))
+                BarMark(x: .value(Text("statistics.chart.day"), day.day, unit: .day), y: .value(Text("statistics.chart.minutes"), day.studySeconds / 60))
                     .foregroundStyle(Color.purple.gradient)
                     .cornerRadius(3)
             }
-            .chartYAxisLabel(String(localized: "phút", bundle: .appLanguage))
+            .chartYAxisLabel(String(localized: "statistics.chart.minutesUnit", bundle: .appLanguage))
             .chartXAxis { dayAxis }
         }
     }
@@ -129,7 +129,7 @@ struct ModeActivityChart: View {
 
     var body: some View {
         Chart(modeActivity) { item in
-            BarMark(x: .value(Text("Lượt"), item.count), y: .value(Text("Chế độ"), item.mode.title))
+            BarMark(x: .value(Text("statistics.chart.count"), item.count), y: .value(Text("statistics.chart.mode"), item.mode.title))
                 .foregroundStyle(item.mode.tintColor.gradient)
                 .cornerRadius(4)
                 .annotation(position: .trailing, alignment: .leading) {
@@ -140,7 +140,7 @@ struct ModeActivityChart: View {
         }
         .chartXAxis(.hidden)
         .frame(height: CGFloat(modeActivity.count) * 36)
-        Text("Thẻ ghi nhớ tính lượt xem và lượt đánh dấu Đã biết / Đang học; các chế độ khác tính số câu trả lời.")
+        Text("statistics.byMode.footer")
             .font(.caption)
             .foregroundStyle(.secondary)
     }

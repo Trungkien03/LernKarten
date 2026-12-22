@@ -16,19 +16,19 @@ struct CardStatisticsView: View {
                         Text(card.meaning).foregroundStyle(.secondary)
                     }
                     .padding(.vertical, Spacing.xxSmall)
-                    LabeledContent("Trạng thái") {
+                    LabeledContent("cardStatistics.stage") {
                         Text(card.learnStage.title)
                             .fontWeight(.semibold)
                             .foregroundStyle(card.learnStage.tintColor)
                     }
                 }
 
-                Section("Kết quả") {
-                    LabeledContent("Độ chính xác", value: card.accuracy?.formatted(.percent.precision(.fractionLength(0)).locale(.appLanguage)) ?? "—")
-                    LabeledContent("Trả lời đúng", value: "\(card.correctAnswerCount)")
-                    LabeledContent("Trả lời sai", value: "\(card.incorrectAnswerCount)")
-                    LabeledContent("Chuỗi đúng liên tiếp", value: "\(card.correctStreak)")
-                    LabeledContent("Lượt xem trong Thẻ ghi nhớ", value: "\(card.flashcardViewCount)")
+                Section("statistics.results") {
+                    LabeledContent("statistics.accuracy", value: card.accuracy?.formatted(.percent.precision(.fractionLength(0)).locale(.appLanguage)) ?? "—")
+                    LabeledContent("cardStatistics.correctAnswers", value: "\(card.correctAnswerCount)")
+                    LabeledContent("cardStatistics.wrongAnswers", value: "\(card.incorrectAnswerCount)")
+                    LabeledContent("cardStatistics.correctStreak", value: "\(card.correctStreak)")
+                    LabeledContent("cardStatistics.flashcardViews", value: "\(card.flashcardViewCount)")
                 }
 
                 Section {
@@ -41,33 +41,33 @@ struct CardStatisticsView: View {
                         }
                     }
                 } header: {
-                    Text("Theo chế độ học")
+                    Text("cardStatistics.byMode.section")
                 } footer: {
-                    Text("Cần \(Flashcard.masteryStreak) câu đúng liên tiếp để thẻ chuyển sang \"Đã thuộc\". Trả lời sai sẽ đưa thẻ về \"Đang học\".")
+                    Text("cardStatistics.masteryFooter \(Flashcard.masteryStreak)")
                 }
 
-                Section("Thời gian") {
-                    LabeledContent("Học lần đầu", value: dateText(card.firstStudiedAt))
-                    LabeledContent("Học gần nhất", value: dateText(card.lastStudiedAt))
-                    LabeledContent("Xem gần nhất", value: dateText(card.flashcardViewedAt))
+                Section("statistics.time") {
+                    LabeledContent("cardStatistics.firstStudied", value: dateText(card.firstStudiedAt))
+                    LabeledContent("cardStatistics.lastStudied", value: dateText(card.lastStudiedAt))
+                    LabeledContent("cardStatistics.lastViewed", value: dateText(card.flashcardViewedAt))
                 }
 
                 Section {
-                    Button("Đặt lại số liệu của thẻ", systemImage: "arrow.counterclockwise", role: .destructive) {
+                    Button("cardStatistics.reset.action", systemImage: "arrow.counterclockwise", role: .destructive) {
                         isShowingResetConfirmation = true
                     }
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Thống kê thẻ")
+            .navigationTitle("cardStatistics.title")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Xong") { dismiss() }
+                    Button("common.done") { dismiss() }
                 }
             }
-            .confirmationDialog("Đặt lại số liệu của thẻ này?", isPresented: $isShowingResetConfirmation, titleVisibility: .visible) {
-                Button("Đặt lại", role: .destructive) {
+            .confirmationDialog("cardStatistics.reset.title", isPresented: $isShowingResetConfirmation, titleVisibility: .visible) {
+                Button("common.reset", role: .destructive) {
                     card.resetProgress()
                     card.flashcardViewedAt = nil
                 }

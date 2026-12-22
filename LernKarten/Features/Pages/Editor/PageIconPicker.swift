@@ -31,7 +31,7 @@ struct PageIconPicker: View {
                 }
             }
             HStack {
-                TextField("Emoji khác", text: $customIcon)
+                TextField("page.icon.otherEmoji", text: $customIcon)
                     .textFieldStyle(.roundedBorder)
                     .onSubmit { if let first = customIcon.first { choose(String(first)) } }
                     .onChange(of: customIcon) { _, newValue in
@@ -40,7 +40,7 @@ struct PageIconPicker: View {
                         }
                     }
                 if !icon.isEmpty {
-                    Button("Xóa biểu tượng", role: .destructive) { choose("") }
+                    Button("page.icon.remove", role: .destructive) { choose("") }
                 }
             }
         }

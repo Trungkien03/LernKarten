@@ -30,7 +30,7 @@ struct LibraryView: View {
                 librarySections
             }
         }
-        .navigationTitle("Thư viện")
+        .navigationTitle("library.title")
         .safeAreaInset(edge: .bottom) {
             if isSelecting {
                 selectionActionBar
@@ -39,13 +39,13 @@ struct LibraryView: View {
         }
         .motionAwareAnimation(AppAnimation.standard, value: isSelecting)
         .confirmationDialog(
-            String(localized: "Xóa \(selectedItemIDs.count) mục đã chọn?", bundle: .appLanguage),
+            String(localized: "library.deleteSelection.title \(selectedItemIDs.count)", bundle: .appLanguage),
             isPresented: $isShowingDeleteSelectionConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Xóa", role: .destructive, action: deleteSelection)
+            Button("common.delete", role: .destructive, action: deleteSelection)
         } message: {
-            Text("Học phần đã chọn và toàn bộ thẻ bên trong bị xóa vĩnh viễn. Với thư mục đã chọn, chỉ thư mục bị xóa; nội dung còn lại được chuyển ra ngoài.")
+            Text("library.deleteSelection.message")
         }
         // Dropping onto the list itself (outside any folder) moves the item to the top level.
         .dropDestination(for: LibraryItemTransfer.self) { droppedItems, _ in
@@ -72,27 +72,27 @@ struct LibraryView: View {
             sheetContent(for: sheet)
         }
         .confirmationDialog(
-            String(localized: "Xóa học phần này?", bundle: .appLanguage),
+            String(localized: "library.deleteStudySet.title", bundle: .appLanguage),
             isPresented: isPresenting($studySetPendingDeletion),
             titleVisibility: .visible,
             presenting: studySetPendingDeletion
         ) { studySet in
-            Button("Xóa \"\(studySet.title)\"", role: .destructive) { delete(studySet) }
+            Button("library.action.deleteNamed \(studySet.title)", role: .destructive) { delete(studySet) }
         } message: { studySet in
-            Text("\(studySet.cardList.count) thẻ và toàn bộ tiến độ học sẽ bị xóa vĩnh viễn.")
+            Text("library.deleteStudySet.message \(studySet.cardList.count)")
         }
         .confirmationDialog(
-            String(localized: "Xóa thư mục này?", bundle: .appLanguage),
+            String(localized: "library.deleteFolder.title", bundle: .appLanguage),
             isPresented: isPresenting($folderPendingDeletion),
             titleVisibility: .visible,
             presenting: folderPendingDeletion
         ) { folder in
-            Button("Xóa thư mục \"\(folder.name)\"", role: .destructive) { delete(folder) }
+            Button("library.action.deleteFolderNamed \(folder.name)", role: .destructive) { delete(folder) }
         } message: { folder in
-            Text("Chỉ xóa thư mục. \(folder.totalStudySetCount) học phần và các thư mục con bên trong sẽ được chuyển ra \(folder.parent?.name ?? "Thư viện").")
+            Text("library.deleteFolder.message \(folder.totalStudySetCount) \(folder.parent?.name ?? String(localized: "library.title", bundle: .appLanguage))")
         }
-        .alert("Không thể di chuyển", isPresented: isPresenting($moveErrorMessage)) {
-            Button("OK", role: .cancel) {}
+        .alert("move.error.title", isPresented: isPresenting($moveErrorMessage)) {
+            Button("common.ok", role: .cancel) {}
         } message: {
             Text(moveErrorMessage ?? "")
         }
@@ -107,14 +107,14 @@ struct LibraryView: View {
             }
         }
         if !sortedRootFolders.isEmpty {
-            Section("Thư mục") {
+            Section("library.folders") {
                 ForEach(sortedRootFolders) { folder in
                     FolderTreeRow(folder: folder, actions: actions)
                 }
             }
         }
         if !rootStudySets.isEmpty {
-            Section("Học phần") {
+            Section("library.studySets") {
                 ForEach(rootStudySets) { studySet in
                     LibraryStudySetRow(studySet: studySet, actions: actions)
                 }
@@ -128,7 +128,7 @@ struct LibraryView: View {
     @ViewBuilder
     private var selectionSections: some View {
         if !foldersByPath.isEmpty {
-            Section("Thư mục") {
+            Section("library.folders") {
                 ForEach(foldersByPath) { folder in
                     selectableRow(
                         id: folder.persistentModelID,
@@ -140,7 +140,7 @@ struct LibraryView: View {
             }
         }
         if !allStudySets.isEmpty {
-            Section("Học phần") {
+            Section("library.studySets") {
                 ForEach(allStudySets) { studySet in
                     selectableRow(
                         id: studySet.persistentModelID,
@@ -166,7 +166,7 @@ struct LibraryView: View {
     private var selectionActionBar: some View {
         LibrarySelectionBar(
             selectedCount: selectedItemIDs.count,
-            hint: String(localized: "Chạm để chọn thư mục hoặc học phần", bundle: .appLanguage),
+            hint: String(localized: "library.selection.hint", bundle: .appLanguage),
             onMove: { activeSheet = .moveSelection },
             onDelete: { isShowingDeleteSelectionConfirmation = true }
         )
@@ -199,7 +199,7 @@ struct LibraryView: View {
             hapticTrigger.fire(.success)
         } else {
             let names = result.skippedFolders.map(\.name).formatted(.list(type: .and))
-            moveErrorMessage = String(localized: "Không thể chuyển \(names) vào chính nó hoặc thư mục con của nó. Các mục còn lại đã được chuyển.", bundle: .appLanguage)
+            moveErrorMessage = String(localized: "library.error.moveIntoItselfPartial \(names)", bundle: .appLanguage)
             hapticTrigger.fire(.warning)
         }
         endSelection()
@@ -233,19 +233,19 @@ struct LibraryView: View {
     private var toolbarContent: some ToolbarContent {
         #if os(iOS)
         ToolbarItem(placement: .navigation) {
-            Button("Cài đặt", systemImage: "gearshape") { activeSheet = .settings }
+            Button("settings.title", systemImage: "gearshape") { activeSheet = .settings }
         }
         #endif
         if isSelecting {
             ToolbarItem(placement: .primaryAction) {
-                Button(selectedItemIDs == allItemIDs ? String(localized: "Bỏ chọn tất cả", bundle: .appLanguage) : String(localized: "Chọn tất cả", bundle: .appLanguage)) {
+                Button(selectedItemIDs == allItemIDs ? String(localized: "common.deselectAll", bundle: .appLanguage) : String(localized: "common.selectAll", bundle: .appLanguage)) {
                     withMotionAwareAnimation {
                         selectedItemIDs = selectedItemIDs == allItemIDs ? [] : allItemIDs
                     }
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Xong", action: endSelection)
+                Button("common.done", action: endSelection)
             }
         } else {
             libraryToolbarItems
@@ -255,33 +255,33 @@ struct LibraryView: View {
     @ToolbarContentBuilder
     private var libraryToolbarItems: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Button("Thống kê", systemImage: "chart.bar.xaxis") { activeSheet = .statistics }
+            Button("statistics.title", systemImage: "chart.bar.xaxis") { activeSheet = .statistics }
         }
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Button("Học phần mới", systemImage: "square.and.pencil") { activeSheet = .newStudySet(nil) }
-                Button("Thư mục mới", systemImage: "folder.badge.plus") { activeSheet = .newFolder(parent: nil) }
+                Button("library.newStudySet", systemImage: "square.and.pencil") { activeSheet = .newStudySet(nil) }
+                Button("library.newFolder", systemImage: "folder.badge.plus") { activeSheet = .newFolder(parent: nil) }
                 Divider()
-                Button("Nhập từ văn bản / tệp", systemImage: "square.and.arrow.down") { activeSheet = .importStudySet(nil) }
+                Button("library.action.importTextOrFile", systemImage: "square.and.arrow.down") { activeSheet = .importStudySet(nil) }
                 if !(allFolders.isEmpty && allStudySets.isEmpty) {
                     Divider()
-                    Button("Chọn nhiều mục", systemImage: "checkmark.circle") {
+                    Button("common.selectItems", systemImage: "checkmark.circle") {
                         withMotionAwareAnimation { isSelecting = true }
                     }
                 }
             } label: {
-                Label("Thêm", systemImage: "plus")
+                Label("common.add", systemImage: "plus")
             }
         }
     }
 
     private var emptyLibraryView: some View {
         ContentUnavailableView {
-            Label("Chưa có học phần", systemImage: "books.vertical")
+            Label("library.empty.title", systemImage: "books.vertical")
         } description: {
-            Text("Nhập từ vựng giống Quizlet hoặc tạo học phần mới.")
+            Text("library.empty.message")
         } actions: {
-            Button("Nhập dữ liệu") { activeSheet = .importStudySet(nil) }
+            Button("import.title") { activeSheet = .importStudySet(nil) }
                 .buttonStyle(.borderedProminent)
         }
     }
@@ -313,7 +313,7 @@ struct LibraryView: View {
             }
         case .moveSelection:
             MoveDestinationSheet(
-                itemName: String(localized: "\(selectedItemIDs.count) mục", bundle: .appLanguage),
+                itemName: String(localized: "common.itemCount \(selectedItemIDs.count)", bundle: .appLanguage),
                 currentFolder: nil,
                 movingFolder: nil,
                 marksCurrentLocation: false
@@ -448,9 +448,9 @@ private struct ReviewRowLabel: View {
                 .foregroundStyle(.yellow)
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
-                Text("Ôn tập")
+                Text("review.title")
                     .font(.headline)
-                Text("Thẻ gắn sao từ mọi học phần")
+                Text("library.review.subtitle")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -462,6 +462,6 @@ private struct ReviewRowLabel: View {
         }
         .padding(.vertical, Spacing.xxSmall)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "Ôn tập, \(liveStarredCardCount) thẻ", bundle: .appLanguage))
+        .accessibilityLabel(String(localized: "library.review.accessibilityLabel \(liveStarredCardCount)", bundle: .appLanguage))
     }
 }

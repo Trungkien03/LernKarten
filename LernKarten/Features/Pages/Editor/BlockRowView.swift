@@ -96,28 +96,28 @@ struct BlockRowView: View, Equatable {
     private var handle: some View {
         Menu {
             BlockKindMenu(controller: controller, blockID: block.id) {
-                Label("Chuyển thành", systemImage: "arrow.triangle.2.circlepath")
+                Label("block.action.turnInto", systemImage: "arrow.triangle.2.circlepath")
             }
-            Button("Thêm khối bên dưới", systemImage: "plus") {
+            Button("block.action.addBelow", systemImage: "plus") {
                 controller.addBlock(.text, after: block.id)
             }
-            Button("Nhân bản", systemImage: "plus.square.on.square") {
+            Button("common.duplicate", systemImage: "plus.square.on.square") {
                 controller.perform { document -> BlockFocus? in
                     document.duplicateBlock(block.id)
                     return nil
                 }
             }
             Divider()
-            Button("Chuyển khối lên", systemImage: "arrow.up") { controller.blockWantsMove(block.id, up: true) }
-            Button("Chuyển khối xuống", systemImage: "arrow.down") { controller.blockWantsMove(block.id, up: false) }
-            Button("Thụt lề", systemImage: "increase.indent") { controller.blockDidPressTab(block.id, isShifted: false) }
-            Button("Giảm thụt lề", systemImage: "decrease.indent") { controller.blockDidPressTab(block.id, isShifted: true) }
+            Button("block.action.moveUp", systemImage: "arrow.up") { controller.blockWantsMove(block.id, up: true) }
+            Button("block.action.moveDown", systemImage: "arrow.down") { controller.blockWantsMove(block.id, up: false) }
+            Button("block.action.indent", systemImage: "increase.indent") { controller.blockDidPressTab(block.id, isShifted: false) }
+            Button("block.action.outdent", systemImage: "decrease.indent") { controller.blockDidPressTab(block.id, isShifted: true) }
             if block.kind == .table || block.kind.isListItem || block.kind == .text {
                 Divider()
-                Button("Tạo thẻ từ khối này", systemImage: "rectangle.stack.badge.plus") { actions.makeCards(block.id) }
+                Button("block.action.makeCards", systemImage: "rectangle.stack.badge.plus") { actions.makeCards(block.id) }
             }
             Divider()
-            Button("Xóa khối", systemImage: "trash", role: .destructive) {
+            Button("block.action.delete", systemImage: "trash", role: .destructive) {
                 controller.perform { $0.deleteBlock(block.id) }
             }
         } label: {
@@ -135,7 +135,7 @@ struct BlockRowView: View, Equatable {
             Label(block.kind.title, systemImage: block.kind.systemImage)
                 .padding(Spacing.xSmall)
         }
-        .accessibilityLabel(Text("Tùy chọn khối"))
+        .accessibilityLabel(Text("block.options"))
     }
 
     // MARK: - Content
@@ -144,7 +144,8 @@ struct BlockRowView: View, Equatable {
     private var content: some View {
         switch block.kind {
         case .divider:
-            Divider()
+            // In its own stack: directly inside the row's HStack a divider is drawn vertically.
+            VStack(spacing: 0) { Divider() }
                 .padding(.vertical, Spacing.small)
                 .frame(maxWidth: .infinity)
         case .table:
@@ -219,7 +220,7 @@ struct BlockRowView: View, Equatable {
                     .frame(width: 22, height: height)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(block.isChecked ? Text("Đã xong") : Text("Chưa xong"))
+            .accessibilityLabel(block.isChecked ? Text("block.todo.done") : Text("block.todo.notDone"))
         case .toggle:
             Button {
                 withMotionAwareAnimation {
@@ -237,7 +238,7 @@ struct BlockRowView: View, Equatable {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(block.isCollapsed ? Text("Mở rộng") : Text("Thu gọn"))
+            .accessibilityLabel(block.isCollapsed ? Text("block.toggle.expand") : Text("block.toggle.collapse"))
         default:
             EmptyView()
         }
@@ -259,11 +260,11 @@ struct BlockRowView: View, Equatable {
 
     private var placeholder: String? {
         switch block.kind {
-        case .text: isFocused || isOnlyBlock ? String(localized: "Gõ \"/\" để chọn loại khối", bundle: .appLanguage) : nil
+        case .text: isFocused || isOnlyBlock ? String(localized: "block.placeholder.slashCommand", bundle: .appLanguage) : nil
         case .heading1, .heading2, .heading3: block.kind.title
-        case .bulletedList, .numberedList, .todo: String(localized: "Danh sách", bundle: .appLanguage)
-        case .toggle: String(localized: "Khối thu gọn", bundle: .appLanguage)
-        case .quote: String(localized: "Trích dẫn", bundle: .appLanguage)
+        case .bulletedList, .numberedList, .todo: String(localized: "block.placeholder.list", bundle: .appLanguage)
+        case .toggle: String(localized: "block.kind.toggle", bundle: .appLanguage)
+        case .quote: String(localized: "block.kind.quote", bundle: .appLanguage)
         case .callout, .code: isFocused ? block.kind.title : nil
         case .divider, .table: nil
         }
@@ -275,7 +276,7 @@ struct BlockRowView: View, Equatable {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: Spacing.xSmall) {
                 if matches.isEmpty {
-                    Text("Không có loại khối phù hợp")
+                    Text("block.slashCommand.noMatches")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

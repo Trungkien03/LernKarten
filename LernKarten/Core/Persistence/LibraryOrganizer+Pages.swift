@@ -63,7 +63,7 @@ extension LibraryOrganizer {
     @MainActor
     @discardableResult
     static func duplicate(_ page: NotePage, context: ModelContext) -> NotePage {
-        let copy = copyTree(of: page, title: String(localized: "\(page.displayTitle) (bản sao)", bundle: .appLanguage), context: context)
+        let copy = copyTree(of: page, title: String(localized: "library.copyName \(page.displayTitle)", bundle: .appLanguage), context: context)
         place(copy, at: currentLocation(of: page))
         return copy
     }

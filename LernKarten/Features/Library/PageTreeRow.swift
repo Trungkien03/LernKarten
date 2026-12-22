@@ -45,26 +45,26 @@ struct PageTreeRow: View {
         }
         // Swipe left: delete / move. Swipe right: new sub-page.
         .swipeActions(edge: .trailing) {
-            Button("Xóa", systemImage: "trash", role: .destructive) { actions.deletePage(page) }
-            Button("Di chuyển", systemImage: "folder") { actions.movePage(page) }
+            Button("common.delete", systemImage: "trash", role: .destructive) { actions.deletePage(page) }
+            Button("common.move", systemImage: "folder") { actions.movePage(page) }
                 .tint(.indigo)
         }
         .swipeActions(edge: .leading) {
-            Button("Trang con mới", systemImage: "doc.badge.plus") {
+            Button("page.action.newSubpage", systemImage: "doc.badge.plus") {
                 actions.createPage(.page(page))
                 isExpanded = true
             }
             .tint(.teal)
         }
         .contextMenu {
-            Button("Trang con mới", systemImage: "doc.badge.plus") {
+            Button("page.action.newSubpage", systemImage: "doc.badge.plus") {
                 actions.createPage(.page(page))
                 isExpanded = true
             }
-            Button("Di chuyển tới…", systemImage: "folder") { actions.movePage(page) }
-            Button("Nhân bản trang", systemImage: "plus.square.on.square") { actions.duplicatePage(page) }
+            Button("common.moveTo", systemImage: "folder") { actions.movePage(page) }
+            Button("page.action.duplicate", systemImage: "plus.square.on.square") { actions.duplicatePage(page) }
             Divider()
-            Button("Xóa trang", systemImage: "trash", role: .destructive) { actions.deletePage(page) }
+            Button("page.action.delete", systemImage: "trash", role: .destructive) { actions.deletePage(page) }
         }
     }
 }
@@ -85,7 +85,7 @@ struct PageRowLabel: View {
                 Text("\(page.childPageList.count)")
                     .font(.callout.monospacedDigit())
                     .foregroundStyle(.secondary)
-                    .accessibilityLabel(String(localized: "\(page.childPageList.count) trang con", bundle: .appLanguage))
+                    .accessibilityLabel(String(localized: "page.subpageCount \(page.childPageList.count)", bundle: .appLanguage))
             }
         }
         .padding(.vertical, Spacing.xxSmall)

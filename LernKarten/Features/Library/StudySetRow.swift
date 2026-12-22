@@ -12,7 +12,7 @@ struct StudySetRow: View {
             Text(studySet.title)
                 .font(.headline)
                 .lineLimit(2)
-            Label("\(counts.total) thẻ", systemImage: "rectangle.stack")
+            Label("common.cardCount \(counts.total)", systemImage: "rectangle.stack")
                 .labelStyle(CompactLabelStyle())
                 .font(.caption)
                 .foregroundStyle(.secondary)

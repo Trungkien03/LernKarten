@@ -59,7 +59,7 @@ final class ImportViewModel {
             return [(title.trimmingCharacters(in: .whitespacesAndNewlines), parsedCards)]
         }
         return parsedSets.map { parsedSet in
-            (parsedSet.title ?? String(localized: "Học phần chưa đặt tên", bundle: .appLanguage), parsedSet.cards)
+            (parsedSet.title ?? String(localized: "import.untitledSet", bundle: .appLanguage), parsedSet.cards)
         }
     }
 
@@ -91,7 +91,7 @@ final class ImportViewModel {
         }
         rawText = MultiSetTextParser.combine(sections)
         if !unreadableFiles.isEmpty {
-            errorMessage = String(localized: "Không đọc được: \(unreadableFiles.formatted(.list(type: .and))).", bundle: .appLanguage)
+            errorMessage = String(localized: "import.error.unreadableFiles \(unreadableFiles.formatted(.list(type: .and)))", bundle: .appLanguage)
         }
     }
 

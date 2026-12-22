@@ -38,7 +38,7 @@ struct FlippableCardView: View {
     private func cardFace(showsTerm: Bool) -> some View {
         VStack(spacing: Spacing.medium) {
             HStack(spacing: Spacing.small) {
-                Text(showsTerm ? String(localized: "Thuật ngữ", bundle: .appLanguage) : String(localized: "Định nghĩa", bundle: .appLanguage))
+                Text(showsTerm ? String(localized: "card.term", bundle: .appLanguage) : String(localized: "card.definition", bundle: .appLanguage))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: Spacing.xSmall)
@@ -87,7 +87,7 @@ struct FlippableCardView: View {
                 if let exampleSentence = card.exampleSentence {
                     VStack(spacing: Spacing.xSmall) {
                         HStack(spacing: Spacing.xxSmall) {
-                            Text("Ví dụ")
+                            Text("card.example")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                             SpeakButton(text: exampleSentence)
@@ -104,9 +104,9 @@ struct FlippableCardView: View {
 
     private static var interactionHint: String {
         #if os(macOS)
-        String(localized: "Space: lật thẻ · ← →: chuyển thẻ · L hoặc ⌘L: nghe · bấm vào từ để nghe riêng", bundle: .appLanguage)
+        String(localized: "flashcards.hint.keyboard", bundle: .appLanguage)
         #else
-        String(localized: "Chạm vào thẻ để lật · chạm vào từ để nghe", bundle: .appLanguage)
+        String(localized: "flashcards.hint.touch", bundle: .appLanguage)
         #endif
     }
 
@@ -120,7 +120,7 @@ struct FlippableCardView: View {
                 .symbolEffect(.bounce, value: starToggleCount)
                 .frame(minWidth: HitTarget.minimum / 1.5, minHeight: HitTarget.minimum / 1.5)
                 .contentShape(Rectangle())
-                .accessibilityLabel(card.isStarred ? String(localized: "Bỏ khỏi Ôn tập", bundle: .appLanguage) : String(localized: "Thêm vào Ôn tập", bundle: .appLanguage))
+                .accessibilityLabel(card.isStarred ? String(localized: "card.action.removeFromReview", bundle: .appLanguage) : String(localized: "card.action.addToReview", bundle: .appLanguage))
         }
         .buttonStyle(.borderless)
         .hapticFeedback(.selection, trigger: starToggleCount)

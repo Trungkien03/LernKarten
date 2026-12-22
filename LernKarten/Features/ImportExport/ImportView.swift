@@ -24,15 +24,15 @@ struct ImportView: View {
             Form {
                 if viewModel.isMultiSetImport {
                     Section {
-                        TextField("VD: Tiếng Đức A1", text: $viewModel.folderName)
+                        TextField("import.newFolder.placeholder", text: $viewModel.folderName)
                     } header: {
-                        Text("Thư mục mới (tùy chọn)")
+                        Text("import.newFolder.label")
                     } footer: {
-                        Text("Đặt tên để gom các học phần vào một thư mục mới. Để trống thì tạo ngay tại \(viewModel.destinationFolder?.path ?? String(localized: "Thư viện", bundle: .appLanguage)).")
+                        Text("import.newFolder.footer \(viewModel.destinationFolder?.path ?? String(localized: "library.title", bundle: .appLanguage))")
                     }
                 } else if !viewModel.isUpdatingExistingSet {
-                    Section("Tiêu đề học phần") {
-                        TextField("VD: Từ vựng Lektion 1", text: $viewModel.title)
+                    Section("import.setTitle.label") {
+                        TextField("import.setTitle.placeholder", text: $viewModel.title)
                     }
                 }
 
@@ -42,32 +42,32 @@ struct ImportView: View {
                         .frame(minHeight: 160)
                         .answerInputStyle()
                     HStack {
-                        Button("Dán", systemImage: "doc.on.clipboard") { viewModel.pasteFromClipboard() }
+                        Button("import.action.paste", systemImage: "doc.on.clipboard") { viewModel.pasteFromClipboard() }
                         Spacer()
-                        Button(viewModel.isUpdatingExistingSet ? String(localized: "Chọn tệp…", bundle: .appLanguage) : String(localized: "Chọn một hoặc nhiều tệp…", bundle: .appLanguage), systemImage: "folder") {
+                        Button(viewModel.isUpdatingExistingSet ? String(localized: "import.action.chooseFile", bundle: .appLanguage) : String(localized: "import.action.chooseFiles", bundle: .appLanguage), systemImage: "folder") {
                             isShowingFileImporter = true
                         }
                     }
                     .buttonStyle(.borderless)
                 } header: {
-                    Text("Dữ liệu")
+                    Text("common.data")
                 } footer: {
                     if viewModel.isUpdatingExistingSet {
-                        Text("Dán dữ liệu từ Quizlet, Word, Excel, Google Docs… hoặc chọn tệp .txt / .csv.")
+                        Text("import.data.placeholder.multiple")
                     } else {
-                        Text("Dán dữ liệu từ Quizlet, Word, Excel, Google Docs… hoặc chọn tệp .txt / .csv. Muốn tạo nhiều học phần cùng lúc, thêm một dòng tiêu đề bắt đầu bằng # trước mỗi nhóm thẻ (VD: # Lektion 1), hoặc chọn nhiều tệp — mỗi tệp thành một học phần.")
+                        Text("import.data.placeholder.single")
                     }
                 }
 
                 SeparatorPickerSection(
                     separators: $viewModel.separators,
-                    termTitle: String(localized: "Giữa thuật ngữ và định nghĩa", bundle: .appLanguage),
-                    cardTitle: String(localized: "Giữa các thẻ", bundle: .appLanguage)
+                    termTitle: String(localized: "import.separator.betweenTermAndDefinition", bundle: .appLanguage),
+                    cardTitle: String(localized: "import.separator.betweenCards", bundle: .appLanguage)
                 )
 
                 if viewModel.isUpdatingExistingSet {
                     Section {
-                        Picker("Cách cập nhật", selection: $viewModel.strategy) {
+                        Picker("import.strategy.section", selection: $viewModel.strategy) {
                             ForEach(ImportStrategy.allCases) { strategy in
                                 Text(strategy.title).tag(strategy)
                             }
@@ -83,18 +83,18 @@ struct ImportView: View {
                 previewSection
             }
             .formStyle(.grouped)
-            .navigationTitle(viewModel.isUpdatingExistingSet ? String(localized: "Cập nhật bằng nhập", bundle: .appLanguage) : String(localized: "Nhập dữ liệu", bundle: .appLanguage))
+            .navigationTitle(viewModel.isUpdatingExistingSet ? String(localized: "import.title.update", bundle: .appLanguage) : String(localized: "import.title", bundle: .appLanguage))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Group {
                         if viewModel.isMultiSetImport {
-                            Button("Tạo \(viewModel.plannedSets.count) học phần", action: importCards)
+                            Button("import.action.createSets \(viewModel.plannedSets.count)", action: importCards)
                         } else {
-                            Button("Nhập \(viewModel.parsedCards.count) thẻ", action: importCards)
+                            Button("import.action.importCards \(viewModel.parsedCards.count)", action: importCards)
                         }
                     }
                     .disabled(!viewModel.canImport)
@@ -112,13 +112,13 @@ struct ImportView: View {
                     hapticTrigger.fire(.failure)
                 }
             }
-            .alert("Không thể đọc tệp", isPresented: isShowingError) {
-                Button("OK", role: .cancel) {}
+            .alert("import.error.title", isPresented: isShowingError) {
+                Button("common.ok", role: .cancel) {}
             } message: {
                 Text(viewModel.errorMessage ?? "")
             }
-            .alert("Đã nhập xong", isPresented: isShowingSummary) {
-                Button("OK") { dismiss() }
+            .alert("import.finished.title", isPresented: isShowingSummary) {
+                Button("common.ok") { dismiss() }
             } message: {
                 Text(completedSummary?.description ?? "")
             }
@@ -137,20 +137,20 @@ struct ImportView: View {
                     Text(plannedSet.title)
                         .lineLimit(2)
                     Spacer(minLength: Spacing.xSmall)
-                    Text("\(plannedSet.cards.count) thẻ")
+                    Text("common.cardCount \(plannedSet.cards.count)")
                         .font(.callout.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
             }
         } header: {
-            Text("Sẽ tạo \(viewModel.plannedSets.count) học phần · \(viewModel.parsedCards.count) thẻ")
+            Text("import.preview.setsToCreate \(viewModel.plannedSets.count) \(viewModel.parsedCards.count)")
         }
     }
 
     private var previewSection: some View {
         Section {
             if viewModel.parsedCards.isEmpty {
-                Text("Chưa có thẻ nào. Kiểm tra lại dữ liệu và ký tự phân tách.")
+                Text("import.preview.empty")
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(Array(viewModel.previewCards.enumerated()), id: \.offset) { index, parsedCard in
@@ -170,10 +170,10 @@ struct ImportView: View {
                 }
             }
         } header: {
-            Text("Xem trước · \(viewModel.parsedCards.count) thẻ")
+            Text("import.preview.title \(viewModel.parsedCards.count)")
         } footer: {
             if viewModel.parsedCards.count > ImportViewModel.previewCardLimit {
-                Text("Chỉ hiển thị \(ImportViewModel.previewCardLimit) thẻ đầu tiên.")
+                Text("import.preview.limited \(ImportViewModel.previewCardLimit)")
             }
         }
     }

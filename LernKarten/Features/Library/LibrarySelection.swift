@@ -65,13 +65,13 @@ struct LibrarySelectionBar: View {
     var body: some View {
         let hasSelection = selectedCount > 0
         VStack(spacing: Spacing.xSmall) {
-            Text(hasSelection ? String(localized: "Đã chọn \(selectedCount) mục", bundle: .appLanguage) : hint)
+            Text(hasSelection ? String(localized: "library.selection.count \(selectedCount)", bundle: .appLanguage) : hint)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .contentTransition(.numericText())
             HStack(spacing: Spacing.small) {
-                SelectionActionButton("Di chuyển", systemImage: "folder", action: onMove)
-                SelectionActionButton("Xóa", systemImage: "trash", role: .destructive, action: onDelete)
+                SelectionActionButton("common.move", systemImage: "folder", action: onMove)
+                SelectionActionButton("common.delete", systemImage: "trash", role: .destructive, action: onDelete)
             }
             .disabled(!hasSelection)
         }

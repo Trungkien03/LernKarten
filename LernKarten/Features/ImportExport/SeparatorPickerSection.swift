@@ -14,7 +14,7 @@ struct SeparatorPickerSection: View {
                 }
             }
             if separators.termOption == .custom {
-                TextField("Ký tự phân tách thuật ngữ", text: $separators.customTermSeparator)
+                TextField("import.separator.customTerm", text: $separators.customTermSeparator)
                     .answerInputStyle()
             }
 
@@ -24,7 +24,7 @@ struct SeparatorPickerSection: View {
                 }
             }
             if separators.cardOption == .custom {
-                TextField("Ký tự phân tách thẻ (\\n = xuống dòng)", text: $separators.customCardSeparator)
+                TextField("import.separator.customCard", text: $separators.customCardSeparator)
                     .answerInputStyle()
             }
         }

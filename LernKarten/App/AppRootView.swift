@@ -79,9 +79,9 @@ extension AppRootView {
                 .id("review")
             case .page, nil:
                 ContentUnavailableView(
-                    String(localized: "Chọn một học phần", bundle: .appLanguage),
+                    String(localized: "sidebar.studySetPlaceholder.title", bundle: .appLanguage),
                     systemImage: "rectangle.on.rectangle.angled",
-                    description: Text("Chọn học phần ở thanh bên hoặc nhập dữ liệu mới.")
+                    description: Text("sidebar.studySetPlaceholder.message")
                 )
             }
         }
@@ -101,9 +101,9 @@ extension AppRootView {
                 .id(selectedPage.persistentModelID)
             } else {
                 ContentUnavailableView(
-                    String(localized: "Chọn một trang", bundle: .appLanguage),
+                    String(localized: "sidebar.pagePlaceholder.title", bundle: .appLanguage),
                     systemImage: "doc.text",
-                    description: Text("Chọn trang ở thanh bên hoặc tạo trang mới.")
+                    description: Text("sidebar.pagePlaceholder.message")
                 )
             }
         }

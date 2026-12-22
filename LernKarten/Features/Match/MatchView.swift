@@ -55,17 +55,17 @@ struct MatchView: View {
     private var readyView: some View {
         StudyCompletionView(
             systemImage: "square.grid.3x2.fill",
-            title: String(localized: "Sẵn sàng chơi?", bundle: .appLanguage),
+            title: String(localized: "match.intro.title", bundle: .appLanguage),
             message: readyMessage
         ) {
             if let bestMatchDuration {
-                Text("Kỷ lục: \(bestMatchDuration.stopwatchText)")
+                Text("match.record.best \(bestMatchDuration.stopwatchText)")
                     .font(.headline)
             }
             if game.hasEnoughCards, game.playedCardCount > 0 {
                 deckProgress
             }
-            Button("Bắt đầu") { withMotionAwareAnimation { game.start() } }
+            Button("match.action.start") { withMotionAwareAnimation { game.start() } }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(!game.hasEnoughCards)
@@ -104,10 +104,10 @@ struct MatchView: View {
     private var finishedView: some View {
         StudyCompletionView(
             systemImage: isNewBestTime ? "crown.fill" : "timer",
-            title: game.finalDuration.map { String(localized: "Hoàn thành trong \($0.stopwatchText)", bundle: .appLanguage) } ?? String(localized: "Hoàn thành!", bundle: .appLanguage),
+            title: game.finalDuration.map { String(localized: "match.finished.time \($0.stopwatchText)", bundle: .appLanguage) } ?? String(localized: "match.finished.title", bundle: .appLanguage),
             message: isNewBestTime
-                ? String(localized: "Kỷ lục mới! 🎉", bundle: .appLanguage)
-                : String(localized: "Kỷ lục của bạn: \(bestTimeText)", bundle: .appLanguage)
+                ? String(localized: "match.record.new", bundle: .appLanguage)
+                : String(localized: "match.record.yours \(bestTimeText)", bundle: .appLanguage)
         ) {
             if game.totalCardCount > game.pairCount {
                 deckProgress
@@ -116,9 +116,9 @@ struct MatchView: View {
                 withMotionAwareAnimation { game.start() }
             } label: {
                 if game.playedCardCount >= game.totalCardCount {
-                    Text("Chơi lại")
+                    Text("match.action.playAgain")
                 } else {
-                    Text("Ván tiếp theo")
+                    Text("match.action.nextGame")
                 }
             }
             .buttonStyle(.borderedProminent)
@@ -128,17 +128,17 @@ struct MatchView: View {
 
     private var readyMessage: String {
         guard game.hasEnoughCards else {
-            return String(localized: "Cần ít nhất 2 thẻ để chơi Ghép thẻ.", bundle: .appLanguage)
+            return String(localized: "match.empty.message", bundle: .appLanguage)
         }
         return game.hasPenalty
-            ? String(localized: "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể. Mỗi lần ghép sai bị cộng 1 giây.", bundle: .appLanguage)
-            : String(localized: "Ghép tất cả thuật ngữ với định nghĩa nhanh nhất có thể.", bundle: .appLanguage)
+            ? String(localized: "match.intro.messageWithPenalty", bundle: .appLanguage)
+            : String(localized: "match.intro.message", bundle: .appLanguage)
     }
 
     /// How far the games have gone through the whole deck, e.g. "Đã ghép 12/40 thẻ".
     private var deckProgress: some View {
         VStack(spacing: Spacing.xSmall) {
-            Text("Đã ghép \(game.playedCardCount)/\(game.totalCardCount) thẻ")
+            Text("match.progress.matched \(game.playedCardCount) \(game.totalCardCount)")
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
             StudyProgressBar(
@@ -147,7 +147,7 @@ struct MatchView: View {
             )
             .frame(maxWidth: 240)
             if game.playedCardCount > 0, game.phase == .ready {
-                Button("Bắt đầu lại từ đầu bộ thẻ") { withMotionAwareAnimation { game.resetDeckProgress() } }
+                Button("match.action.startOver") { withMotionAwareAnimation { game.resetDeckProgress() } }
                     .font(.subheadline)
                     .buttonStyle(.borderless)
             }

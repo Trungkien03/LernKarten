@@ -10,20 +10,20 @@ enum StudyModeResumeSummary {
         var subtitles: [StudyMode: String] = [:]
 
         if let resumePoint = FlashcardResumePoint(source: source) {
-            subtitles[.flashcards] = String(localized: "Tiếp tục ở thẻ \(number(resumePoint.cardNumber))/\(number(resumePoint.totalCardCount))", bundle: .appLanguage)
+            subtitles[.flashcards] = String(localized: "studyMode.flashcards.resume \(number(resumePoint.cardNumber)) \(number(resumePoint.totalCardCount))", bundle: .appLanguage)
         }
         if let roundNumber = LearnSession.savedRoundNumber(resumeKey: key) {
-            subtitles[.learn] = String(localized: "Tiếp tục vòng \(roundNumber)", bundle: .appLanguage)
+            subtitles[.learn] = String(localized: "learn.round.continue \(roundNumber)", bundle: .appLanguage)
         }
         if let progress = WriteSession.savedProgress(resumeKey: key), progress.answered < progress.total {
-            subtitles[.write] = String(localized: "Tiếp tục ở thẻ \(number(progress.answered + 1))/\(number(progress.total))", bundle: .appLanguage)
+            subtitles[.write] = String(localized: "studyMode.flashcards.resume \(number(progress.answered + 1)) \(number(progress.total))", bundle: .appLanguage)
         }
         let playedCount = min(MatchGame.savedPlayedCardCount(resumeKey: key), source.cards.count)
         if playedCount > 0, playedCount < source.cards.count {
-            subtitles[.match] = String(localized: "Đã ghép \(playedCount)/\(source.cards.count) thẻ", bundle: .appLanguage)
+            subtitles[.match] = String(localized: "match.progress.matched \(playedCount) \(source.cards.count)", bundle: .appLanguage)
         }
         if let progress = TestSession.savedProgress(resumeKey: key) {
-            subtitles[.test] = String(localized: "Bài dở: \(progress.answered)/\(progress.total) câu", bundle: .appLanguage)
+            subtitles[.test] = String(localized: "studyMode.test.resume \(progress.answered) \(progress.total)", bundle: .appLanguage)
         }
         return subtitles
     }

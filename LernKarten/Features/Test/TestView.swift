@@ -48,7 +48,7 @@ struct TestView: View {
         .toolbar {
             if session != nil {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Bài mới", systemImage: "arrow.counterclockwise") { abandonTest() }
+                    Button("test.action.new", systemImage: "arrow.counterclockwise") { abandonTest() }
                 }
             }
         }
@@ -59,7 +59,7 @@ struct TestView: View {
             StudyModeContainer {
                 if isShowingResumeNotice, !session.isSubmitted {
                     ResumeNoticeBanner(
-                        message: String(localized: "Đang tiếp tục bài kiểm tra dở · đã trả lời \(session.answeredQuestionCount)/\(session.totalQuestionCount) câu", bundle: .appLanguage),
+                        message: String(localized: "test.resume.message \(session.answeredQuestionCount) \(session.totalQuestionCount)", bundle: .appLanguage),
                         onStartOver: { abandonTest() },
                         onDismiss: { withMotionAwareAnimation { isShowingResumeNotice = false } }
                     )
@@ -86,18 +86,18 @@ struct TestView: View {
                             submit(session, scrollProxy: scrollProxy)
                         }
                     } label: {
-                        Text("Nộp bài (\(session.answeredQuestionCount)/\(session.totalQuestionCount))")
+                        Text("test.action.submitProgress \(session.answeredQuestionCount) \(session.totalQuestionCount)")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                 }
             }
-            .alert("Còn câu chưa trả lời", isPresented: $isShowingUnansweredAlert) {
-                Button("Tiếp tục làm", role: .cancel) {}
-                Button("Nộp bài") { submit(session, scrollProxy: scrollProxy) }
+            .alert("test.unanswered.title", isPresented: $isShowingUnansweredAlert) {
+                Button("test.unanswered.keepGoing", role: .cancel) {}
+                Button("test.action.submit") { submit(session, scrollProxy: scrollProxy) }
             } message: {
-                Text("Bạn mới trả lời \(session.answeredQuestionCount)/\(session.totalQuestionCount) câu.")
+                Text("test.unanswered.message \(session.answeredQuestionCount) \(session.totalQuestionCount)")
             }
         }
     }
@@ -139,7 +139,7 @@ struct TestView: View {
             TestQuestionFrame(
                 questionNumber: questionNumber,
                 totalQuestionCount: totalQuestionCount,
-                typeTitle: String(localized: "\(TestQuestionType.matching.title) · câu \(questionNumber)–\(questionNumber + question.pairs.count - 1)", bundle: .appLanguage),
+                typeTitle: String(localized: "test.section.questionRange \(TestQuestionType.matching.title) \(questionNumber) \(questionNumber + question.pairs.count - 1)", bundle: .appLanguage),
                 isCorrect: session.isSubmitted ? question.pairs.allSatisfy(session.isCorrect) : nil
             ) {
                 TestMatchingCard(

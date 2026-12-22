@@ -18,24 +18,24 @@ struct FolderEditorSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Tên thư mục", text: $name)
+                    TextField("folder.name", text: $name)
                         .focused($isNameFocused)
                         .onSubmit(save)
                 } footer: {
                     if let parentFolder, folder == nil {
-                        Label("Trong \(parentFolder.path)", systemImage: "folder")
+                        Label("folder.location \(parentFolder.path)", systemImage: "folder")
                     }
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(folder == nil ? String(localized: "Thư mục mới", bundle: .appLanguage) : String(localized: "Đổi tên thư mục", bundle: .appLanguage))
+            .navigationTitle(folder == nil ? String(localized: "library.newFolder", bundle: .appLanguage) : String(localized: "folder.rename.title", bundle: .appLanguage))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(folder == nil ? String(localized: "Tạo", bundle: .appLanguage) : String(localized: "Lưu", bundle: .appLanguage), action: save)
+                    Button(folder == nil ? String(localized: "common.create", bundle: .appLanguage) : String(localized: "common.save", bundle: .appLanguage), action: save)
                         .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }

@@ -37,9 +37,9 @@ enum LibraryOrganizer {
 
         var errorDescription: String? {
             switch self {
-            case .folderIntoItself: String(localized: "Không thể chuyển thư mục vào chính nó hoặc thư mục con của nó.", bundle: .appLanguage)
-            case .pageIntoItself: String(localized: "Không thể chuyển trang vào chính nó hoặc trang con của nó.", bundle: .appLanguage)
-            case .folderIntoPage: String(localized: "Không thể chuyển thư mục vào một trang.", bundle: .appLanguage)
+            case .folderIntoItself: String(localized: "library.error.folderIntoItself", bundle: .appLanguage)
+            case .pageIntoItself: String(localized: "library.error.pageIntoItself", bundle: .appLanguage)
+            case .folderIntoPage: String(localized: "library.error.folderIntoPage", bundle: .appLanguage)
             }
         }
     }
@@ -50,7 +50,7 @@ enum LibraryOrganizer {
     static func createFolder(named name: String, in parentFolder: StudyFolder?, kind: FolderContentKind = .studySets, context: ModelContext) -> StudyFolder {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let folder = StudyFolder(
-            name: trimmedName.isEmpty ? String(localized: "Thư mục mới", bundle: .appLanguage) : trimmedName,
+            name: trimmedName.isEmpty ? String(localized: "library.newFolder", bundle: .appLanguage) : trimmedName,
             contentKind: parentFolder?.contentKind ?? kind
         )
         context.insert(folder)
@@ -192,7 +192,7 @@ enum LibraryOrganizer {
     @MainActor
     static func createStudySet(named title: String, in folder: StudyFolder?, context: ModelContext) -> StudySet {
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        let studySet = StudySet(title: trimmedTitle.isEmpty ? String(localized: "Học phần mới", bundle: .appLanguage) : trimmedTitle)
+        let studySet = StudySet(title: trimmedTitle.isEmpty ? String(localized: "library.newStudySet", bundle: .appLanguage) : trimmedTitle)
         context.insert(studySet)
         studySet.folder = folder
         return studySet
@@ -203,7 +203,7 @@ enum LibraryOrganizer {
     @discardableResult
     static func duplicate(_ studySet: StudySet, context: ModelContext) -> StudySet {
         let copiedSet = StudySet(
-            title: String(localized: "\(studySet.title) (bản sao)", bundle: .appLanguage),
+            title: String(localized: "library.copyName \(studySet.title)", bundle: .appLanguage),
             summary: studySet.summary
         )
         context.insert(copiedSet)

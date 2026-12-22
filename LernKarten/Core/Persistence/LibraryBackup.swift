@@ -105,7 +105,7 @@ enum LibraryBackupError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedFormat(let version):
-            String(localized: "Tệp sao lưu được tạo bởi phiên bản mới hơn (định dạng \(version)). Hãy cập nhật ứng dụng.", bundle: .appLanguage)
+            String(localized: "backup.error.unsupportedFormat \(version)", bundle: .appLanguage)
         }
     }
 }

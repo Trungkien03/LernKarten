@@ -45,7 +45,7 @@ struct TestTrueFalseCard: View {
             HStack(spacing: Spacing.small) {
                 ForEach([true, false], id: \.self) { answer in
                     ChoiceOptionButton(
-                        text: answer ? String(localized: "Đúng", bundle: .appLanguage) : "Sai",
+                        text: answer ? String(localized: "test.answer.true", bundle: .appLanguage) : String(localized: "test.answer.false", bundle: .appLanguage),
                         shortcutNumber: nil,
                         displayState: displayState(for: answer)
                     ) {
@@ -56,7 +56,7 @@ struct TestTrueFalseCard: View {
                 }
             }
             if isSubmitted, !question.isProposedAnswerCorrect {
-                Text("Đáp án đúng: \(question.correctAnswer)")
+                Text("test.answer.expected \(question.correctAnswer)")
                     .font(.callout)
                     .foregroundStyle(.green)
             }
@@ -112,7 +112,7 @@ struct TestMatchingCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
-            Text("Chọn định nghĩa phù hợp cho từng mục")
+            Text("test.matching.instruction")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             ForEach(Array(question.pairs.enumerated()), id: \.element.id) { pairIndex, pair in
@@ -144,8 +144,8 @@ struct TestMatchingCard: View {
     }
 
     private func answerPicker(for pair: MatchingQuestion.Pair) -> some View {
-        Picker("Đáp án", selection: answerBinding(for: pair)) {
-            Text("Chọn…").tag(String?.none)
+        Picker("test.matching.answer", selection: answerBinding(for: pair)) {
+            Text("common.choose").tag(String?.none)
             ForEach(question.shuffledAnswers, id: \.self) { answer in
                 Text(answer).tag(String?.some(answer))
             }
@@ -158,9 +158,9 @@ struct TestMatchingCard: View {
     @ViewBuilder
     private func resultLine(for pair: MatchingQuestion.Pair) -> some View {
         if selectedAnswers[pair.id] == pair.answer {
-            Label("Chính xác", systemImage: "checkmark").font(.caption).foregroundStyle(.green)
+            Label("test.answer.correct", systemImage: "checkmark").font(.caption).foregroundStyle(.green)
         } else {
-            Label("Đáp án đúng: \(pair.answer)", systemImage: "xmark").font(.caption).foregroundStyle(.red)
+            Label("test.answer.expected \(pair.answer)", systemImage: "xmark").font(.caption).foregroundStyle(.red)
         }
     }
 
@@ -181,12 +181,12 @@ struct TestWrittenCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
             Text(question.prompt).font(.title3.weight(.medium))
-            TextField("Gõ đáp án", text: $answerText)
+            TextField("test.written.placeholder", text: $answerText)
                 .textFieldStyle(.roundedBorder)
                 .answerInputStyle()
                 .disabled(isSubmitted)
             if isSubmitted, !isCorrect {
-                Text("Đáp án đúng: \(question.expectedAnswer)")
+                Text("test.answer.expected \(question.expectedAnswer)")
                     .font(.callout)
                     .foregroundStyle(.green)
                     .textSelection(.enabled)

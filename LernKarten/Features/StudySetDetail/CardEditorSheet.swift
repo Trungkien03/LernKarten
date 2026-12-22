@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Creates a new card or edits an existing one.
-/// When adding, "Lưu & thêm tiếp" keeps the sheet open for typing many cards in a row.
+/// When adding, "Save & Add Another" keeps the sheet open for typing many cards in a row.
 struct CardEditorSheet: View {
     let studySet: StudySet
     /// `nil` creates a new card.
@@ -26,52 +26,52 @@ struct CardEditorSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Thuật ngữ") {
-                    TextField("VD: der Mann, die Männer", text: $term, axis: .vertical)
+                Section("card.term") {
+                    TextField("cardEditor.term.placeholder", text: $term, axis: .vertical)
                         .focused($focusedField, equals: .term)
                 }
                 Section {
-                    TextField("VD: người đàn ông — VD: Der Mann liest.", text: $definition, axis: .vertical)
+                    TextField("cardEditor.definition.placeholder", text: $definition, axis: .vertical)
                         .lineLimit(2...6)
                         .focused($focusedField, equals: .definition)
                 } header: {
-                    Text("Định nghĩa")
+                    Text("card.definition")
                 } footer: {
-                    Text("Thêm \"— VD: …\" để kèm câu ví dụ.")
+                    Text("cardEditor.example.hint")
                 }
                 if card == nil {
                     Section {
                         Button {
                             saveAndContinue()
                         } label: {
-                            Label("Lưu & thêm tiếp", systemImage: "plus.rectangle.on.rectangle")
+                            Label("cardEditor.action.saveAndAdd", systemImage: "plus.rectangle.on.rectangle")
                                 .frame(maxWidth: .infinity)
                         }
                         .disabled(!canSave)
                         .keyboardShortcut(.return, modifiers: [.command, .shift])
                     } footer: {
                         if addedCardCount > 0 {
-                            Text("Đã thêm \(addedCardCount) thẻ vào \"\(studySet.title)\".")
+                            Text("cardEditor.addedCount \(addedCardCount) \(studySet.title)")
                                 .contentTransition(.numericText())
                         } else {
-                            Text("Thêm nhiều thẻ liên tiếp mà không cần đóng cửa sổ. Muốn thêm hàng loạt, dùng Nhập từ văn bản.")
+                            Text("cardEditor.add.footer")
                         }
                     }
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle(card == nil ? String(localized: "Thêm thẻ", bundle: .appLanguage) : String(localized: "Sửa thẻ", bundle: .appLanguage))
+            .navigationTitle(card == nil ? String(localized: "card.action.add", bundle: .appLanguage) : String(localized: "cardEditor.title.edit", bundle: .appLanguage))
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if addedCardCount > 0 {
-                        Button("Xong") { dismiss() }
+                        Button("common.done") { dismiss() }
                     } else {
-                        Button("Hủy") { dismiss() }
+                        Button("common.cancel") { dismiss() }
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Lưu", action: save)
+                    Button("common.save", action: save)
                         .disabled(!canSave)
                 }
             }

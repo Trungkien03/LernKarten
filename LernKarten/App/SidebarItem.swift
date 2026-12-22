@@ -9,8 +9,8 @@ enum SidebarSection: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .studySets: String(localized: "Học phần", bundle: .appLanguage)
-        case .pages: String(localized: "Trang", bundle: .appLanguage)
+        case .studySets: String(localized: "library.studySets", bundle: .appLanguage)
+        case .pages: String(localized: "pages.title", bundle: .appLanguage)
         }
     }
 

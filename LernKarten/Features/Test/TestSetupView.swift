@@ -12,7 +12,7 @@ struct TestSetupView: View {
             Section {
                 Stepper(value: $configuration.questionCount, in: 1...max(maximumQuestionCount, 1)) {
                     HStack {
-                        Text("Số câu hỏi")
+                        Text("study.options.questionCount")
                         Spacer()
                         Text("\(min(configuration.questionCount, maximumQuestionCount)) / \(maximumQuestionCount)")
                             .monospacedDigit()
@@ -20,14 +20,14 @@ struct TestSetupView: View {
                     }
                 }
                 if let starredCardCount {
-                    Toggle("Chỉ dùng thẻ gắn sao (\(starredCardCount))", isOn: $configuration.isStarredOnly)
+                    Toggle("test.setup.starredOnly \(starredCardCount)", isOn: $configuration.isStarredOnly)
                 }
             } header: {
-                Text("Cài đặt bài kiểm tra")
+                Text("test.setup.title")
             }
 
-            Section("Hướng trả lời") {
-                Picker("Hướng trả lời", selection: $configuration.direction) {
+            Section("test.setup.direction") {
+                Picker("test.setup.direction", selection: $configuration.direction) {
                     ForEach(StudyDirection.allCases) { direction in
                         Text(direction.title).tag(direction)
                     }
@@ -43,16 +43,16 @@ struct TestSetupView: View {
                     }
                 }
             } header: {
-                Text("Loại câu hỏi")
+                Text("study.options.questionTypes")
             } footer: {
                 if configuration.enabledQuestionTypes.isEmpty {
-                    Text("Chọn ít nhất một loại câu hỏi.").foregroundStyle(.red)
+                    Text("study.options.questionTypeRequired").foregroundStyle(.red)
                 }
             }
 
             Section {
                 Button(action: onStart) {
-                    Text("Bắt đầu kiểm tra").frame(maxWidth: .infinity)
+                    Text("test.setup.start").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)

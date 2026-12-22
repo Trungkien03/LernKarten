@@ -240,10 +240,10 @@ final class BlockUITextView: UITextView {
         let commands = [
             UIKeyCommand(input: "\t", modifierFlags: [], action: #selector(indentBlock)),
             UIKeyCommand(input: "\t", modifierFlags: .shift, action: #selector(outdentBlock)),
-            UIKeyCommand(title: String(localized: "Gạch ngang", bundle: .appLanguage), action: #selector(toggleStrikethrough), input: "x", modifierFlags: [.command, .shift]),
-            UIKeyCommand(title: String(localized: "Mã", bundle: .appLanguage), action: #selector(toggleCode), input: "e", modifierFlags: .command),
-            UIKeyCommand(title: String(localized: "Chuyển khối lên", bundle: .appLanguage), action: #selector(moveBlockUp), input: UIKeyCommand.inputUpArrow, modifierFlags: [.command, .alternate]),
-            UIKeyCommand(title: String(localized: "Chuyển khối xuống", bundle: .appLanguage), action: #selector(moveBlockDown), input: UIKeyCommand.inputDownArrow, modifierFlags: [.command, .alternate]),
+            UIKeyCommand(title: String(localized: "textStyle.strikethrough", bundle: .appLanguage), action: #selector(toggleStrikethrough), input: "x", modifierFlags: [.command, .shift]),
+            UIKeyCommand(title: String(localized: "block.kind.code", bundle: .appLanguage), action: #selector(toggleCode), input: "e", modifierFlags: .command),
+            UIKeyCommand(title: String(localized: "block.action.moveUp", bundle: .appLanguage), action: #selector(moveBlockUp), input: UIKeyCommand.inputUpArrow, modifierFlags: [.command, .alternate]),
+            UIKeyCommand(title: String(localized: "block.action.moveDown", bundle: .appLanguage), action: #selector(moveBlockDown), input: UIKeyCommand.inputDownArrow, modifierFlags: [.command, .alternate]),
         ]
         commands.forEach { $0.wantsPriorityOverSystemBehavior = true }
         return commands

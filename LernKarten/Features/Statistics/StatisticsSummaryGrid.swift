@@ -10,46 +10,46 @@ struct StatisticsSummaryGrid: View {
     var body: some View {
         LazyVGrid(columns: columns, spacing: Spacing.small) {
             StatisticTile(
-                title: String(localized: "Đã thuộc", bundle: .appLanguage),
+                title: String(localized: "learnStage.mastered", bundle: .appLanguage),
                 value: statistics.masteredFraction.formatted(.percent.precision(.fractionLength(0)).locale(.appLanguage)),
-                detail: String(localized: "\(statistics.count(of: .mastered)) / \(statistics.totalCardCount) thẻ", bundle: .appLanguage),
+                detail: String(localized: "statistics.summary.masteredOfTotal \(statistics.count(of: .mastered)) \(statistics.totalCardCount)", bundle: .appLanguage),
                 systemImage: "checkmark.seal.fill",
                 tint: .green
             )
             StatisticTile(
-                title: String(localized: "Độ chính xác", bundle: .appLanguage),
+                title: String(localized: "statistics.accuracy", bundle: .appLanguage),
                 value: statistics.accuracy?.formatted(.percent.precision(.fractionLength(0)).locale(.appLanguage)) ?? "—",
-                detail: String(localized: "\(statistics.correctAnswers) đúng · \(statistics.incorrectAnswers) sai", bundle: .appLanguage),
+                detail: String(localized: "statistics.correctAndWrong \(statistics.correctAnswers) \(statistics.incorrectAnswers)", bundle: .appLanguage),
                 systemImage: "target",
                 tint: .blue
             )
             if showsStreak {
                 StatisticTile(
-                    title: String(localized: "Chuỗi ngày học", bundle: .appLanguage),
-                    value: String(localized: "\(statistics.currentDayStreak) ngày", bundle: .appLanguage),
-                    detail: String(localized: "Dài nhất: \(statistics.longestDayStreak) ngày", bundle: .appLanguage),
+                    title: String(localized: "statistics.summary.dayStreak", bundle: .appLanguage),
+                    value: String(localized: "statistics.summary.dayCount \(statistics.currentDayStreak)", bundle: .appLanguage),
+                    detail: String(localized: "statistics.summary.longestStreak \(statistics.longestDayStreak)", bundle: .appLanguage),
                     systemImage: "flame.fill",
                     tint: .orange
                 )
                 StatisticTile(
-                    title: String(localized: "Hôm nay", bundle: .appLanguage),
+                    title: String(localized: "statistics.summary.today", bundle: .appLanguage),
                     value: statistics.todayActivity.studySeconds.studyDurationText,
-                    detail: String(localized: "\(statistics.todayActivity.answers) câu · \(statistics.todayActivity.viewedCards) lượt xem thẻ", bundle: .appLanguage),
+                    detail: String(localized: "statistics.summary.answersAndViews \(statistics.todayActivity.answers) \(statistics.todayActivity.viewedCards)", bundle: .appLanguage),
                     systemImage: "clock.fill",
                     tint: .purple
                 )
             } else {
                 StatisticTile(
-                    title: String(localized: "Đã học", bundle: .appLanguage),
+                    title: String(localized: "statistics.summary.studied", bundle: .appLanguage),
                     value: "\(statistics.studiedCardCount)",
-                    detail: String(localized: "trên \(statistics.totalCardCount) thẻ", bundle: .appLanguage),
+                    detail: String(localized: "statistics.summary.ofCards \(statistics.totalCardCount)", bundle: .appLanguage),
                     systemImage: "book.fill",
                     tint: .orange
                 )
                 StatisticTile(
-                    title: String(localized: "Lượt xem thẻ", bundle: .appLanguage),
+                    title: String(localized: "statistics.summary.cardViews", bundle: .appLanguage),
                     value: "\(statistics.flashcardViews)",
-                    detail: String(localized: "\(statistics.totalAnswers) câu trả lời", bundle: .appLanguage),
+                    detail: String(localized: "statistics.summary.answerCount \(statistics.totalAnswers)", bundle: .appLanguage),
                     systemImage: "eye.fill",
                     tint: .purple
                 )

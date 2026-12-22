@@ -48,7 +48,7 @@ extension NotePage {
 
     var displayTitle: String {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? String(localized: "Không có tiêu đề", bundle: .appLanguage) : trimmed
+        return trimmed.isEmpty ? String(localized: "page.untitled", bundle: .appLanguage) : trimmed
     }
 
     var content: PageContent {

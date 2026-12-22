@@ -29,14 +29,14 @@ struct AnswerFeedbackView: View {
 
             if !feedback.isCorrect {
                 if let userAnswer = feedback.userAnswer, !userAnswer.isEmpty {
-                    answerRow(title: String(localized: "Bạn trả lời", bundle: .appLanguage), text: userAnswer, color: .red)
+                    answerRow(title: String(localized: "answerFeedback.yourAnswer", bundle: .appLanguage), text: userAnswer, color: .red)
                 }
-                answerRow(title: String(localized: "Đáp án đúng", bundle: .appLanguage), text: feedback.correctAnswer, color: .green)
+                answerRow(title: String(localized: "answer.correct", bundle: .appLanguage), text: feedback.correctAnswer, color: .green)
             }
 
             if let exampleSentence = feedback.exampleSentence {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
-                    Text("VD: \(exampleSentence)")
+                    Text("card.exampleWithText \(exampleSentence)")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .italic()
@@ -48,11 +48,11 @@ struct AnswerFeedbackView: View {
             if !feedback.isCorrect {
                 HStack(spacing: Spacing.small) {
                     if let onOverride, feedback.canOverride {
-                        Button("Tôi đã trả lời đúng", action: onOverride)
+                        Button("answerFeedback.overrideCorrect", action: onOverride)
                             .buttonStyle(.bordered)
                     }
                     Spacer(minLength: Spacing.xSmall)
-                    Button("Tiếp tục", action: onContinue)
+                    Button("common.continue", action: onContinue)
                         .buttonStyle(.borderedProminent)
                         .keyboardShortcut(.defaultAction)
                 }
@@ -80,8 +80,8 @@ struct AnswerFeedbackView: View {
     }
 
     private var headline: String {
-        if feedback.isCorrect { return String(localized: "Chính xác!", bundle: .appLanguage) }
-        return feedback.canOverride ? String(localized: "Gần đúng rồi — kiểm tra chính tả nhé", bundle: .appLanguage) : String(localized: "Chưa đúng, cố lên!", bundle: .appLanguage)
+        if feedback.isCorrect { return String(localized: "answerFeedback.correct", bundle: .appLanguage) }
+        return feedback.canOverride ? String(localized: "answerFeedback.almostCorrect", bundle: .appLanguage) : String(localized: "answerFeedback.wrong", bundle: .appLanguage)
     }
 
     private func answerRow(title: String, text: String, color: Color) -> some View {

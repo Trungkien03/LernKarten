@@ -33,13 +33,13 @@ struct PagesLibraryView: View {
                 librarySections
             }
         }
-        .navigationTitle("Trang")
-        .searchable(text: $searchText, prompt: Text("Tìm trong trang"))
+        .navigationTitle("pages.title")
+        .searchable(text: $searchText, prompt: Text("pages.search.prompt"))
         .safeAreaInset(edge: .bottom) {
             if isSelecting {
                 LibrarySelectionBar(
                     selectedCount: selectedItemIDs.count,
-                    hint: String(localized: "Chạm để chọn thư mục hoặc trang", bundle: .appLanguage),
+                    hint: String(localized: "pages.selection.hint", bundle: .appLanguage),
                     onMove: { activeSheet = .moveSelection },
                     onDelete: { isShowingDeleteSelectionConfirmation = true }
                 )
@@ -48,13 +48,13 @@ struct PagesLibraryView: View {
         }
         .motionAwareAnimation(AppAnimation.standard, value: isSelecting)
         .confirmationDialog(
-            String(localized: "Xóa \(selectedItemIDs.count) mục đã chọn?", bundle: .appLanguage),
+            String(localized: "library.deleteSelection.title \(selectedItemIDs.count)", bundle: .appLanguage),
             isPresented: $isShowingDeleteSelectionConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Xóa", role: .destructive, action: deleteSelection)
+            Button("common.delete", role: .destructive, action: deleteSelection)
         } message: {
-            Text("Trang đã chọn và các trang con của nó bị xóa vĩnh viễn. Với thư mục đã chọn, chỉ thư mục bị xóa; nội dung còn lại được chuyển ra ngoài.")
+            Text("pages.deleteSelection.message")
         }
         .dropDestination(for: LibraryItemTransfer.self) { droppedItems, _ in
             handleDrop(droppedItems, into: .top)
@@ -69,32 +69,32 @@ struct PagesLibraryView: View {
             sheetContent(for: sheet)
         }
         .confirmationDialog(
-            String(localized: "Xóa trang này?", bundle: .appLanguage),
+            String(localized: "pages.deletePage.title", bundle: .appLanguage),
             isPresented: isPresenting($pagePendingDeletion),
             titleVisibility: .visible,
             presenting: pagePendingDeletion
         ) { page in
-            Button("Xóa \"\(page.displayTitle)\"", role: .destructive) { delete(page) }
+            Button("library.action.deleteNamed \(page.displayTitle)", role: .destructive) { delete(page) }
         } message: { page in
             let subpageCount = page.allPages.count - 1
             if subpageCount > 0 {
-                Text("Trang này và \(subpageCount) trang con sẽ bị xóa vĩnh viễn.")
+                Text("pages.deletePage.messageWithSubpages \(subpageCount)")
             } else {
-                Text("Trang này sẽ bị xóa vĩnh viễn.")
+                Text("pages.deletePage.message")
             }
         }
         .confirmationDialog(
-            String(localized: "Xóa thư mục này?", bundle: .appLanguage),
+            String(localized: "library.deleteFolder.title", bundle: .appLanguage),
             isPresented: isPresenting($folderPendingDeletion),
             titleVisibility: .visible,
             presenting: folderPendingDeletion
         ) { folder in
-            Button("Xóa thư mục \"\(folder.name)\"", role: .destructive) { delete(folder) }
+            Button("library.action.deleteFolderNamed \(folder.name)", role: .destructive) { delete(folder) }
         } message: { folder in
-            Text("Chỉ xóa thư mục. \(folder.totalPageCount) trang và các thư mục con bên trong sẽ được chuyển ra \(folder.parent?.name ?? String(localized: "Trang", bundle: .appLanguage)).")
+            Text("pages.deleteFolder.message \(folder.totalPageCount) \(folder.parent?.name ?? String(localized: "pages.title", bundle: .appLanguage))")
         }
-        .alert("Không thể di chuyển", isPresented: isPresenting($moveErrorMessage)) {
-            Button("OK", role: .cancel) {}
+        .alert("move.error.title", isPresented: isPresenting($moveErrorMessage)) {
+            Button("common.ok", role: .cancel) {}
         } message: {
             Text(moveErrorMessage ?? "")
         }
@@ -106,14 +106,14 @@ struct PagesLibraryView: View {
     @ViewBuilder
     private var librarySections: some View {
         if !sortedRootFolders.isEmpty {
-            Section("Thư mục") {
+            Section("library.folders") {
                 ForEach(sortedRootFolders) { folder in
                     FolderTreeRow(folder: folder, actions: actions)
                 }
             }
         }
         if !rootPages.isEmpty {
-            Section("Trang") {
+            Section("pages.title") {
                 ForEach(rootPages) { page in
                     PageTreeRow(page: page, actions: actions)
                 }
@@ -131,10 +131,10 @@ struct PagesLibraryView: View {
             $0.title.localizedStandardContains(trimmedSearchText) || $0.searchText.localizedStandardContains(trimmedSearchText)
         }
         if matches.isEmpty {
-            Text("Không tìm thấy trang nào")
+            Text("pages.search.empty")
                 .foregroundStyle(.secondary)
         } else {
-            Section("Kết quả") {
+            Section("pages.search.results") {
                 ForEach(matches) { page in
                     NavigationLink(value: SidebarItem.page(page)) {
                         VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
@@ -156,7 +156,7 @@ struct PagesLibraryView: View {
     @ViewBuilder
     private var selectionSections: some View {
         if !foldersByPath.isEmpty {
-            Section("Thư mục") {
+            Section("library.folders") {
                 ForEach(foldersByPath) { folder in
                     LibrarySelectableRow(
                         id: folder.persistentModelID,
@@ -169,7 +169,7 @@ struct PagesLibraryView: View {
             }
         }
         if !pagesByPath.isEmpty {
-            Section("Trang") {
+            Section("pages.title") {
                 ForEach(pagesByPath) { page in
                     LibrarySelectableRow(
                         id: page.persistentModelID,
@@ -212,11 +212,11 @@ struct PagesLibraryView: View {
 
     private var emptyView: some View {
         ContentUnavailableView {
-            Label("Chưa có trang", systemImage: "doc.text")
+            Label("pages.empty.title", systemImage: "doc.text")
         } description: {
-            Text("Ghi chép ngữ pháp, bảng chia động từ và mẫu câu tiếng Đức.")
+            Text("pages.empty.message")
         } actions: {
-            Button("Trang mới") { createPage(in: .top) }
+            Button("pages.action.newPage") { createPage(in: .top) }
                 .buttonStyle(.borderedProminent)
         }
     }
@@ -227,33 +227,33 @@ struct PagesLibraryView: View {
     private var toolbarContent: some ToolbarContent {
         #if os(iOS)
         ToolbarItem(placement: .navigation) {
-            Button("Cài đặt", systemImage: "gearshape") { activeSheet = .settings }
+            Button("settings.title", systemImage: "gearshape") { activeSheet = .settings }
         }
         #endif
         if isSelecting {
             ToolbarItem(placement: .primaryAction) {
-                Button(selectedItemIDs == allItemIDs ? String(localized: "Bỏ chọn tất cả", bundle: .appLanguage) : String(localized: "Chọn tất cả", bundle: .appLanguage)) {
+                Button(selectedItemIDs == allItemIDs ? String(localized: "common.deselectAll", bundle: .appLanguage) : String(localized: "common.selectAll", bundle: .appLanguage)) {
                     withMotionAwareAnimation {
                         selectedItemIDs = selectedItemIDs == allItemIDs ? [] : allItemIDs
                     }
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Xong", action: endSelection)
+                Button("common.done", action: endSelection)
             }
         } else {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button("Trang mới", systemImage: "doc.badge.plus") { createPage(in: .top) }
-                    Button("Thư mục mới", systemImage: "folder.badge.plus") { activeSheet = .newFolder(parent: nil) }
+                    Button("pages.action.newPage", systemImage: "doc.badge.plus") { createPage(in: .top) }
+                    Button("library.newFolder", systemImage: "folder.badge.plus") { activeSheet = .newFolder(parent: nil) }
                     if !(allFolders.isEmpty && allPages.isEmpty) {
                         Divider()
-                        Button("Chọn nhiều mục", systemImage: "checkmark.circle") {
+                        Button("common.selectItems", systemImage: "checkmark.circle") {
                             withMotionAwareAnimation { isSelecting = true }
                         }
                     }
                 } label: {
-                    Label("Thêm", systemImage: "plus")
+                    Label("common.add", systemImage: "plus")
                 }
             }
         }
@@ -278,7 +278,7 @@ struct PagesLibraryView: View {
             }
         case .moveSelection:
             MoveDestinationSheet(
-                itemName: String(localized: "\(selectedItemIDs.count) mục", bundle: .appLanguage),
+                itemName: String(localized: "common.itemCount \(selectedItemIDs.count)", bundle: .appLanguage),
                 currentLocation: .top,
                 movingPages: selectedPages,
                 marksCurrentLocation: false
@@ -375,7 +375,7 @@ struct PagesLibraryView: View {
             hapticTrigger.fire(.success)
         } else {
             let names = result.skippedNames.formatted(.list(type: .and))
-            moveErrorMessage = String(localized: "Không thể chuyển \(names) tới vị trí này. Các mục còn lại đã được chuyển.", bundle: .appLanguage)
+            moveErrorMessage = String(localized: "pages.error.movePartial \(names)", bundle: .appLanguage)
             hapticTrigger.fire(.warning)
         }
         endSelection()

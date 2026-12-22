@@ -11,11 +11,11 @@ enum ICloudSyncStatus: Equatable {
 
     var title: String {
         switch self {
-        case .checking: String(localized: "Đang kiểm tra…", bundle: .appLanguage)
-        case .available: String(localized: "Đang bật", bundle: .appLanguage)
-        case .signedOut: String(localized: "Chưa đăng nhập", bundle: .appLanguage)
-        case .restricted: String(localized: "Bị hạn chế", bundle: .appLanguage)
-        case .unavailable: String(localized: "Không khả dụng", bundle: .appLanguage)
+        case .checking: String(localized: "iCloudStatus.checking", bundle: .appLanguage)
+        case .available: String(localized: "iCloudStatus.available", bundle: .appLanguage)
+        case .signedOut: String(localized: "iCloudStatus.signedOut", bundle: .appLanguage)
+        case .restricted: String(localized: "iCloudStatus.restricted", bundle: .appLanguage)
+        case .unavailable: String(localized: "iCloudStatus.unavailable", bundle: .appLanguage)
         }
     }
 

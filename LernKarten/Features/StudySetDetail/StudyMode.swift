@@ -11,21 +11,21 @@ enum StudyMode: String, CaseIterable, Identifiable, Hashable {
 
     var title: String {
         switch self {
-        case .flashcards: String(localized: "Thẻ ghi nhớ", bundle: .appLanguage)
-        case .learn: String(localized: "Học", bundle: .appLanguage)
-        case .write: String(localized: "Viết chính tả", bundle: .appLanguage)
-        case .match: String(localized: "Ghép thẻ", bundle: .appLanguage)
-        case .test: String(localized: "Kiểm tra", bundle: .appLanguage)
+        case .flashcards: String(localized: "studyMode.flashcards.title", bundle: .appLanguage)
+        case .learn: String(localized: "studyMode.learn.title", bundle: .appLanguage)
+        case .write: String(localized: "studyMode.write.title", bundle: .appLanguage)
+        case .match: String(localized: "studyMode.match.title", bundle: .appLanguage)
+        case .test: String(localized: "studyMode.test.title", bundle: .appLanguage)
         }
     }
 
     var subtitle: String {
         switch self {
-        case .flashcards: String(localized: "Lật thẻ, ôn nhanh", bundle: .appLanguage)
-        case .learn: String(localized: "Trắc nghiệm → tự gõ, theo tiến độ", bundle: .appLanguage)
-        case .write: String(localized: "Gõ lại đáp án đúng chính tả", bundle: .appLanguage)
-        case .match: String(localized: "Ghép cặp nhanh nhất có thể", bundle: .appLanguage)
-        case .test: String(localized: "Đề kiểm tra tổng hợp", bundle: .appLanguage)
+        case .flashcards: String(localized: "studyMode.flashcards.description", bundle: .appLanguage)
+        case .learn: String(localized: "studyMode.learn.description", bundle: .appLanguage)
+        case .write: String(localized: "studyMode.write.description", bundle: .appLanguage)
+        case .match: String(localized: "studyMode.match.description", bundle: .appLanguage)
+        case .test: String(localized: "studyMode.test.description", bundle: .appLanguage)
         }
     }
 

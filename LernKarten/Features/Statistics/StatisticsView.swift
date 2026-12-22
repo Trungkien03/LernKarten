@@ -37,23 +37,23 @@ struct StatisticsView: View {
                         emptyHint
                     }
                     StatisticsSummaryGrid(statistics: statistics, showsStreak: isLibraryScope)
-                    StatisticsPanel(title: String(localized: "Mức độ ghi nhớ", bundle: .appLanguage), systemImage: "chart.pie") {
+                    StatisticsPanel(title: String(localized: "statistics.memoryLevel.section", bundle: .appLanguage), systemImage: "chart.pie") {
                         StageDistributionChart(statistics: statistics)
                     }
                     if isLibraryScope {
-                        StatisticsPanel(title: String(localized: "Hoạt động", bundle: .appLanguage), systemImage: "chart.bar.xaxis") {
+                        StatisticsPanel(title: String(localized: "statistics.activity.section", bundle: .appLanguage), systemImage: "chart.bar.xaxis") {
                             ActivityChartSection(statistics: statistics, range: $range, metric: $metric)
                         }
                     }
-                    StatisticsPanel(title: String(localized: "Luyện tập theo chế độ", bundle: .appLanguage), systemImage: "square.grid.2x2") {
+                    StatisticsPanel(title: String(localized: "statistics.byMode.section", bundle: .appLanguage), systemImage: "square.grid.2x2") {
                         ModeActivityChart(modeActivity: statistics.modeActivity)
                     }
                     if isLibraryScope, !studySets.isEmpty {
-                        StatisticsPanel(title: String(localized: "Tiến độ từng học phần", bundle: .appLanguage), systemImage: "books.vertical") {
+                        StatisticsPanel(title: String(localized: "statistics.studySets.section", bundle: .appLanguage), systemImage: "books.vertical") {
                             StudySetProgressList(studySets: studySets)
                         }
                     }
-                    StatisticsPanel(title: String(localized: "Thẻ cần ôn thêm", bundle: .appLanguage), systemImage: "exclamationmark.triangle") {
+                    StatisticsPanel(title: String(localized: "statistics.difficultCards.section", bundle: .appLanguage), systemImage: "exclamationmark.triangle") {
                         HardestCardsList(cards: statistics.hardestCards) { inspectedCard = $0 }
                     }
                 }
@@ -70,7 +70,7 @@ struct StatisticsView: View {
             .toolbar {
                 if showsDoneButton {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Xong") { dismiss() }
+                        Button("common.done") { dismiss() }
                     }
                 }
             }
@@ -82,7 +82,7 @@ struct StatisticsView: View {
     }
 
     private var emptyHint: some View {
-        Label("Bắt đầu học bằng Thẻ ghi nhớ, Học, Viết, Ghép thẻ hoặc Kiểm tra — số liệu sẽ xuất hiện ở đây.", systemImage: "sparkles")
+        Label("statistics.empty.message", systemImage: "sparkles")
             .font(.callout)
             .foregroundStyle(.secondary)
             .padding(Spacing.medium)

@@ -12,8 +12,8 @@ enum CardFilter: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .all: String(localized: "Tất cả", bundle: .appLanguage)
-        case .starred: String(localized: "Gắn sao", bundle: .appLanguage)
+        case .all: String(localized: "cardFilter.all", bundle: .appLanguage)
+        case .starred: String(localized: "cardFilter.starred", bundle: .appLanguage)
         case .notStudied: LearnStage.notStudied.title
         case .learning: LearnStage.learning.title
         case .mastered: LearnStage.mastered.title

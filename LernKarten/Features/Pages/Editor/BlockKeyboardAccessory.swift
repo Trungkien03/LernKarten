@@ -34,29 +34,29 @@ struct BlockKeyboardBar: View {
                         BlockKindMenu(controller: controller, blockID: id) {
                             barIcon("plus.square.on.square")
                         }
-                        .accessibilityLabel(Text("Chuyển thành"))
+                        .accessibilityLabel(Text("block.action.turnInto"))
                     }
                     ForEach(InlineStyle.allCases, id: \.self) { style in
                         barButton(style.title, systemImage: style.systemImage) { controller.toggle(style) }
                     }
                     Divider().frame(height: 22)
-                    barButton(String(localized: "Giảm thụt lề", bundle: .appLanguage), systemImage: "decrease.indent") {
+                    barButton(String(localized: "block.action.outdent", bundle: .appLanguage), systemImage: "decrease.indent") {
                         if let id = controller.focusedBlockID { controller.blockDidPressTab(id, isShifted: true) }
                     }
-                    barButton(String(localized: "Thụt lề", bundle: .appLanguage), systemImage: "increase.indent") {
+                    barButton(String(localized: "block.action.indent", bundle: .appLanguage), systemImage: "increase.indent") {
                         if let id = controller.focusedBlockID { controller.blockDidPressTab(id, isShifted: false) }
                     }
-                    barButton(String(localized: "Chuyển khối lên", bundle: .appLanguage), systemImage: "arrow.up") {
+                    barButton(String(localized: "block.action.moveUp", bundle: .appLanguage), systemImage: "arrow.up") {
                         if let id = controller.focusedBlockID { controller.blockWantsMove(id, up: true) }
                     }
-                    barButton(String(localized: "Chuyển khối xuống", bundle: .appLanguage), systemImage: "arrow.down") {
+                    barButton(String(localized: "block.action.moveDown", bundle: .appLanguage), systemImage: "arrow.down") {
                         if let id = controller.focusedBlockID { controller.blockWantsMove(id, up: false) }
                     }
                 }
                 .padding(.horizontal, Spacing.xSmall)
             }
             Divider().frame(height: 22)
-            barButton(String(localized: "Ẩn bàn phím", bundle: .appLanguage), systemImage: "keyboard.chevron.compact.down") {
+            barButton(String(localized: "editor.action.hideKeyboard", bundle: .appLanguage), systemImage: "keyboard.chevron.compact.down") {
                 controller.dismissKeyboard()
             }
             .padding(.horizontal, Spacing.xxSmall)

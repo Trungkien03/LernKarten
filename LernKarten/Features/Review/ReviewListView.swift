@@ -33,7 +33,7 @@ struct ReviewListView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 } header: {
-                    Text("Chế độ học")
+                    Text("studyMode.section")
                 }
             }
 
@@ -52,7 +52,7 @@ struct ReviewListView: View {
                 emptyView
             }
         }
-        .navigationTitle("Ôn tập")
+        .navigationTitle("review.title")
         .inlineNavigationTitleDisplay()
         .navigationDestination(item: $selectedStudyMode) { mode in
             StudyModeDestination(mode: mode, source: studySource ?? .review(in: modelContext))
@@ -104,13 +104,13 @@ struct ReviewListView: View {
         let masteredCount = cards.filter { $0.learnStage == .mastered }.count
         let learningCount = cards.filter { $0.learnStage == .learning }.count
         return VStack(alignment: .leading, spacing: Spacing.small) {
-            Label("Ôn tập", systemImage: "star.fill")
+            Label("review.title", systemImage: "star.fill")
                 .font(.title2.bold())
                 .labelStyle(ReviewTitleLabelStyle())
-            Text("Gắn sao cho thẻ bạn muốn ôn lại. Thẻ gắn sao từ mọi học phần được gom vào đây để học chung.")
+            Text("review.empty.message")
                 .foregroundStyle(.secondary)
             if !cards.isEmpty {
-                Text("\(cards.count) thẻ · \(Set(cards.compactMap { $0.studySet?.persistentModelID }).count) học phần")
+                Text("review.summary \(cards.count) \(Set(cards.compactMap { $0.studySet?.persistentModelID }).count)")
                     .font(.subheadline.weight(.medium))
                 StudyProgressBar(
                     segments: [
@@ -126,9 +126,9 @@ struct ReviewListView: View {
 
     private var emptyView: some View {
         ContentUnavailableView {
-            Label("Chưa có thẻ cần ôn", systemImage: "star")
+            Label("review.empty.title", systemImage: "star")
         } description: {
-            Text("Chạm vào ngôi sao ở một thẻ (trong danh sách thẻ hoặc khi học) để thêm thẻ đó vào Ôn tập.")
+            Text("review.footer")
         }
     }
 
@@ -144,7 +144,7 @@ struct ReviewListView: View {
                     .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
                     .symbolEffect(.bounce, value: isSelected)
                     .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel(isSelected ? String(localized: "Đã chọn", bundle: .appLanguage) : String(localized: "Chưa chọn", bundle: .appLanguage))
+                    .accessibilityLabel(isSelected ? String(localized: "common.selected", bundle: .appLanguage) : String(localized: "common.notSelected", bundle: .appLanguage))
             }
             CardRow(card: card)
         }
@@ -158,25 +158,25 @@ struct ReviewListView: View {
         }
         .swipeActions(edge: .trailing) {
             if !isSelecting {
-                Button("Bỏ khỏi Ôn tập", systemImage: "star.slash") {
+                Button("card.action.removeFromReview", systemImage: "star.slash") {
                     withMotionAwareAnimation { card.isStarred = false }
                 }
                 .tint(.orange)
             }
         }
         .contextMenu {
-            Button("Thống kê thẻ", systemImage: "chart.bar.xaxis") { activeSheet = .cardStatistics(card) }
-            Button("Bỏ khỏi Ôn tập", systemImage: "star.slash") {
+            Button("cardStatistics.title", systemImage: "chart.bar.xaxis") { activeSheet = .cardStatistics(card) }
+            Button("card.action.removeFromReview", systemImage: "star.slash") {
                 withMotionAwareAnimation { card.isStarred = false }
             }
             Divider()
-            Button("Di chuyển tới học phần…", systemImage: "arrow.right.doc.on.clipboard") {
+            Button("card.action.moveToStudySet", systemImage: "arrow.right.doc.on.clipboard") {
                 activeSheet = .cardDestination(.move, [card])
             }
-            Button("Sao chép tới học phần…", systemImage: "doc.on.doc") {
+            Button("card.action.copyToStudySet", systemImage: "doc.on.doc") {
                 activeSheet = .cardDestination(.copy, [card])
             }
-            Button("Chọn nhiều thẻ", systemImage: "checkmark.circle") {
+            Button("cardSelection.action.selectMultiple", systemImage: "checkmark.circle") {
                 withMotionAwareAnimation {
                     isSelecting = true
                     selectedCardIDs = [card.persistentModelID]
@@ -189,18 +189,18 @@ struct ReviewListView: View {
     private var selectionActionBar: some View {
         let hasSelection = !selectedCardIDs.isEmpty
         return VStack(spacing: Spacing.xSmall) {
-            Text(hasSelection ? String(localized: "Đã chọn \(selectedCardIDs.count) thẻ", bundle: .appLanguage) : String(localized: "Chạm vào thẻ để chọn", bundle: .appLanguage))
+            Text(hasSelection ? String(localized: "cardSelection.count \(selectedCardIDs.count)", bundle: .appLanguage) : String(localized: "cardSelection.hint", bundle: .appLanguage))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .contentTransition(.numericText())
             HStack(spacing: Spacing.small) {
-                SelectionActionButton("Di chuyển", systemImage: "arrow.right.doc.on.clipboard") {
+                SelectionActionButton("common.move", systemImage: "arrow.right.doc.on.clipboard") {
                     activeSheet = .cardDestination(.move, selectedCards)
                 }
-                SelectionActionButton("Sao chép", systemImage: "doc.on.doc") {
+                SelectionActionButton("common.copy", systemImage: "doc.on.doc") {
                     activeSheet = .cardDestination(.copy, selectedCards)
                 }
-                SelectionActionButton("Bỏ khỏi Ôn tập", systemImage: "star.slash", role: .destructive) {
+                SelectionActionButton("card.action.removeFromReview", systemImage: "star.slash", role: .destructive) {
                     unstarSelection()
                 }
             }
@@ -220,21 +220,21 @@ struct ReviewListView: View {
         if isSelecting {
             ToolbarItem(placement: .primaryAction) {
                 let allIDs = Set(reviewCards.map(\.persistentModelID))
-                Button(selectedCardIDs == allIDs ? String(localized: "Bỏ chọn tất cả", bundle: .appLanguage) : String(localized: "Chọn tất cả", bundle: .appLanguage)) {
+                Button(selectedCardIDs == allIDs ? String(localized: "common.deselectAll", bundle: .appLanguage) : String(localized: "common.selectAll", bundle: .appLanguage)) {
                     withMotionAwareAnimation {
                         selectedCardIDs = selectedCardIDs == allIDs ? [] : allIDs
                     }
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Xong", action: endSelection)
+                Button("common.done", action: endSelection)
             }
         } else if !reviewCards.isEmpty {
             ToolbarItem(placement: .primaryAction) {
-                Button("Chọn", systemImage: "checkmark.circle") {
+                Button("common.select", systemImage: "checkmark.circle") {
                     withMotionAwareAnimation { isSelecting = true }
                 }
-                .help("Chọn nhiều thẻ để bỏ khỏi Ôn tập, di chuyển hoặc sao chép")
+                .help("review.selection.description")
             }
         }
     }

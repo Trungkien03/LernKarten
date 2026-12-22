@@ -23,8 +23,8 @@ struct StudyCommands: Commands {
     @FocusedValue(\.speakAction) private var speakAction
 
     var body: some Commands {
-        CommandMenu("Học tập") {
-            Button("Nghe phát âm") {
+        CommandMenu("study.menu.title") {
+            Button("speech.pronounce") {
                 speakAction?.perform()
             }
             .keyboardShortcut(Self.speakShortcut)

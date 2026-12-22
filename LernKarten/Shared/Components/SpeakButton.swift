@@ -15,11 +15,11 @@ struct SpeakButton: View {
         } label: {
             Image(systemName: isSpeakingThisText ? "speaker.wave.3.fill" : "speaker.wave.2")
                 .symbolEffect(.variableColor.iterative, isActive: isSpeakingThisText)
-                .accessibilityLabel("Phát âm")
+                .accessibilityLabel("speech.title")
         }
         .buttonStyle(.borderless)
         .disabled(speakableText.speechText.isEmpty)
-        .help("Nghe phát âm")
+        .help("speech.pronounce")
     }
 
     private var isSpeakingThisText: Bool {

@@ -20,7 +20,16 @@
   <img src="AppStore/Mac/01.png" width="860" alt="LernKarten trên Mac">
 </p>
 
-App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. App khởi động với thư viện trống. Dữ liệu mẫu tiếng Đức nằm trong thư mục [`SampleData/`](SampleData/), dạng file nhập được ngay bằng **Nhập từ văn bản / tệp**: bộ 1.192 từ có câu ví dụ và "Tiếng Đức theo chủ đề" gồm 35 bài (581 thẻ).
+App không cần tài khoản, không có quảng cáo và không thu thập dữ liệu. Thẻ và tiến độ học nằm trên máy của bạn và đồng bộ qua iCloud của chính bạn. App khởi động với thư viện trống. Ngoài thẻ từ vựng, app có **Trang ghi chép** kiểu Notion để ghi ngữ pháp, bảng chia động từ và mẫu câu.
+
+Dữ liệu mẫu tiếng Đức nằm trong thư mục [`SampleData/`](SampleData/), nhập được ngay bằng **Nhập từ văn bản / tệp**:
+
+| Tệp | Nội dung |
+| --- | --- |
+| `Tu-vung-tieng-Duc-Lektion-01-62.txt` | Từ vựng Lektion 1–62 có câu ví dụ, 1.192 thẻ |
+| `Tieng-Duc-theo-chu-de-01-80.txt` | Tiếng Đức theo chủ đề, bài 1–80 (không có bài 70): 79 học phần, 1.246 thẻ |
+| `Tieng-Duc-theo-chu-de-76-80.txt` | Chỉ bài 76–80, để nhập thêm khi đã có các bài trước: 5 học phần, 74 thẻ |
+| `Tieng-Duc-theo-chu-de.txt` | Bản đầu tiên, 35 học phần, 581 thẻ |
 
 [Chính sách quyền riêng tư](https://trungkien03.github.io/LernKarten/privacy.html) · [Hỗ trợ](https://trungkien03.github.io/LernKarten/support.html)
 
@@ -94,7 +103,7 @@ Chạm ngôi sao trên một thẻ (trong danh sách thẻ hoặc khi đang họ
 
 ### Trang ghi chép
 
-Tab **Trang** ở thanh dưới (thanh bên trên iPad và Mac) dùng để ghi chép kiểu Notion: ngữ pháp, bảng chia động từ, mẫu câu.
+App có hai tab, **Học phần** và **Trang**: ở thanh dưới trên iPhone, ở phía trên trên iPad và Mac. Tab **Trang** dùng để ghi chép kiểu Notion: ngữ pháp, bảng chia động từ, mẫu câu.
 
 - Trang lồng nhau không giới hạn, mỗi trang có tiêu đề và biểu tượng emoji. Trang con hiện ở cuối trang cha và trong cây thư mục.
 - **Thư mục trang** riêng, dùng y như thư mục học phần: lồng nhau, đổi tên, chuyển, xoá, kéo thả, chọn nhiều mục để chuyển hoặc xoá cùng lúc. Một trang cũng chuyển được vào trong trang khác.
@@ -104,7 +113,8 @@ Tab **Trang** ở thanh dưới (thanh bên trên iPad và Mac) dùng để ghi 
 - **Gõ tắt kiểu Markdown** ở đầu dòng: `# ` / `## ` / `### ` (tiêu đề), `- ` (danh sách chấm), `1. ` (danh sách số), `[] ` (việc cần làm), `> ` (khối thu gọn), `" ` (trích dẫn), `---` (đường kẻ), ```` ``` ```` (mã). Gõ `/` để chọn loại khối. Dán văn bản Markdown nhiều dòng (kể cả bảng `| a | b |`) sẽ thành nhiều khối.
 - Phím tắt trên Mac và iPad có bàn phím: ⌘B, ⌘I, ⌘U, ⌘⇧X (gạch ngang), ⌘E (mã), Tab / ⇧Tab (thụt lề), ⌘⌥↑ / ⌘⌥↓ (chuyển khối).
 - **Liên kết trang với một học phần**, và **tạo thẻ từ trang**: một bảng (cột 1 là thuật ngữ, các cột còn lại là định nghĩa) hoặc một danh sách dạng `Wort — nghĩa` thành thẻ trong học phần mới hoặc có sẵn.
-- Chia sẻ trang dưới dạng Markdown.
+- Bấm vào ô trong bảng để sửa. Nhấn giữ (hoặc bấm chuột phải) để chèn, xoá hàng và cột.
+- Tìm trang bằng ô tìm kiếm trong tab Trang, và chia sẻ trang dưới dạng Markdown.
 
 ### Đồng bộ, ngôn ngữ, giao diện
 
@@ -129,34 +139,35 @@ flowchart LR
 - **Phiên dở** được lưu riêng trên từng máy (`StudyResumeStore`, một tệp JSON nhỏ cho mỗi chế độ và nguồn học), tham chiếu thẻ bằng định danh ổn định. Đề Kiểm tra được dựng lại y hệt từ seed ngẫu nhiên đã lưu. Danh sách Ôn tập dùng lại cờ gắn sao có sẵn nên không phải đổi schema CloudKit.
 - **Logic thuần** không phụ thuộc giao diện nên test được dễ: chấm đáp án, sinh câu hỏi, đọc văn bản nhập, tính thống kê.
 - **Dữ liệu** dùng SwiftData với năm model. Tiến độ ghi trên từng `Flashcard`. Hoạt động theo ngày (số câu, thời gian học) ghi vào `StudyActivityLog`, mỗi ngày một dòng cho mỗi chế độ.
-- **Trang ghi chép** (`NotePage`) lưu toàn bộ khối của trang thành một khối JSON (`PageContent`) trong một thuộc tính `Data`, nên sửa một trang chỉ đổi một bản ghi CloudKit. Khối lồng nhau là danh sách phẳng có mức thụt lề. `PageDocument` chứa mọi thao tác trên khối (tách dòng, gộp, đổi loại, thụt lề, chuyển, dán Markdown) và được test riêng. Mỗi khối có chữ được sửa trong một `UITextView` / `NSTextView` riêng. Thư mục trang dùng chung model `StudyFolder` với thư mục học phần, phân biệt bằng `contentKindRawValue`.
+- **Trang ghi chép** (`NotePage`) lưu toàn bộ khối của trang thành một khối JSON (`PageContent`) trong một thuộc tính `Data`, nên sửa một trang chỉ đổi một bản ghi CloudKit. Khối lồng nhau là danh sách phẳng có mức thụt lề. `PageDocument` chứa mọi thao tác trên khối (tách dòng, gộp, đổi loại, thụt lề, chuyển, dán Markdown) và được test riêng. Mỗi khối có chữ được sửa trong một `UITextView` / `NSTextView` riêng. Trang chỉ dựng các khối đang hiện trên màn hình, và ô bảng chỉ thành ô nhập khi đang sửa, để trang dài cuộn mượt. Thư mục trang dùng chung model `StudyFolder` với thư mục học phần, phân biệt bằng `contentKindRawValue`.
 - **Đồng bộ** dùng SwiftData + CloudKit. Vì CloudKit không hỗ trợ ràng buộc `unique`, mọi thuộc tính đều có giá trị mặc định, quan hệ đều optional, và `StudySetDeduplicator` gộp các bản trùng (ví dụ bộ từ mẫu được tạo trên hai máy), giữ tiến độ cao hơn của từng thẻ. Nếu một bộ có sẵn lại chứa hai bản của cùng một thẻ, nó giữ bản nằm đúng vị trí gốc, nên mọi thiết bị đều giữ cùng một thẻ. Nếu iCloud không dùng được, app tự chuyển sang lưu cục bộ.
 
 ### Thư mục
 
 ```
 LernKarten/
-├── App/                 Điểm khởi động, màn gốc NavigationSplitView
+├── App/                 Điểm khởi động, màn gốc (hai tab, mỗi tab một NavigationSplitView), lệnh menu
 ├── Core/
 │   ├── Models/          Model SwiftData và các kiểu dữ liệu nhỏ
-│   ├── Persistence/     ModelContainer, nạp dữ liệu mẫu, gộp bản trùng, sắp xếp thư viện
+│   ├── Persistence/     ModelContainer, sao lưu/khôi phục, phiên học dở, gộp bản trùng, sắp xếp thư viện
 │   ├── Study/           Chấm đáp án, sinh câu hỏi, ghi tiến độ, tính thống kê
 │   ├── Speech/          Nhận diện ngôn ngữ và đọc bằng AVSpeechSynthesizer
-│   ├── ImportExport/    Đọc/ghi văn bản, các cách nhập vào học phần có sẵn
+│   ├── ImportExport/    Đọc/ghi văn bản, các cách nhập vào học phần có sẵn, tạo thẻ từ trang
 │   ├── Services/        Clipboard, trạng thái iCloud, đo dung lượng
 │   ├── DesignSystem/    Khoảng cách, bo góc, animation, haptics
-│   ├── Settings/        Khoá và giá trị mặc định của Cài đặt
+│   ├── Settings/        Khoá và giá trị mặc định của Cài đặt, ngôn ngữ giao diện
 │   └── Extensions/      Tiện ích dùng chung cho iOS và macOS
 ├── Features/            Mỗi màn một thư mục: View + session của màn đó
 │   ├── Library/  StudySetDetail/  Review/  Flashcards/  Learn/  Write/
 │   ├── Match/    Test/  Statistics/  ImportExport/  Settings/
 │   └── Pages/           Thư viện trang và trình soạn khối (Editor/)
 ├── Shared/Components/   Thành phần giao diện dùng lại (nút đáp án, thanh tiến độ…)
-└── Resources/           Asset, String Catalog, dữ liệu từ vựng mẫu
+└── Resources/           Asset, String Catalog, privacy manifest, bộ từ dùng cho ảnh chụp và gộp bản trùng
 LernKartenTests/         Unit test (Swift Testing)
-AppStore/                Ảnh App Store, script ghép ảnh, hướng dẫn phát hành
+SampleData/              Tệp từ vựng mẫu để nhập vào app
+AppStore/                Ảnh App Store và script ghép ảnh (compose.swift)
 docs/                    Trang GitHub Pages: privacy policy, hỗ trợ
-Config/                  Entitlements (iCloud, sandbox)
+Config/                  Info.plist cho iOS, entitlements (iCloud, sandbox)
 ```
 
 ## Chạy dự án
@@ -170,7 +181,7 @@ Cần Xcode 16 trở lên.
 Chạy test:
 
 ```bash
-xcodebuild -scheme LernKarten -destination 'platform=macOS' test
+xcodebuild -project LernKarten.xcodeproj -scheme LernKarten -destination 'platform=macOS' test
 ```
 
 ## Định dạng nhập
@@ -197,10 +208,17 @@ pünktlich	đúng giờ
 
 ## Thêm bản dịch
 
-Chuỗi gốc viết bằng tiếng Việt trong code (`Text("…")` hoặc `String(localized: "…", bundle: .appLanguage)`). Build một lần để chuỗi mới xuất hiện trong `Resources/Localizable.xcstrings`, sau đó điền bản tiếng Anh, tiếng Đức và tiếng Nhật. Nội dung thẻ không bị dịch.
+Code chỉ dùng **key định danh**, không viết câu chữ trực tiếp: `Text("library.newFolder")` hoặc `String(localized: "library.newFolder", bundle: .appLanguage)`. Nội dung của cả bốn ngôn ngữ (vi, en, de, ja) nằm trong `Resources/Localizable.xcstrings`.
+
+- Đặt key theo dạng `khuVực.tên` hoặc `khuVực.nhóm.tên`, tiếng Anh, lowerCamelCase: `flashcards.action.flip`, `backup.error.title`.
+- Đặt tên theo ý nghĩa, không theo câu chữ. Chuỗi dùng chung nhiều màn hình nằm trong `common.*`. Cùng một câu tiếng Việt nhưng khác nghĩa thì dùng key riêng.
+- Giá trị thay đổi đặt sau key: `Text("folder.pageCount \(count)")` có key `folder.pageCount %lld`.
+- Build một lần để key mới xuất hiện trong String Catalog, rồi điền đủ bốn ngôn ngữ. `LocalizationTests` báo lỗi nếu key là câu chữ hoặc thiếu bản dịch.
+
+Nội dung thẻ không bị dịch.
 
 ## Phát hành
 
-Các bước đưa app lên App Store, kích thước ảnh và cách tạo lại ảnh chụp nằm trong [AppStore/APP_STORE_GUIDE.md](AppStore/APP_STORE_GUIDE.md).
+Ảnh App Store nằm trong [`AppStore/`](AppStore/), chia theo thiết bị. Muốn ghép lại ảnh từ ảnh chụp màn hình, dùng [`AppStore/compose.swift`](AppStore/compose.swift); cách dùng ghi ở đầu tệp. Bản build Debug chạy với tham số `-ScreenshotDemo YES` sẽ mở thư viện mẫu tạm thời để chụp ảnh, không đụng đến dữ liệu thật.
 
 Dữ liệu tạo bằng bản build Debug nằm trong môi trường CloudKit **Development** và không tự sang **Production**. Trước khi phát hành, vào CloudKit Console chọn *Deploy Schema Changes to Production*. Để mang dữ liệu sang, dùng *Cài đặt → Sao lưu & khôi phục*: sao lưu trên bản Debug, rồi khôi phục (chọn *Thay thế toàn bộ thư viện*) trên bản TestFlight hoặc App Store.

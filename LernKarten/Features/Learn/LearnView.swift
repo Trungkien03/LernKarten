@@ -30,7 +30,7 @@ struct LearnView: View {
         StudyModeContainer {
             if let resumedRoundNumber = session.resumedRoundNumber {
                 ResumeNoticeBanner(
-                    message: String(localized: "Đang tiếp tục vòng \(resumedRoundNumber) từ lần trước", bundle: .appLanguage),
+                    message: String(localized: "learn.resume.message \(resumedRoundNumber)", bundle: .appLanguage),
                     onStartOver: { withMotionAwareAnimation { session.restart() } },
                     onDismiss: { withMotionAwareAnimation { session.dismissResumeNotice() } }
                 )
@@ -57,7 +57,7 @@ struct LearnView: View {
         }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Tùy chọn", systemImage: "slider.horizontal.3") { isShowingOptions = true }
+                Button("common.options", systemImage: "slider.horizontal.3") { isShowingOptions = true }
             }
         }
         .sheet(isPresented: $isShowingOptions) {
@@ -103,11 +103,11 @@ struct LearnView: View {
     private var progressHeader: some View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             HStack(spacing: Spacing.xSmall) {
-                Text("Vòng \(session.roundNumber)")
+                Text("learn.round.title \(session.roundNumber)")
                     .font(.subheadline.weight(.semibold))
                     .contentTransition(.numericText())
                 Spacer(minLength: Spacing.xSmall)
-                Text("Đã thuộc \(session.masteredCount) / \(session.totalCount)")
+                Text("learn.progress.mastered \(session.masteredCount) \(session.totalCount)")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
@@ -139,7 +139,7 @@ struct LearnView: View {
                 if session.phase == .answering {
                     WrittenAnswerInput(
                         answerText: $session.writtenAnswer,
-                        placeholder: direction.isPromptTerm ? String(localized: "Gõ định nghĩa", bundle: .appLanguage) : String(localized: "Gõ thuật ngữ tiếng Đức", bundle: .appLanguage),
+                        placeholder: direction.isPromptTerm ? String(localized: "study.answer.typeDefinition", bundle: .appLanguage) : String(localized: "study.answer.typeTerm", bundle: .appLanguage),
                         onSubmit: { withMotionAwareAnimation { session.submitWrittenAnswer() } },
                         onSkip: { withMotionAwareAnimation { session.skipWrittenQuestion() } }
                     )
@@ -160,7 +160,7 @@ struct LearnView: View {
 
     private func multipleChoiceOptions(for question: MultipleChoiceQuestion) -> some View {
         VStack(alignment: .leading, spacing: Spacing.small) {
-            Text("Chọn đáp án đúng")
+            Text("learn.question.chooseAnswer")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: Spacing.small)], spacing: Spacing.small) {
@@ -187,9 +187,9 @@ struct LearnView: View {
     private var roundSummaryView: some View {
         VStack(alignment: .leading, spacing: Spacing.medium) {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
-                Label("Hoàn thành vòng \(session.roundNumber)!", systemImage: "flag.checkered")
+                Label("learn.round.finished \(session.roundNumber)", systemImage: "flag.checkered")
                     .font(.title2.bold())
-                Text("Thẻ chỉ được tính là đã thuộc khi bạn trả lời đúng ở dạng tự luận.")
+                Text("learn.options.masteryFooter")
                     .foregroundStyle(.secondary)
             }
 
@@ -215,7 +215,7 @@ struct LearnView: View {
             Button {
                 withMotionAwareAnimation { session.startNextRound() }
             } label: {
-                Text("Tiếp tục vòng \(session.roundNumber + 1)").frame(maxWidth: .infinity)
+                Text("learn.round.continue \(session.roundNumber + 1)").frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
@@ -226,13 +226,13 @@ struct LearnView: View {
     private var completedView: some View {
         StudyCompletionView(
             systemImage: "trophy.fill",
-            title: session.totalCount == 0 ? String(localized: "Không có thẻ để học", bundle: .appLanguage) : String(localized: "Bạn đã thuộc tất cả!", bundle: .appLanguage),
+            title: session.totalCount == 0 ? String(localized: "learn.empty.title", bundle: .appLanguage) : String(localized: "learn.finished.title", bundle: .appLanguage),
             message: session.totalCount == 0
-                ? String(localized: "Hãy thêm thẻ hoặc tắt chế độ chỉ học thẻ gắn sao.", bundle: .appLanguage)
-                : String(localized: "Đã thuộc \(session.totalCount) thẻ. Tuyệt vời!", bundle: .appLanguage)
+                ? String(localized: "study.empty.starredOnlyHint", bundle: .appLanguage)
+                : String(localized: "learn.finished.message \(session.totalCount)", bundle: .appLanguage)
         ) {
             if session.totalCount > 0 {
-                Button("Học lại từ đầu") { withMotionAwareAnimation { session.resetProgressAndRestart() } }
+                Button("learn.action.startOver") { withMotionAwareAnimation { session.resetProgressAndRestart() } }
                     .buttonStyle(.borderedProminent)
             }
         }

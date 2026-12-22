@@ -15,29 +15,29 @@ struct LibraryStudySetRow: View {
         }
         // Swipe left: delete / move. Swipe right: duplicate.
         .swipeActions(edge: .trailing) {
-            Button("Xóa", systemImage: "trash", role: .destructive) {
+            Button("common.delete", systemImage: "trash", role: .destructive) {
                 actions.deleteStudySet(studySet)
             }
-            Button("Di chuyển", systemImage: "folder") {
+            Button("common.move", systemImage: "folder") {
                 actions.moveStudySet(studySet)
             }
             .tint(.indigo)
         }
         .swipeActions(edge: .leading) {
-            Button("Nhân bản", systemImage: "plus.square.on.square") {
+            Button("common.duplicate", systemImage: "plus.square.on.square") {
                 actions.duplicateStudySet(studySet)
             }
             .tint(.teal)
         }
         .contextMenu {
-            Button("Di chuyển tới thư mục…", systemImage: "folder") {
+            Button("studySet.action.moveToFolder", systemImage: "folder") {
                 actions.moveStudySet(studySet)
             }
-            Button("Nhân bản học phần", systemImage: "plus.square.on.square") {
+            Button("studySet.action.duplicate", systemImage: "plus.square.on.square") {
                 actions.duplicateStudySet(studySet)
             }
             Divider()
-            Button("Xóa học phần", systemImage: "trash", role: .destructive) {
+            Button("studySet.action.delete", systemImage: "trash", role: .destructive) {
                 actions.deleteStudySet(studySet)
             }
         }

@@ -12,7 +12,7 @@ struct StudySetLinkSheet: View {
         NavigationStack {
             List {
                 if page.linkedStudySet != nil {
-                    Button("Bỏ liên kết", systemImage: "link.badge.plus", role: .destructive) {
+                    Button("studySetLink.action.unlink", systemImage: "link.badge.plus", role: .destructive) {
                         page.linkedStudySet = nil
                         dismiss()
                     }
@@ -40,11 +40,11 @@ struct StudySetLinkSheet: View {
                 }
             }
             .searchable(text: $searchText)
-            .navigationTitle("Liên kết học phần")
+            .navigationTitle("studySetLink.title")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
             }
         }

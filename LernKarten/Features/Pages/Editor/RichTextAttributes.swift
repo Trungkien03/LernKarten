@@ -28,11 +28,11 @@ enum InlineStyle: CaseIterable {
 
     var title: String {
         switch self {
-        case .bold: String(localized: "Đậm", bundle: .appLanguage)
-        case .italic: String(localized: "Nghiêng", bundle: .appLanguage)
-        case .underline: String(localized: "Gạch chân", bundle: .appLanguage)
-        case .strikethrough: String(localized: "Gạch ngang", bundle: .appLanguage)
-        case .code: String(localized: "Mã", bundle: .appLanguage)
+        case .bold: String(localized: "textStyle.bold", bundle: .appLanguage)
+        case .italic: String(localized: "textStyle.italic", bundle: .appLanguage)
+        case .underline: String(localized: "textStyle.underline", bundle: .appLanguage)
+        case .strikethrough: String(localized: "textStyle.strikethrough", bundle: .appLanguage)
+        case .code: String(localized: "block.kind.code", bundle: .appLanguage)
         }
     }
 

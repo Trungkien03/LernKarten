@@ -20,13 +20,13 @@ struct FlashcardStatsRow: View {
     @ViewBuilder
     private var statItems: some View {
         Label {
-            Text("Đã xem \(viewedCardCount.formatted(.number.locale(.appLanguage)))/\(totalCardCount.formatted(.number.locale(.appLanguage)))")
+            Text("flashcards.stats.seen \(viewedCardCount.formatted(.number.locale(.appLanguage))) \(totalCardCount.formatted(.number.locale(.appLanguage)))")
                 .contentTransition(.numericText())
         } icon: {
             Image(systemName: "eye")
         }
         Label {
-            Text("Còn \(remainingCardCount.formatted(.number.locale(.appLanguage)))")
+            Text("flashcards.stats.timeLeft \(remainingCardCount.formatted(.number.locale(.appLanguage)))")
                 .contentTransition(.numericText())
         } icon: {
             Image(systemName: "arrow.forward.circle")

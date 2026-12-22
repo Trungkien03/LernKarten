@@ -11,8 +11,8 @@ struct LearnOptionsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Hướng học") {
-                    Picker("Hướng học", selection: $options.direction) {
+                Section("study.options.direction") {
+                    Picker("study.options.direction", selection: $options.direction) {
                         ForEach(StudyDirection.allCases) { direction in
                             Text(direction.title).tag(direction)
                         }
@@ -21,37 +21,37 @@ struct LearnOptionsSheet: View {
                     .labelsHidden()
                 }
                 Section {
-                    Toggle("Trắc nghiệm", isOn: $options.isMultipleChoiceEnabled)
-                    Toggle("Tự luận (gõ đáp án)", isOn: $options.isWrittenEnabled)
+                    Toggle("study.questionType.multipleChoice", isOn: $options.isMultipleChoiceEnabled)
+                    Toggle("study.questionType.written", isOn: $options.isWrittenEnabled)
                 } header: {
-                    Text("Loại câu hỏi")
+                    Text("study.options.questionTypes")
                 } footer: {
                     if !options.hasAnyQuestionType {
-                        Text("Chọn ít nhất một loại câu hỏi.").foregroundStyle(.red)
+                        Text("study.options.questionTypeRequired").foregroundStyle(.red)
                     }
                 }
                 Section {
-                    Stepper("Số thẻ mỗi vòng: \(options.roundSize)", value: $options.roundSize, in: LearnOptions.roundSizeRange)
+                    Stepper("learn.options.cardsPerRound \(options.roundSize)", value: $options.roundSize, in: LearnOptions.roundSizeRange)
                     if offersStarredOnly {
-                        Toggle("Chỉ học thẻ gắn sao", isOn: $options.isStarredOnly)
+                        Toggle("study.options.starredOnly", isOn: $options.isStarredOnly)
                     }
                 }
                 Section {
-                    Button("Đặt lại tiến độ học", role: .destructive) {
+                    Button("studySet.action.resetProgress", role: .destructive) {
                         onResetProgress()
                         dismiss()
                     }
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Tùy chọn Học")
+            .navigationTitle("learn.options.title")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Áp dụng") {
+                    Button("common.apply") {
                         onApply(options)
                         dismiss()
                     }

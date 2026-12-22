@@ -11,8 +11,8 @@ enum TermSeparatorOption: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .tab: "Tab"
-        case .comma: String(localized: "Dấu phẩy", bundle: .appLanguage)
-        case .custom: String(localized: "Tùy chỉnh", bundle: .appLanguage)
+        case .comma: String(localized: "import.separator.comma", bundle: .appLanguage)
+        case .custom: String(localized: "import.separator.custom", bundle: .appLanguage)
         }
     }
 }
@@ -27,9 +27,9 @@ enum CardSeparatorOption: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .newLine: String(localized: "Dòng mới", bundle: .appLanguage)
-        case .semicolon: String(localized: "Chấm phẩy", bundle: .appLanguage)
-        case .custom: String(localized: "Tùy chỉnh", bundle: .appLanguage)
+        case .newLine: String(localized: "import.separator.newLine", bundle: .appLanguage)
+        case .semicolon: String(localized: "import.separator.semicolon", bundle: .appLanguage)
+        case .custom: String(localized: "import.separator.custom", bundle: .appLanguage)
         }
     }
 }

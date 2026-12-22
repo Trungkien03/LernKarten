@@ -44,19 +44,19 @@ struct PageBlock: Codable, Equatable, Identifiable {
 
         var title: String {
             switch self {
-            case .text: String(localized: "Văn bản", bundle: .appLanguage)
-            case .heading1: String(localized: "Tiêu đề 1", bundle: .appLanguage)
-            case .heading2: String(localized: "Tiêu đề 2", bundle: .appLanguage)
-            case .heading3: String(localized: "Tiêu đề 3", bundle: .appLanguage)
-            case .bulletedList: String(localized: "Danh sách chấm", bundle: .appLanguage)
-            case .numberedList: String(localized: "Danh sách số", bundle: .appLanguage)
-            case .todo: String(localized: "Việc cần làm", bundle: .appLanguage)
-            case .toggle: String(localized: "Khối thu gọn", bundle: .appLanguage)
-            case .quote: String(localized: "Trích dẫn", bundle: .appLanguage)
-            case .callout: String(localized: "Chú thích nổi bật", bundle: .appLanguage)
-            case .divider: String(localized: "Đường kẻ", bundle: .appLanguage)
-            case .code: String(localized: "Mã", bundle: .appLanguage)
-            case .table: String(localized: "Bảng", bundle: .appLanguage)
+            case .text: String(localized: "block.kind.text", bundle: .appLanguage)
+            case .heading1: String(localized: "block.kind.heading1", bundle: .appLanguage)
+            case .heading2: String(localized: "block.kind.heading2", bundle: .appLanguage)
+            case .heading3: String(localized: "block.kind.heading3", bundle: .appLanguage)
+            case .bulletedList: String(localized: "block.kind.bulletedList", bundle: .appLanguage)
+            case .numberedList: String(localized: "block.kind.numberedList", bundle: .appLanguage)
+            case .todo: String(localized: "block.kind.todo", bundle: .appLanguage)
+            case .toggle: String(localized: "block.kind.toggle", bundle: .appLanguage)
+            case .quote: String(localized: "block.kind.quote", bundle: .appLanguage)
+            case .callout: String(localized: "block.kind.callout", bundle: .appLanguage)
+            case .divider: String(localized: "block.kind.divider", bundle: .appLanguage)
+            case .code: String(localized: "block.kind.code", bundle: .appLanguage)
+            case .table: String(localized: "block.kind.table", bundle: .appLanguage)
             }
         }
 

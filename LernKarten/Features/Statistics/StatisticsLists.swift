@@ -34,8 +34,8 @@ struct StudySetProgressList: View {
             }
             if studySets.count > Self.collapsedRowCount {
                 Button(isExpanded
-                       ? String(localized: "Thu gọn", bundle: .appLanguage)
-                       : String(localized: "Xem tất cả \(studySets.count) học phần", bundle: .appLanguage)) {
+                       ? String(localized: "common.showLess", bundle: .appLanguage)
+                       : String(localized: "statistics.studySets.showAll \(studySets.count)", bundle: .appLanguage)) {
                     withMotionAwareAnimation { isExpanded.toggle() }
                 }
                 .font(.callout)
@@ -51,7 +51,7 @@ struct HardestCardsList: View {
 
     var body: some View {
         if cards.isEmpty {
-            Text("Chưa có thẻ nào bị trả lời sai nhiều lần. Tuyệt vời!")
+            Text("statistics.difficultCards.empty")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         } else {
@@ -72,7 +72,7 @@ struct HardestCardsList: View {
                                 Text(card.accuracy?.formatted(.percent.precision(.fractionLength(0)).locale(.appLanguage)) ?? "—")
                                     .font(.callout.bold().monospacedDigit())
                                     .foregroundStyle(.red)
-                                Text("\(card.correctAnswerCount) đúng · \(card.incorrectAnswerCount) sai")
+                                Text("statistics.correctAndWrong \(card.correctAnswerCount) \(card.incorrectAnswerCount)")
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }

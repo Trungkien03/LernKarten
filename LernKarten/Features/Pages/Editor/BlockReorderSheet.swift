@@ -36,11 +36,11 @@ struct BlockReorderSheet: View {
             #if os(iOS)
             .environment(\.editMode, .constant(.active))
             #endif
-            .navigationTitle("Sắp xếp khối")
+            .navigationTitle("editor.reorderBlocks")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Xong") { dismiss() }
+                    Button("common.done") { dismiss() }
                 }
             }
         }

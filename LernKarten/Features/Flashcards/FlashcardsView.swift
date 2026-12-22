@@ -86,9 +86,9 @@ struct FlashcardsView: View {
     private var content: some View {
         if deck.cards.isEmpty {
             ContentUnavailableView(
-                String(localized: "Không có thẻ", bundle: .appLanguage),
+                String(localized: "study.empty.noCards", bundle: .appLanguage),
                 systemImage: "rectangle.on.rectangle.slash",
-                description: Text(deck.isStarredOnly ? String(localized: "Chưa có thẻ nào được gắn sao.", bundle: .appLanguage) : String(localized: "Hãy thêm thẻ vào học phần.", bundle: .appLanguage))
+                description: Text(deck.isStarredOnly ? String(localized: "flashcards.empty.noStarred", bundle: .appLanguage) : String(localized: "flashcards.empty.addCards", bundle: .appLanguage))
             )
         } else if deck.isFinished {
             finishedView
@@ -139,9 +139,9 @@ struct FlashcardsView: View {
             .onTapGesture(perform: flip)
             .gesture(swipeGesture)
             .accessibilityAddTraits(.isButton)
-            .accessibilityHint("Chạm hai lần để lật thẻ")
-            .accessibilityAction(named: String(localized: "Thẻ tiếp theo", bundle: .appLanguage)) { advance(markingAsKnown: true) }
-            .accessibilityAction(named: String(localized: "Thẻ trước", bundle: .appLanguage)) { goBack() }
+            .accessibilityHint("flashcards.accessibility.flipHint")
+            .accessibilityAction(named: String(localized: "flashcards.action.next", bundle: .appLanguage)) { advance(markingAsKnown: true) }
+            .accessibilityAction(named: String(localized: "flashcards.action.previous", bundle: .appLanguage)) { goBack() }
     }
 
     private var progressHeader: some View {
@@ -150,7 +150,7 @@ struct FlashcardsView: View {
                 if deck.isTrackingProgress {
                     Label("\(deck.stillLearningCards.count)", systemImage: "arrow.uturn.backward")
                         .foregroundStyle(.orange)
-                        .accessibilityLabel("Đang học: \(deck.stillLearningCards.count)")
+                        .accessibilityLabel("flashcards.progress.learningCount \(deck.stillLearningCards.count)")
                 }
                 Spacer(minLength: Spacing.xSmall)
                 Text("\(deck.currentIndex + 1) / \(deck.cards.count)")
@@ -159,7 +159,7 @@ struct FlashcardsView: View {
                 if deck.isTrackingProgress {
                     Label("\(deck.knownCardCount)", systemImage: "checkmark")
                         .foregroundStyle(.green)
-                        .accessibilityLabel("Đã biết: \(deck.knownCardCount)")
+                        .accessibilityLabel("flashcards.progress.knownCount \(deck.knownCardCount)")
                 }
             }
             .font(.subheadline.weight(.semibold))
@@ -179,10 +179,10 @@ struct FlashcardsView: View {
     private var resumeBanner: some View {
         if let resumedCardNumber = deck.resumedCardNumber {
             HStack(spacing: Spacing.small) {
-                Label("Tiếp tục từ thẻ \(resumedCardNumber)", systemImage: "bookmark.fill")
+                Label("flashcards.resume.message \(resumedCardNumber)", systemImage: "bookmark.fill")
                     .font(.subheadline.weight(.semibold))
                 Spacer(minLength: Spacing.xSmall)
-                Button("Học từ đầu") {
+                Button("flashcards.action.startOver") {
                     withMotionAwareAnimation { deck.restart() }
                 }
                 .buttonStyle(.bordered)
@@ -191,7 +191,7 @@ struct FlashcardsView: View {
                     withMotionAwareAnimation { deck.dismissResumeNotice() }
                 } label: {
                     Image(systemName: "xmark")
-                        .accessibilityLabel("Đóng")
+                        .accessibilityLabel("common.close")
                 }
                 .buttonStyle(.borderless)
             }
@@ -217,14 +217,14 @@ struct FlashcardsView: View {
                 Button {
                     advance(markingAsKnown: false)
                 } label: {
-                    Label("Đang học", systemImage: "arrow.uturn.backward")
+                    Label("learnStage.learning", systemImage: "arrow.uturn.backward")
                         .frame(minWidth: 120)
                 }
                 .tint(.orange)
                 Button {
                     advance(markingAsKnown: true)
                 } label: {
-                    Label("Đã biết", systemImage: "checkmark")
+                    Label("flashcards.answer.known", systemImage: "checkmark")
                         .frame(minWidth: 120)
                 }
                 .tint(.green)
@@ -233,17 +233,17 @@ struct FlashcardsView: View {
                     Image(systemName: "chevron.left").frame(width: HitTarget.minimum)
                 }
                 .disabled(!deck.canGoBack)
-                .accessibilityLabel("Thẻ trước")
+                .accessibilityLabel("flashcards.action.previous")
                 Button(action: flip) {
                     Image(systemName: "arrow.triangle.2.circlepath").frame(width: HitTarget.minimum)
                 }
-                .accessibilityLabel("Lật thẻ")
+                .accessibilityLabel("flashcards.action.flip")
                 Button {
                     advance(markingAsKnown: true)
                 } label: {
                     Image(systemName: "chevron.right").frame(width: HitTarget.minimum)
                 }
-                .accessibilityLabel("Thẻ tiếp theo")
+                .accessibilityLabel("flashcards.action.next")
             }
         }
         .buttonStyle(.bordered)
@@ -258,7 +258,7 @@ struct FlashcardsView: View {
             RoundedRectangle(cornerRadius: CornerRadius.xLarge)
                 .strokeBorder(hintColor, lineWidth: 4)
                 .overlay {
-                    Text(isKnownSwipe ? String(localized: "Đã biết", bundle: .appLanguage) : String(localized: "Đang học", bundle: .appLanguage))
+                    Text(isKnownSwipe ? String(localized: "flashcards.answer.known", bundle: .appLanguage) : String(localized: "learnStage.learning", bundle: .appLanguage))
                         .font(.title.bold())
                         .foregroundStyle(hintColor)
                 }
@@ -272,18 +272,18 @@ struct FlashcardsView: View {
     private var finishedView: some View {
         StudyCompletionView(
             systemImage: "party.popper",
-            title: String(localized: "Bạn đã ôn hết thẻ!", bundle: .appLanguage),
+            title: String(localized: "flashcards.finished.title", bundle: .appLanguage),
             message: deck.isTrackingProgress
-                ? String(localized: "Đã biết \(deck.knownCardCount) thẻ · Đang học \(deck.stillLearningCards.count) thẻ", bundle: .appLanguage)
-                : String(localized: "Bạn đã xem qua \(deck.cards.count) thẻ.", bundle: .appLanguage)
+                ? String(localized: "flashcards.finished.knownAndLearning \(deck.knownCardCount) \(deck.stillLearningCards.count)", bundle: .appLanguage)
+                : String(localized: "flashcards.finished.viewedCount \(deck.cards.count)", bundle: .appLanguage)
         ) {
             if !deck.stillLearningCards.isEmpty {
-                Button("Ôn lại \(deck.stillLearningCards.count) thẻ đang học") {
+                Button("flashcards.finished.reviewLearning \(deck.stillLearningCards.count)") {
                     withMotionAwareAnimation { deck.reviewStillLearningCards() }
                 }
                 .buttonStyle(.borderedProminent)
             }
-            Button("Bắt đầu lại") { withMotionAwareAnimation { deck.restart() } }
+            Button("study.action.restart") { withMotionAwareAnimation { deck.restart() } }
                 .buttonStyle(.bordered)
         }
     }
@@ -292,26 +292,26 @@ struct FlashcardsView: View {
     private var optionsMenu: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             Menu {
-                Toggle("Trộn thẻ", systemImage: "shuffle", isOn: $deck.isShuffled)
+                Toggle("study.options.shuffle", systemImage: "shuffle", isOn: $deck.isShuffled)
                 if deck.offersStarredOnly {
-                    Toggle("Chỉ học thẻ gắn sao", systemImage: "star", isOn: $deck.isStarredOnly)
+                    Toggle("study.options.starredOnly", systemImage: "star", isOn: $deck.isStarredOnly)
                 }
-                Toggle("Theo dõi tiến độ", systemImage: "checklist", isOn: $deck.isTrackingProgress)
-                Toggle("Tự động phát âm", systemImage: "speaker.wave.2", isOn: $deck.isAutoSpeaking)
-                Picker("Mặt trước", selection: $deck.frontSide) {
+                Toggle("flashcards.options.trackProgress", systemImage: "checklist", isOn: $deck.isTrackingProgress)
+                Toggle("flashcards.options.autoPronounce", systemImage: "speaker.wave.2", isOn: $deck.isAutoSpeaking)
+                Picker("flashcards.options.frontSide", selection: $deck.frontSide) {
                     ForEach(FlashcardFrontSide.allCases) { side in
                         Text(side.title).tag(side)
                     }
                 }
                 Divider()
-                Button("Học lại từ thẻ đầu", systemImage: "arrow.counterclockwise") {
+                Button("flashcards.action.backToFirst", systemImage: "arrow.counterclockwise") {
                     withMotionAwareAnimation { deck.restart() }
                 }
-                Button("Xóa lịch sử xem", systemImage: "eye.slash", role: .destructive) {
+                Button("flashcards.action.clearHistory", systemImage: "eye.slash", role: .destructive) {
                     withMotionAwareAnimation { deck.clearHistory() }
                 }
             } label: {
-                Label("Tùy chọn", systemImage: "slider.horizontal.3")
+                Label("common.options", systemImage: "slider.horizontal.3")
             }
         }
     }

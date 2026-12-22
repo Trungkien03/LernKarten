@@ -31,11 +31,11 @@ struct WrittenAnswerInput: View {
                 .onSubmit(onSubmit)
 
             HStack(spacing: Spacing.small) {
-                Button("Không biết?", action: onSkip)
+                Button("answer.dontKnow", action: onSkip)
                     .buttonStyle(.borderless)
                     .frame(minHeight: HitTarget.minimum)
                 Spacer(minLength: Spacing.xSmall)
-                Button("Trả lời", action: onSubmit)
+                Button("answer.submit", action: onSubmit)
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .disabled(answerText.trimmingCharacters(in: .whitespaces).isEmpty)

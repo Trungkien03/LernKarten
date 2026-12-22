@@ -22,31 +22,31 @@ struct PageToCardsSheet: View {
             Form {
                 if cards.isEmpty {
                     Section {
-                        Text("Không tìm thấy thẻ nào. Dùng bảng (cột 1 là thuật ngữ) hoặc danh sách dạng \"Wort — nghĩa\".")
+                        Text("pageToCards.empty.message")
                             .foregroundStyle(.secondary)
                     }
                 } else {
                     Section {
-                        Picker("Thêm vào", selection: $usesNewSet) {
-                            Text("Học phần mới").tag(true)
-                            Text("Học phần có sẵn").tag(false)
+                        Picker("pageToCards.destination", selection: $usesNewSet) {
+                            Text("library.newStudySet").tag(true)
+                            Text("library.existingStudySets").tag(false)
                         }
                         .pickerStyle(.segmented)
                         if usesNewSet {
-                            TextField("Tên học phần", text: $newSetTitle)
+                            TextField("pageToCards.setName", text: $newSetTitle)
                         } else {
-                            Picker("Học phần", selection: $existingSetID) {
-                                Text("Chọn…").tag(PersistentIdentifier?.none)
+                            Picker("library.studySets", selection: $existingSetID) {
+                                Text("common.choose").tag(PersistentIdentifier?.none)
                                 ForEach(studySets) { studySet in
                                     Text(studySet.title).tag(Optional(studySet.persistentModelID))
                                 }
                             }
                         }
-                        Toggle("Liên kết trang với học phần này", isOn: $linksPage)
+                        Toggle("pageToCards.linkPage", isOn: $linksPage)
                     } footer: {
-                        Text("Thẻ trùng thuật ngữ trong học phần có sẵn được cập nhật thay vì thêm lần nữa.")
+                        Text("pageToCards.existingSet.footer")
                     }
-                    Section(String(localized: "\(cards.count) thẻ", bundle: .appLanguage)) {
+                    Section(String(localized: "common.cardCount \(cards.count)", bundle: .appLanguage)) {
                         ForEach(cards, id: \.self) { card in
                             VStack(alignment: .leading, spacing: Spacing.xxSmall / 2) {
                                 Text(card.term).font(.headline)
@@ -57,14 +57,14 @@ struct PageToCardsSheet: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Tạo thẻ từ trang")
+            .navigationTitle("pageToCards.title")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Tạo", action: create)
+                    Button("common.create", action: create)
                         .disabled(cards.isEmpty || (!usesNewSet && existingSetID == nil))
                 }
             }

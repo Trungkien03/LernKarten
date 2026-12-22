@@ -56,12 +56,12 @@ struct ChoiceOptionButton: View {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(.green)
                 .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel("Đáp án đúng")
+                .accessibilityLabel("answer.correct")
         case .incorrect:
             Image(systemName: "xmark.circle.fill")
                 .foregroundStyle(.red)
                 .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel("Đáp án sai")
+                .accessibilityLabel("answer.accessibility.wrong")
         default:
             EmptyView()
         }

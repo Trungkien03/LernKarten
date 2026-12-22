@@ -59,17 +59,17 @@ struct MoveDestinationSheet: View {
         NavigationStack {
             List {
                 Section {
-                    destinationRow(title: String(localized: "Thư viện (ngoài cùng)", bundle: .appLanguage), systemImage: "tray.full", depth: 0, destination: .top)
+                    destinationRow(title: String(localized: "move.libraryRoot", bundle: .appLanguage), systemImage: "tray.full", depth: 0, destination: .top)
                     ForEach(LibraryOrganizer.moveDestinations(excluding: movingFolder, kind: kind, context: modelContext), id: \.folder.persistentModelID) { entry in
                         destinationRow(title: entry.folder.name, systemImage: "folder.fill", depth: entry.depth, destination: .folder(entry.folder))
                     }
                 } header: {
-                    Text("Chuyển \"\(itemName)\" tới")
+                    Text("move.title \(itemName)")
                 }
                 if allowsPages {
                     let pageDestinations = LibraryOrganizer.pageDestinations(excluding: movingPages, context: modelContext)
                     if !pageDestinations.isEmpty {
-                        Section("Làm trang con của") {
+                        Section("move.section.pages") {
                             ForEach(pageDestinations, id: \.page.persistentModelID) { entry in
                                 destinationRow(
                                     title: entry.page.displayTitle,
@@ -83,11 +83,11 @@ struct MoveDestinationSheet: View {
                     }
                 }
             }
-            .navigationTitle("Di chuyển")
+            .navigationTitle("common.move")
             .inlineNavigationTitleDisplay()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Hủy") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                 }
             }
         }
@@ -115,7 +115,7 @@ struct MoveDestinationSheet: View {
                 if isCurrentLocation {
                     Image(systemName: "checkmark")
                         .foregroundStyle(.tint)
-                        .accessibilityLabel("Vị trí hiện tại")
+                        .accessibilityLabel("move.currentLocation")
                 }
             }
             .padding(.leading, CGFloat(depth) * Spacing.large)
