@@ -1,11 +1,9 @@
+import SwiftData
 import SwiftUI
 
 /// Quizlet-style flashcards: flip, swipe, shuffle and optional know / still-learning tracking.
 /// Adapts to portrait, landscape and short screens (e.g. a foldable's cover display).
 struct FlashcardsView: View {
-    private static let swipeThreshold: CGFloat = 110
-    private static let flyOutDistance: CGFloat = 1600
-
     // Layout metrics used to size the card from the space that is left.
     private static let maximumCardWidth: CGFloat = 1200
     private static let progressHeaderHeight: CGFloat = 44
@@ -16,7 +14,8 @@ struct FlashcardsView: View {
     private static let maximumContentScale: CGFloat = 2.2
 
     @State private var deck: FlashcardDeck
-    @State private var dragOffset: CGSize = .zero
+    @State private var lastSortedSwipe = FlashcardSwipe.right
+    @State private var departingFlippedCardID: PersistentIdentifier?
     @State private var hapticTrigger = HapticTrigger()
     @FocusState private var isDeckFocused: Bool
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -35,6 +34,8 @@ struct FlashcardsView: View {
         content
             .scenePadding()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Neighbouring cards wait just outside the screen.
+            .clipped()
             .background(Color.screenBackground)
             .focusable()
             .focusEffectDisabled()
@@ -92,8 +93,8 @@ struct FlashcardsView: View {
             )
         } else if deck.isFinished {
             finishedView
-                .transition(.opacity)
-        } else if let currentCard = deck.currentCard {
+                .transition(isReduceMotionEnabled ? .opacity : .move(edge: .trailing))
+        } else {
             GeometryReader { geometry in
                 let cardSize = Self.cardSize(in: geometry.size, isCompactHeight: isCompactHeight)
                 let mainLayout = isCompactHeight
@@ -104,44 +105,41 @@ struct FlashcardsView: View {
                     progressHeader
                         .frame(width: isCompactHeight ? nil : cardSize.width)
                     mainLayout {
-                        cardStack(for: currentCard, contentScale: Self.contentScale(for: cardSize))
+                        cardPager(
+                            contentScale: Self.contentScale(for: cardSize),
+                            pageWidth: geometry.size.width + 2 * Spacing.xxLarge
+                        )
                             .frame(width: cardSize.width, height: cardSize.height)
                             // Sits over the card's hint line so it never hides the position counter.
                             .overlay(alignment: .bottom) {
                                 resumeBanner.padding(Spacing.medium)
                             }
                         controls
+                            .zIndex(1)
                     }
                 }
                 .frame(width: geometry.size.width, height: geometry.size.height)
             }
+            .transition(isReduceMotionEnabled ? .opacity : .move(edge: .leading))
         }
     }
 
     // MARK: - Subviews
 
-    private func cardStack(for currentCard: Flashcard, contentScale: CGFloat) -> some View {
-        FlippableCardView(
-            card: currentCard,
-            frontSide: deck.frontSide,
-            isShowingBack: deck.isShowingBack,
-            contentScale: contentScale
+    private func cardPager(contentScale: CGFloat, pageWidth: CGFloat) -> some View {
+        FlashcardPager(
+            deck: deck,
+            contentScale: contentScale,
+            pageWidth: pageWidth,
+            lastSortedSwipe: lastSortedSwipe,
+            departingFlippedCardID: departingFlippedCardID,
+            onFlip: flip,
+            onSwipe: handleSwipe
         )
-            .id(currentCard.persistentModelID)
-            .transition(
-                isReduceMotionEnabled
-                    ? .opacity
-                    : .asymmetric(insertion: .scale(scale: 0.92).combined(with: .opacity), removal: .opacity)
-            )
-            .offset(x: dragOffset.width)
-            .rotationEffect(.degrees(Double(dragOffset.width / 25)))
-            .overlay { swipeHintOverlay }
-            .onTapGesture(perform: flip)
-            .gesture(swipeGesture)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityHint("flashcards.accessibility.flipHint")
-            .accessibilityAction(named: String(localized: "flashcards.action.next", bundle: .appLanguage)) { advance(markingAsKnown: true) }
-            .accessibilityAction(named: String(localized: "flashcards.action.previous", bundle: .appLanguage)) { goBack() }
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: String(localized: "flashcards.action.flip", bundle: .appLanguage), flip)
+        .accessibilityAction(named: String(localized: "flashcards.action.next", bundle: .appLanguage)) { advance(markingAsKnown: true) }
+        .accessibilityAction(named: String(localized: "flashcards.action.previous", bundle: .appLanguage)) { goBack() }
     }
 
     private var progressHeader: some View {
@@ -250,25 +248,6 @@ struct FlashcardsView: View {
         .controlSize(.large)
     }
 
-    @ViewBuilder
-    private var swipeHintOverlay: some View {
-        if deck.isTrackingProgress, abs(dragOffset.width) > 30 {
-            let isKnownSwipe = dragOffset.width > 0
-            let hintColor: Color = isKnownSwipe ? .green : .orange
-            RoundedRectangle(cornerRadius: CornerRadius.xLarge)
-                .strokeBorder(hintColor, lineWidth: 4)
-                .overlay {
-                    Text(isKnownSwipe ? String(localized: "flashcards.answer.known", bundle: .appLanguage) : String(localized: "learnStage.learning", bundle: .appLanguage))
-                        .font(.title.bold())
-                        .foregroundStyle(hintColor)
-                }
-                .offset(x: dragOffset.width)
-                .rotationEffect(.degrees(Double(dragOffset.width / 25)))
-                .opacity(min(Double(abs(dragOffset.width) / Self.swipeThreshold), 1))
-                .allowsHitTesting(false)
-        }
-    }
-
     private var finishedView: some View {
         StudyCompletionView(
             systemImage: "party.popper",
@@ -344,39 +323,15 @@ struct FlashcardsView: View {
 
     // MARK: - Interaction
 
-    private var swipeGesture: some Gesture {
-        DragGesture(minimumDistance: 20)
-            .onChanged { value in dragOffset = value.translation }
-            .onEnded { value in
-                let horizontalTranslation = value.translation.width
-                if horizontalTranslation > Self.swipeThreshold {
-                    flyOut(towardsTrailingEdge: true) { advance(markingAsKnown: true) }
-                } else if horizontalTranslation < -Self.swipeThreshold {
-                    flyOut(towardsTrailingEdge: false) {
-                        if deck.isTrackingProgress {
-                            advance(markingAsKnown: false)
-                        } else {
-                            goBack()
-                        }
-                    }
-                } else {
-                    withMotionAwareAnimation { dragOffset = .zero }
-                }
-            }
-    }
-
-    /// Throws the card off-screen, then shows the next one.
-    private func flyOut(towardsTrailingEdge: Bool, then completeSwipe: @escaping () -> Void) {
-        guard !isReduceMotionEnabled else {
-            dragOffset = .zero
-            completeSwipe()
-            return
-        }
-        withAnimation(.easeIn(duration: 0.18)) {
-            dragOffset.width = towardsTrailingEdge ? Self.flyOutDistance : -Self.flyOutDistance
-        } completion: {
-            dragOffset = .zero
-            completeSwipe()
+    /// Dragging left turns to the next card and right back to the previous one, like the pages of a book.
+    /// While tracking progress, right means "know" and left "still learning".
+    private func handleSwipe(_ swipe: FlashcardSwipe) {
+        if deck.isTrackingProgress {
+            advance(markingAsKnown: swipe == .right)
+        } else if swipe == .left {
+            advance(markingAsKnown: true)
+        } else {
+            goBack()
         }
     }
 
@@ -387,13 +342,16 @@ struct FlashcardsView: View {
 
     private func goBack() {
         guard deck.canGoBack else { return }
-        withMotionAwareAnimation { deck.goToPreviousCard() }
+        slide { deck.goToPreviousCard() }
         hapticTrigger.fire(.selection)
     }
 
-    /// Right swipe / → : "know" in tracking mode, otherwise next card.
+    /// →: "know" in tracking mode, otherwise next card.
     private func advance(markingAsKnown isKnown: Bool) {
-        withMotionAwareAnimation {
+        if deck.isTrackingProgress {
+            lastSortedSwipe = isKnown ? .right : .left
+        }
+        slide {
             if deck.isTrackingProgress {
                 deck.markCurrentCard(asKnown: isKnown)
             } else {
@@ -401,6 +359,19 @@ struct FlashcardsView: View {
             }
         }
         hapticTrigger.fire(deck.isTrackingProgress && isKnown ? .success : .selection)
+    }
+
+    /// Changes the card with the page-turning animation.
+    private func slide(_ changeCard: () -> Void) {
+        let flippedCardID = deck.isShowingBack ? deck.currentCard?.persistentModelID : nil
+        departingFlippedCardID = flippedCardID
+        withMotionAwareAnimation(AppAnimation.cardSlide, changeCard)
+        guard flippedCardID != nil else { return }
+        // Turn the card back to its front once it is out of sight.
+        Task {
+            try? await Task.sleep(for: .milliseconds(600))
+            if departingFlippedCardID == flippedCardID { departingFlippedCardID = nil }
+        }
     }
 
     /// ⌘L / L: reads the term on the front, the German example (or the meaning) on the back.

@@ -8,6 +8,8 @@ enum AppAnimation {
     static let quick = Animation.spring(response: 0.25, dampingFraction: 0.9)
     /// Card flip.
     static let flip = Animation.spring(response: 0.5, dampingFraction: 0.82)
+    /// Moving to the next or previous flashcard.
+    static let cardSlide = Animation.spring(response: 0.4, dampingFraction: 0.92)
     /// Progress bars.
     static let progress = Animation.easeInOut(duration: 0.4)
 

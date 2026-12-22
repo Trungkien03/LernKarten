@@ -61,7 +61,7 @@ Dữ liệu mẫu tiếng Đức nằm trong thư mục [`SampleData/`](SampleDa
 
 | Chế độ | Cách hoạt động |
 | --- | --- |
-| **Thẻ ghi nhớ** | Lật thẻ, vuốt trái/phải, trộn thẻ hoặc chỉ học thẻ gắn sao. App nhớ bạn đang ở thẻ nào trong từng học phần, kể cả khi đã trộn. Trên Mac dùng phím Space và ← →. |
+| **Thẻ ghi nhớ** | Lật thẻ, vuốt (hoặc giữ chuột kéo) sang trái để tới thẻ sau, sang phải để về thẻ trước như lật trang sách, trộn thẻ hoặc chỉ học thẻ gắn sao. App nhớ bạn đang ở thẻ nào trong từng học phần, kể cả khi đã trộn. Trên Mac dùng phím Space và ← →. |
 | **Học** | Hỏi trắc nghiệm trước, khi bạn trả lời đúng thì chuyển sang tự gõ. Thẻ sai được hỏi lại ở vòng sau cho đến khi thuộc. |
 | **Viết chính tả** | Gõ lại từ theo nghĩa. Chấp nhận cả `ae`, `oe`, `ue`, `ss` thay cho ä, ö, ü, ß, và nhận ra khi bạn chỉ gõ nhầm một chữ. |
 | **Ghép thẻ** | Ghép 6 cặp từ với nghĩa nhanh nhất có thể. Ghép sai bị cộng 1 giây. App lưu kỷ lục của bạn. |
