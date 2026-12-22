@@ -1027,3 +1027,377 @@ das Gramm, die Gramme (nach Zahl: Gramm)	gram
 der Teelöffel, die Teelöffel	teaspoon
 ein Teelöffel	one teaspoon
 Wir müssen den Ofen vorheizen.	We have to preheat the oven.
+
+# 57 - Setting the table
+Kannst du den Tisch decken?	Can you set the table? (informal)
+die Tischdecke, die Tischdecken	tablecloth
+der Teller, die Teller	plate
+Ich stelle den Teller auf den Tisch.	I'm putting the plate on the table.
+der Suppenteller, die Suppenteller	soup bowl
+das Geschirr (hier nur Singular)	dishes
+das Besteck, die Bestecke	cutlery
+das Messer, die Messer	knife
+die Gabel, die Gabeln	fork
+Ich lege die Gabel neben das Messer.	I'm putting the fork next to the knife.
+der Löffel, die Löffel	spoon
+die Tasse, die Tassen	cup
+das Glas, die Gläser	glass
+die Serviette, die Servietten	napkin
+Ich räume den Tisch ab.	I'll clear the table.
+
+# 58 - Breakfast
+das Frühstück, die Frühstücke	breakfast
+Wir frühstücken um 8 Uhr.	We have breakfast at 8 a.m.
+Ich trinke einen Kaffee.	I drink a coffee.
+Ich möchte einen Orangensaft.	I'd like an orange juice.
+Wie möchtest du dein Ei?	How would you like your egg? (informal)
+Ich möchte ein hartgekochtes Ei.	I'd like a hard-boiled egg.
+eine Scheibe Brot	a slice of bread
+Ich nehme ein Brötchen.	I'll have a bread roll.
+die Butter (nur Singular)	butter
+Hier ist die Marmelade.	Here's the jam.
+der Honig, die Honige (Plural selten)	honey
+Ich mag Frischkäse.	I like cream cheese.
+Ich esse gerne Leberwurst.	I like liverwurst.
+Ich esse ein Müsli mit Milch.	I eat cereal with milk.
+
+# 59 - W-question words
+Wer bist du?	Who are you? (informal)
+Wie geht es dir? (alternativ: Wie geht's dir?)	How are you? (informal)
+Was ist das?	What is this?
+Wie viel kostet das?	How much does it cost?
+Wo wohnst du?	Where do you live? (informal)
+Warum lachst du?	Why are you laughing? (informal)
+Wann öffnet der Supermarkt?	When does the supermarket open?
+Wohin gehst du?	Where are you going? (informal)
+Woher kommst du?	Where do you come from? (informal)
+Wen suchst du?	Who are you looking for? (informal)
+Für wen ist das?	Who is this for?
+Von wem ist das Lied?	Who is this song by?
+Wem gehört das?	Who does this belong to?
+
+# 60 - Describing something
+Die Fabrik ist hässlich.	The factory is ugly.
+Die Blume ist schön.	The flower is beautiful.
+Der Zug ist schnell.	The train is fast.
+Die Schnecke ist langsam.	The snail is slow.
+Der Stein ist schwer.	The stone is heavy.
+Die Feder ist leicht.	The feather is light.
+Das Holz ist hart.	The wood is hard.
+Das Kissen ist weich.	The pillow is soft.
+Der Film ist langweilig.	The movie is boring.
+Das Buch ist interessant.	The book is interesting.
+Der Schuh ist alt.	The shoe is old.
+Der Schuh ist neu.	The shoe is new.
+
+# 61 - In the house
+Das ist unser Haus.	This is our house.
+das Erdgeschoss, die Erdgeschosse (Abkürzung: EG)	ground floor
+die Etage, die Etagen (aus dem Französischen)	floor
+Die Wohnung ist im ersten Stock.	The apartment is on the second floor (US) / first floor (UK).
+das Dach, die Dächer	roof
+Er wohnt unter dem Dach.	He lives in the attic.
+der Keller, die Keller	basement
+die Treppe, die Treppen	stairs
+die Haustür, die Haustüren	front door
+die Klingel, die Klingeln	doorbell
+der Briefkasten, die Briefkästen	mailbox
+der Hinterhof, die Hinterhöfe	backyard
+
+# 62 - In the kitchen
+Das ist die Küche.	That is the kitchen.
+der Herd, die Herde	stove
+der Backofen, die Backöfen	oven
+die Mikrowelle, die Mikrowellen	microwave
+die Kaffeemaschine, die Kaffeemaschinen	coffee machine
+der Toaster, die Toaster	toaster
+der Wasserkocher, die Wasserkocher	electric kettle
+die Steckdose, die Steckdosen	socket
+die Spülmaschine, die Spülmaschinen	dishwasher
+das Spülbecken, die Spülbecken	sink
+der Kühlschrank, die Kühlschränke	refrigerator
+das Gefrierfach, die Gefrierfächer	freezer
+Der Mülleimer ist voll.	The garbage can is full.
+
+# 63 - The living room
+Das ist das Wohnzimmer.	That is the living room.
+das Bücherregal, die Bücherregale	bookshelf
+der Sessel, die Sessel	armchair
+die Couch, die Couches (alternativer Plural: die Couchen)	couch
+Ich sitze gerne auf der Couch.	I like to sit on the couch.
+die Stehlampe, die Stehlampen	floor lamp
+der Teppich, die Teppiche	carpet
+die Vase, die Vasen	vase
+das Bild, die Bilder	picture
+Ich hänge das Bild auf.	I'm hanging up the picture.
+der Fernseher, die Fernseher	TV
+Machst du den Fernseher an?	Can you turn on the TV? (informal)
+der DVD-Player, die DVD-Player	DVD player
+Wo ist die Fernbedienung?	Where is the remote control?
+
+# 64 - In the bedroom
+Das ist das Schlafzimmer.	This is the bedroom.
+das Bett, die Betten	bed
+das Doppelbett, die Doppelbetten	double bed
+Wir schlafen in einem Doppelbett.	We sleep in a double bed.
+das Bettlaken, die Bettlaken	sheet
+die Bettdecke, die Bettdecken	blanket/duvet
+das Kopfkissen, die Kopfkissen	pillow
+die Matratze, die Matratzen	mattress
+Die Matratze ist hart.	The mattress is hard.
+der Nachttisch, die Nachttische	bedside table
+die Nachttischlampe, die Nachttischlampen	bedside lamp
+der Kleiderschrank, die Kleiderschränke	wardrobe
+die Kommode, die Kommoden	dresser
+die Jalousie, die Jalousien (aus dem Französischen)	blind
+
+# 65 - In the bathroom
+Das ist das Badezimmer.	This is the bathroom.
+das Waschbecken, die Waschbecken	sink
+der Spiegel, die Spiegel	mirror
+die Seife, die Seifen	soap
+die Bürste, die Bürsten	brush
+die Zahnbürste, die Zahnbürsten	toothbrush
+die Zahnpasta, die Zahnpasten (Plural selten)	toothpaste
+die Dusche, die Duschen	shower
+Ich gehe duschen.	I'm going to take a shower.
+die Badewanne, die Badewannen	bathtub
+das Shampoo, die Shampoos	shampoo
+das Duschgel, die Duschgels (alternativer Plural: die Duschgele, Plural selten)	shower gel
+das Handtuch, die Handtücher	towel
+ein frisches Handtuch	a fresh towel
+die Toilette, die Toiletten	toilet
+das Toilettenpapier (nur Singular)	toilet paper
+
+# 66 - Make-up
+das Make-up (nur Singular, aus dem Englischen)	make-up
+Ich trage Make-up.	I wear make-up.
+die Wimperntusche (nur Singular)	mascara
+Ich schminke meine Augen.	I'm applying eye make-up.
+der Kajal (nur Singular, alternativ: das Kajal)	kohl eyeliner
+der Lippenstift, die Lippenstifte	lipstick
+der Lidschatten (nur Singular)	eye shadow
+der Lidstrich (nur Singular)	eyeliner (the line)
+der Eyeliner, die Eyeliner (aus dem Englischen)	eyeliner
+das Rouge (nur Singular, aus dem Französischen)	blush/rouge
+das Puder (nur Singular, alternativ: der Puder)	powder
+der Nagellack (nur Singular)	nail polish
+Ich lackiere meine Nägel.	I'm painting my nails.
+
+# 67 - At the hairdresser's
+der Friseur, die Friseure	hairdresser/hairstylist (male)
+die Friseurin, die Friseurinnen	hairdresser/hairstylist (female)
+Ich lasse mir die Haare schneiden.	I'm getting a haircut.
+die Schere, die Scheren	scissors
+der Kamm, die Kämme	comb
+Einmal waschen und schneiden bitte.	A wash and cut, please.
+Nur die Spitzen schneiden bitte.	Only trim the ends, please.
+der Pony, die Ponys	bangs
+die Frisur, die Frisuren	hairstyle
+der Zopf, die Zöpfe	braid
+Ich möchte eine neue Haarfarbe.	I'd like a new hair color.
+Ich möchte gerne Strähnchen haben.	I'd like to have highlights.
+der Föhn, die Föhne	hair dryer
+das Haarspray, die Haarsprays	hairspray
+
+# 68 - Appearance
+Er ist groß.	He is tall.
+Sie ist klein.	She is short.
+Er ist dick.	He is fat.
+Er ist dünn.	He is skinny.
+Er ist alt.	He is old.
+Sie ist jung.	She is young.
+Sie ist hübsch.	She is pretty.
+Er hat kurze schwarze Haare.	He has short black hair.
+Sie hat braune Haare.	She has brown hair.
+Er ist blond.	He is blond.
+Sie hat grüne Augen.	She has green eyes.
+
+# 69 - On the phone
+das Telefon, die Telefone	phone
+Ich muss telefonieren.	I have to make a phone call.
+der Anruf, die Anrufe	call
+die Durchwahl, die Durchwahlen (Plural selten)	extension
+Wählen Sie bitte die Durchwahl 123.	Please dial extension 123. (formal)
+Wie ist die Telefonnummer?	What's the phone number?
+Guten Tag, hier spricht Philipp Neumann.	Hello, this is Philipp Neumann speaking.
+Könnte ich bitte Frau Steller sprechen?	Could I please speak to Mrs. Steller?
+Frau Steller ist leider nicht da.	Unfortunately, Mrs. Steller is not here.
+der Anrufbeantworter, die Anrufbeantworter	answering machine
+die Mailbox, die Mailboxen (aus dem Englischen)	voicemail
+Hinterlassen Sie bitte eine Nachricht.	Please leave a message. (formal)
+Frau Steller ruft Sie zurück.	Mrs. Steller will call you back. (formal)
+Auf Wiederhören!	Goodbye! (on the phone)
+
+# 71 - School I
+die Schule, die Schulen	school
+Sie geht zur Schule.	She goes to school.
+der Schüler, die Schüler	student (male)
+die Schülerin, die Schülerinnen	student (female)
+der Lehrer, die Lehrer	teacher (male)
+die Lehrerin, die Lehrerinnen	teacher (female)
+der Unterricht (nur Singular)	lessons/classes
+der Stundenplan, die Stundenpläne	timetable
+das Fach, die Fächer	subject
+die Hausaufgabe, die Hausaufgaben	homework
+Sie muss einen Test schreiben.	She has to take a test.
+die Note, die Noten	grade/mark
+Wow, er hat eine Eins bekommen!	Wow, he got an A! (1 = best grade in Germany)
+Oh, er hat eine Sechs bekommen!	Oh no, he got an F! (6 = worst grade in Germany)
+das Zeugnis, die Zeugnisse	report card
+sitzen|bleiben (bleibt sitzen, blieb sitzen, ist sitzengeblieben)	to repeat a year
+Er ist sitzengeblieben.	He has to repeat the year.
+der Elternsprechtag, die Elternsprechtage	parent-teacher conference day
+die Schulferien (nur Plural)	school vacation
+
+# 72 - School II
+das Klassenzimmer, die Klassenzimmer	classroom
+Die Schüler sind im Klassenzimmer.	The students are in the classroom.
+die Tafel, die Tafeln	blackboard
+das Schulbuch, die Schulbücher	textbook
+das Heft, die Hefte	notebook
+der Füller, die Füller	fountain pen
+der Bleistift, die Bleistifte	pencil
+der Spitzer, die Spitzer	pencil sharpener
+der Schulranzen, die Schulranzen	school bag
+die Turnhalle, die Turnhallen	gym
+der Schulhof, die Schulhöfe	schoolyard
+Wir haben Pause.	It's break time.
+Ich esse mein Pausenbrot.	I'm eating my snack.
+das Sekretariat, die Sekretariate	school office
+
+# 73 - At university I
+die Universität, die Universitäten (Kurzform: die Uni, die Unis)	university
+der Student, die Studenten	student (male)
+die Studentin, die Studentinnen	student (female)
+die Studienberatung, die Studienberatungen	student counseling
+Ich bekomme BAföG.	I get student aid. (German student financial aid program)
+der Numerus clausus (nur Singular, Abkürzung: NC)	numerus clausus (minimum grade average for admission)
+Ich möchte mich für Psychologie einschreiben.	I want to enroll in psychology.
+das Semester, die Semester	semester
+der Studentenausweis, die Studentenausweise	student ID
+der Professor, die Professoren	professor (male)
+die Professorin, die Professorinnen	professor (female)
+Sie hält eine Vorlesung.	She's giving a lecture.
+der Hörsaal, die Hörsäle	lecture hall
+Ich besuche ein Seminar.	I'm attending a seminar.
+der Creditpoint, die Creditpoints (aus dem Englischen)	credit point
+Für den Kurs bekomme ich zwei Creditpoints.	I get two credit points for the course.
+Ich muss eine Hausarbeit schreiben.	I have to write a paper.
+Ich habe die Klausur bestanden.	I passed the exam.
+
+# 74 - At university II
+Ich studiere Germanistik.	I study German language and literature.
+Ich bin im ersten Semester.	I'm in my first semester.
+Ich studiere auf Lehramt.	I'm studying to be a teacher.
+Ich schreibe meine Bachelorarbeit.	I'm writing my bachelor's thesis.
+Ich habe einen Bachelor in Geschichte.	I have a bachelor's degree in history.
+Ich schreibe meine Masterarbeit.	I'm writing my master's thesis.
+Ich habe einen Master in Mathematik.	I have a master's degree in mathematics.
+Ich habe mein Maschinenbau-Studium abgebrochen.	I dropped out of my mechanical engineering degree.
+Ich habe mein Jura-Studium abgeschlossen.	I graduated in law.
+Ich schreibe meine Doktorarbeit.	I'm writing my doctoral thesis.
+Ich mache meinen Doktor in Physik.	I'm doing a PhD in physics.
+Ich habe einen Doktortitel in Medizin.	I have a doctorate in medicine.
+
+# 75 - Applying for a job
+die Bewerbung, die Bewerbungen	application
+Ich habe mich auf die Stelle beworben.	I applied for the job.
+das Anschreiben, die Anschreiben	cover letter
+der Lebenslauf, die Lebensläufe	CV/résumé
+das Bewerbungsfoto, die Bewerbungsfotos	application photo
+das Arbeitszeugnis, die Arbeitszeugnisse	reference letter
+das Sprachzertifikat, die Sprachzertifikate	language certificate
+die Stellenanzeige, die Stellenanzeigen	job posting
+das Vorstellungsgespräch, die Vorstellungsgespräche	job interview
+die Absage, die Absagen	rejection
+Ich habe eine Absage bekommen.	I got a rejection.
+die Zusage, die Zusagen	acceptance/job offer
+Ich habe den Job!	I got the job!
+das Praktikum, die Praktika	internship
+die Personalabteilung, die Personalabteilungen	human resources department
+Ich unterschreibe den Arbeitsvertrag.	I'm signing the employment contract.
+
+# 76 - Workday
+der Chef, die Chefs	boss (male)
+die Chefin, die Chefinnen	boss (female)
+der Angestellte, die Angestellten (mit unbestimmtem Artikel: ein Angestellter, Angestellte)	employee (male)
+die Angestellte, die Angestellten (mit unbestimmtem Artikel: eine Angestellte, Angestellte)	employee (female)
+das Büro, die Büros	office
+der Kollege, die Kollegen	colleague (male)
+die Kollegin, die Kolleginnen	colleague (female)
+Ich habe nette Kollegen.	I have nice colleagues.
+die Arbeitszeit, die Arbeitszeiten	working hours
+Überstunden machen	to work overtime
+die Mittagspause, die Mittagspausen	lunch break
+der Feierabend, die Feierabende	end of the working day
+Ich mache jetzt Feierabend.	I'm finishing work now.
+Ich nehme mir frei.	I'm taking time off.
+Ich muss mich krankmelden.	I have to call in sick.
+Ich kündige.	I quit.
+
+# 77 - Work and salary
+die Vollzeit (nur Singular)	full-time
+die Teilzeit (nur Singular)	part-time
+Ich arbeite Teilzeit.	I work part-time.
+die Festanstellung, die Festanstellungen	permanent position
+Ich bin fest angestellt.	I am a permanent employee.
+Wir sind selbstständig.	We are self-employed.
+die Schwarzarbeit (nur Singular)	undeclared work (off the books)
+Er arbeitet schwarz.	He works off the books.
+der Stundenlohn, die Stundenlöhne	hourly wage
+das Gehalt, die Gehälter	salary
+die Gehaltsabrechnung, die Gehaltsabrechnungen	payslip
+brutto	gross
+netto	net
+Ich verdiene zu wenig Geld.	I earn too little money.
+die Rentenversicherung, die Rentenversicherungen	pension insurance
+die Arbeitslosenversicherung, die Arbeitslosenversicherungen	unemployment insurance
+
+# 78 - Vacation
+die Ferien (nur Plural)	vacation/holidays
+Was machst du in den Ferien?	What are you doing over the holidays? (informal)
+Ich verreise.	I'm going away.
+Ich besuche meine Familie.	I'm visiting my family.
+der Urlaub, die Urlaube	vacation (from work)
+Wann machst du Urlaub?	When are you taking a vacation? (informal)
+Ich mache im August Urlaub.	I'm taking a vacation in August.
+Wo machst du Urlaub?	Where are you going on vacation? (informal)
+Ich mache Urlaub am Strand.	I'm going on a beach holiday.
+Ich gehe wandern.	I'm going hiking.
+Ich bleibe zu Hause.	I'm staying at home.
+Ich ruhe mich aus.	I'm resting.
+Ich renoviere die Wohnung.	I'm renovating the apartment.
+Ich mache ein Praktikum.	I'm doing an internship.
+
+# 79 - Booking a room
+das Hotel, die Hotels	hotel
+die Pension, die Pensionen (aus dem Französischen)	guest house
+die Jugendherberge, die Jugendherbergen	youth hostel
+das Einzelzimmer, die Einzelzimmer	single room
+das Doppelzimmer, die Doppelzimmer	double room
+das Mehrbettzimmer, die Mehrbettzimmer	shared room
+Ich möchte ein Zimmer reservieren.	I'd like to reserve a room.
+vom 10. bis zum 24. August	from the 10th to the 24th of August
+vom 15. auf den 16. Dezember	the night of the 15th to the 16th of December
+Das Hotel ist ausgebucht.	The hotel is fully booked.
+Es ist noch ein Zimmer frei.	There is one room left.
+ein Zimmer mit Bad und WC	a room with bathroom and toilet
+Ich habe das Zimmer gebucht.	I booked the room.
+Ich möchte die Buchung stornieren.	I'd like to cancel the booking.
+
+# 80 - In a purse
+die Handtasche, die Handtaschen	purse/handbag
+das Portemonnaie, die Portemonnaies (aus dem Französischen)	wallet
+der Schlüssel, die Schlüssel	key
+das Handy, die Handys	mobile phone
+der Kopfhörer, die Kopfhörer	headphones
+die Schminke, die Schminken (Plural selten)	make-up
+das Taschentuch, die Taschentücher	tissue/handkerchief
+der Pass, die Pässe (Kurzform von: Reisepass)	passport
+der Regenschirm, die Regenschirme	umbrella
+die Zigarette, die Zigaretten	cigarette
+das Feuerzeug, die Feuerzeuge	lighter
+die Sonnenbrille, die Sonnenbrillen	sunglasses
+der Kugelschreiber, die Kugelschreiber (Kurzform: der Kuli, die Kulis)	ballpoint pen
+das Buch, die Bücher	book

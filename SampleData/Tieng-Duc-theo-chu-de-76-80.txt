@@ -1,0 +1,83 @@
+# 76 - Workday
+der Chef, die Chefs	boss (male)
+die Chefin, die Chefinnen	boss (female)
+der Angestellte, die Angestellten (mit unbestimmtem Artikel: ein Angestellter, Angestellte)	employee (male)
+die Angestellte, die Angestellten (mit unbestimmtem Artikel: eine Angestellte, Angestellte)	employee (female)
+das Büro, die Büros	office
+der Kollege, die Kollegen	colleague (male)
+die Kollegin, die Kolleginnen	colleague (female)
+Ich habe nette Kollegen.	I have nice colleagues.
+die Arbeitszeit, die Arbeitszeiten	working hours
+Überstunden machen	to work overtime
+die Mittagspause, die Mittagspausen	lunch break
+der Feierabend, die Feierabende	end of the working day
+Ich mache jetzt Feierabend.	I'm finishing work now.
+Ich nehme mir frei.	I'm taking time off.
+Ich muss mich krankmelden.	I have to call in sick.
+Ich kündige.	I quit.
+
+# 77 - Work and salary
+die Vollzeit (nur Singular)	full-time
+die Teilzeit (nur Singular)	part-time
+Ich arbeite Teilzeit.	I work part-time.
+die Festanstellung, die Festanstellungen	permanent position
+Ich bin fest angestellt.	I am a permanent employee.
+Wir sind selbstständig.	We are self-employed.
+die Schwarzarbeit (nur Singular)	undeclared work (off the books)
+Er arbeitet schwarz.	He works off the books.
+der Stundenlohn, die Stundenlöhne	hourly wage
+das Gehalt, die Gehälter	salary
+die Gehaltsabrechnung, die Gehaltsabrechnungen	payslip
+brutto	gross
+netto	net
+Ich verdiene zu wenig Geld.	I earn too little money.
+die Rentenversicherung, die Rentenversicherungen	pension insurance
+die Arbeitslosenversicherung, die Arbeitslosenversicherungen	unemployment insurance
+
+# 78 - Vacation
+die Ferien (nur Plural)	vacation/holidays
+Was machst du in den Ferien?	What are you doing over the holidays? (informal)
+Ich verreise.	I'm going away.
+Ich besuche meine Familie.	I'm visiting my family.
+der Urlaub, die Urlaube	vacation (from work)
+Wann machst du Urlaub?	When are you taking a vacation? (informal)
+Ich mache im August Urlaub.	I'm taking a vacation in August.
+Wo machst du Urlaub?	Where are you going on vacation? (informal)
+Ich mache Urlaub am Strand.	I'm going on a beach holiday.
+Ich gehe wandern.	I'm going hiking.
+Ich bleibe zu Hause.	I'm staying at home.
+Ich ruhe mich aus.	I'm resting.
+Ich renoviere die Wohnung.	I'm renovating the apartment.
+Ich mache ein Praktikum.	I'm doing an internship.
+
+# 79 - Booking a room
+das Hotel, die Hotels	hotel
+die Pension, die Pensionen (aus dem Französischen)	guest house
+die Jugendherberge, die Jugendherbergen	youth hostel
+das Einzelzimmer, die Einzelzimmer	single room
+das Doppelzimmer, die Doppelzimmer	double room
+das Mehrbettzimmer, die Mehrbettzimmer	shared room
+Ich möchte ein Zimmer reservieren.	I'd like to reserve a room.
+vom 10. bis zum 24. August	from the 10th to the 24th of August
+vom 15. auf den 16. Dezember	the night of the 15th to the 16th of December
+Das Hotel ist ausgebucht.	The hotel is fully booked.
+Es ist noch ein Zimmer frei.	There is one room left.
+ein Zimmer mit Bad und WC	a room with bathroom and toilet
+Ich habe das Zimmer gebucht.	I booked the room.
+Ich möchte die Buchung stornieren.	I'd like to cancel the booking.
+
+# 80 - In a purse
+die Handtasche, die Handtaschen	purse/handbag
+das Portemonnaie, die Portemonnaies (aus dem Französischen)	wallet
+der Schlüssel, die Schlüssel	key
+das Handy, die Handys	mobile phone
+der Kopfhörer, die Kopfhörer	headphones
+die Schminke, die Schminken (Plural selten)	make-up
+das Taschentuch, die Taschentücher	tissue/handkerchief
+der Pass, die Pässe (Kurzform von: Reisepass)	passport
+der Regenschirm, die Regenschirme	umbrella
+die Zigarette, die Zigaretten	cigarette
+das Feuerzeug, die Feuerzeuge	lighter
+die Sonnenbrille, die Sonnenbrillen	sunglasses
+der Kugelschreiber, die Kugelschreiber (Kurzform: der Kuli, die Kulis)	ballpoint pen
+das Buch, die Bücher	book
