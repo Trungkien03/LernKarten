@@ -62,7 +62,7 @@ Dữ liệu mẫu tiếng Đức nằm trong thư mục [`SampleData/`](SampleDa
 | Chế độ | Cách hoạt động |
 | --- | --- |
 | **Thẻ ghi nhớ** | Lật thẻ, vuốt (hoặc giữ chuột kéo) sang trái để tới thẻ sau, sang phải để về thẻ trước như lật trang sách, trộn thẻ hoặc chỉ học thẻ gắn sao. App nhớ bạn đang ở thẻ nào trong từng học phần, kể cả khi đã trộn. Trên Mac dùng phím Space và ← →. |
-| **Học** | Hỏi trắc nghiệm trước, khi bạn trả lời đúng thì chuyển sang tự gõ. Thẻ sai được hỏi lại ở vòng sau cho đến khi thuộc. |
+| **Học** | Hỏi trắc nghiệm trước, khi bạn trả lời đúng thì chuyển sang tự gõ. Thẻ sai được hỏi lại ngay trong vòng đó, và các vòng lặp lại cho đến khi thuộc hết. |
 | **Viết chính tả** | Gõ lại từ theo nghĩa. Chấp nhận cả `ae`, `oe`, `ue`, `ss` thay cho ä, ö, ü, ß, và nhận ra khi bạn chỉ gõ nhầm một chữ. |
 | **Ghép thẻ** | Ghép 6 cặp từ với nghĩa nhanh nhất có thể. Ghép sai bị cộng 1 giây. App lưu kỷ lục của bạn. |
 | **Kiểm tra** | Đề trộn bốn dạng câu: đúng/sai, trắc nghiệm, ghép cặp và tự luận. Nộp bài xong được xem lại từng câu. |
@@ -124,6 +124,8 @@ App có hai tab, **Học phần** và **Trang**: ở thanh dưới trên iPhone,
 
 ## Kiến trúc
 
+Phần này là bản tóm tắt. Các luồng chạy của code, cách quản lý trạng thái, mô hình dữ liệu, đồng bộ và lý do chọn từng công nghệ nằm trong **[ARCHITECTURE.md](ARCHITECTURE.md)**.
+
 Toàn bộ app là **một target SwiftUI** chạy trên iOS, iPadOS và macOS. Phần khác nhau giữa các nền tảng được tách bằng `#if os(macOS)` ở vài chỗ cần thiết.
 
 ```mermaid
@@ -167,6 +169,7 @@ LernKartenTests/         Unit test (Swift Testing)
 SampleData/              Tệp từ vựng mẫu để nhập vào app
 AppStore/                Ảnh App Store và script ghép ảnh (compose.swift)
 docs/                    Trang GitHub Pages: privacy policy, hỗ trợ
+ARCHITECTURE.md          Tài liệu kiến trúc và kỹ thuật chi tiết
 Config/                  Info.plist cho iOS, entitlements (iCloud, sandbox)
 ```
 
